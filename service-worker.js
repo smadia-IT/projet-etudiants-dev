@@ -1,4 +1,4 @@
-const CACHE_PAGES = "etudiants-it-v10";
+const CACHE_PAGES = "etudiants-it-v11";
 const CACHE_API = "etudiants-it-api-v1";
 
 const API_ORIGINE = "https://projet-etudiants-it-backend.onrender.com";
@@ -111,12 +111,12 @@ self.addEventListener("fetch", (event) => {
                 return reponse;
             })
             .catch(() => {
-                // Hors ligne, une navigation affiche la page de maintenance
-                if (requete.mode === "navigate") {
-                    return caches.match("/maintenance.html");
-                }
-                return caches.match(requete, { ignoreSearch: true })
-                    .then((enCache) => enCache || Response.error());
+                // Hors ligne : la page déjà vue si elle existe, sinon la page « hors ligne »
+                return caches.match(requete, { ignoreSearch: true }).then((enCache) => {
+                    if (enCache) return enCache;
+                    if (requete.mode === "navigate") return caches.match("/offline.html");
+                    return Response.error();
+                });
             })
     );
 });

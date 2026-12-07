@@ -48,11 +48,12 @@ document.addEventListener("DOMContentLoaded", function() {
     // ===== ÉTAT =====
     let conversationActuelleId = null;
     let conversationActuelleUser = null;
-    let intervalRefresh = null;
     let dernierMessageId = 0;       // ID du dernier message affiché (pour l'auto-refresh)
     let plusAncienMessageId = null; // ID du plus ancien message chargé (pour la pagination)
     let aPlusDeMessages = false;    // Y a-t-il des messages plus anciens à charger ?
-    
+    let timerRefresh = null;        // minuteur du prochain rafraîchissement
+    let enRafraichissement = false; // un rafraîchissement est déjà en cours
+
     // ============================================
     // CHARGER LES CONVERSATIONS
     // ============================================
@@ -302,6 +303,11 @@ document.addEventListener("DOMContentLoaded", function() {
     // INSÉRER DES MESSAGES GROUPÉS PAR DATE
     // ============================================
     function insererMessagesGroupes(messages, enHaut) {
+        if (!messages.length) return;
+
+        // Le texte « Aucun message pour l'instant » disparaît dès qu'un message arrive
+        historiqueMessages.querySelectorAll(":scope > .messages-vide").forEach(el => el.remove());
+
         const fragment = document.createDocumentFragment();
         let derniereDateAffichee = null;
         
@@ -407,8 +413,9 @@ document.addEventListener("DOMContentLoaded", function() {
             <div class="message-bulle ${estMoi ? "moi" : "lui"}">
                 ${contenuHTML}
             </div>
-            <div class="message-statut">
+                        <div class="message-statut">
                 <span>${heureStr}</span>
+                ${estMoi ? `<span class="coche ${msg.lu ? "lu" : ""}" data-id="${Number(msg.id) || 0}" title="${msg.lu ? "Lu" : "Envoyé"}">${msg.lu ? "✓✓" : "✓"}</span>` : ""}
             </div>
         </div>
     `;
@@ -614,7 +621,7 @@ function formaterDuree(secondes) {
             if (!data.success) throw new Error(data.error);
             
             // Ajouter le message à l'historique
-            historiqueMessages.appendChild(creerMessageAvecAvatar(data.data));
+            insererMessagesGroupes([data.data], false);
             historiqueMessages.scrollTop = historiqueMessages.scrollHeight;
             
             // Mettre à jour dernierMessageId
@@ -656,54 +663,112 @@ function formaterDuree(secondes) {
     }
     
     // ============================================
-    // AUTO-REFRESH INTELLIGENT (ne charge que les nouveaux)
+    // AUTO-REFRESH ADAPTATIF
+    // 3 s quand l'onglet est visible, 15 s quand il est caché.
+    // Une seule requête par cycle : nouveaux messages + accusés de lecture.
     // ============================================
-    function demarrerAutoRefresh() {
-        arreterAutoRefresh();
-        intervalRefresh = setInterval(async () => {
-            if (!conversationActuelleId || !dernierMessageId) return;
-            
-            try {
-                const reponse = await fetch(
-                    `${API_URL}/messages/${conversationActuelleId}/nouveaux?after=${dernierMessageId}`,
-                    { headers }
-                );
-                const data = await reponse.json();
-                
-                if (data.success && data.count > 0) {
-                    // Ajouter seulement les nouveaux
-                    let venantDeLautre = false;
-                    data.data.forEach(msg => {
-                        historiqueMessages.appendChild(creerMessageAvecAvatar(msg));
-                        dernierMessageId = Math.max(dernierMessageId, msg.id);
-                        if (msg.expediteur_id !== user.id) venantDeLautre = true;
-                    });
-                    // Son et vibration seulement si c'est l'autre personne qui écrit
-                    if (venantDeLautre) signalerNouveauMessage();
-                    // Scroll en bas
-                    historiqueMessages.scrollTop = historiqueMessages.scrollHeight;
-                    
-                    // Marquer comme lu
-                    marquerCommeLu(conversationActuelleId);
-                    
-                    // Rafraîchir les conversations pour mettre à jour les aperçus
-                    chargerConversations();
-                }
-            } catch (erreur) {
-                console.error("Erreur auto-refresh:", erreur);
-            }
-        }, 3000);
+    const DELAI_VISIBLE = 3000;
+    const DELAI_CACHE = 15000;
+
+    function delaiRefresh() {
+        return document.hidden ? DELAI_CACHE : DELAI_VISIBLE;
     }
-    
+
+    // Planifie le prochain cycle. On efface toujours l'ancien minuteur d'abord :
+    // il n'y a ainsi jamais deux boucles qui tournent en même temps.
+    function planifierRefresh() {
+        arreterAutoRefresh();
+        if (!conversationActuelleId) return;
+        timerRefresh = setTimeout(cycleRefresh, delaiRefresh());
+    }
+
+    async function cycleRefresh() {
+        timerRefresh = null;
+        if (!conversationActuelleId) return;
+        await rafraichirConversation();
+        planifierRefresh();
+    }
+
+    function demarrerAutoRefresh() {
+        planifierRefresh();
+    }
+
     function arreterAutoRefresh() {
-        if (intervalRefresh) {
-            clearInterval(intervalRefresh);
-            intervalRefresh = null;
+        if (timerRefresh) {
+            clearTimeout(timerRefresh);
+            timerRefresh = null;
         }
     }
-    
-   
-    
+
+    // Retour sur l'onglet : on marque les messages comme lus et on rafraîchit tout de suite
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden || !conversationActuelleId) return;
+        marquerCommeLu(conversationActuelleId);
+        arreterAutoRefresh();
+        cycleRefresh();
+    });
+
+    // Passe les coches de ✓ à ✓✓ pour les messages que l'autre a lus
+    function appliquerAccusesLecture(ids) {
+        ids.forEach(id => {
+            const coche = historiqueMessages.querySelector(`.coche[data-id="${Number(id)}"]`);
+            if (coche && !coche.classList.contains("lu")) {
+                coche.classList.add("lu");
+                coche.textContent = "✓✓";
+                coche.title = "Lu";
+            }
+        });
+    }
+
+    // Va chercher les nouveaux messages et les accusés de lecture
+    async function rafraichirConversation() {
+        if (enRafraichissement) return;
+        const convId = conversationActuelleId;
+        if (!convId) return;
+        enRafraichissement = true;
+
+        try {
+            const reponse = await fetch(
+                `${API_URL}/messages/${convId}/nouveaux?after=${dernierMessageId}`,
+                { headers }
+            );
+            const data = await reponse.json();
+
+            // La personne a changé de conversation pendant l'attente : on ignore la réponse
+            if (convId !== conversationActuelleId || !data.success) return;
+
+            if (data.count > 0) {
+                // On ne force le défilement que si la personne est déjà en bas de la discussion
+                const presDuBas = historiqueMessages.scrollHeight
+                    - historiqueMessages.scrollTop
+                    - historiqueMessages.clientHeight < 150;
+                const venantDeLautre = data.data.some(msg => msg.expediteur_id !== user.id);
+
+                insererMessagesGroupes(data.data, false);
+                dernierMessageId = Math.max(dernierMessageId, ...data.data.map(msg => msg.id));
+
+                if (presDuBas || !venantDeLautre) {
+                    historiqueMessages.scrollTop = historiqueMessages.scrollHeight;
+                }
+
+                if (venantDeLautre) {
+                    signalerNouveauMessage();
+                    // « Lu » seulement si la personne regarde vraiment l'écran
+                    if (!document.hidden) marquerCommeLu(convId);
+                }
+
+                // Met à jour les aperçus dans la liste des conversations
+                chargerConversations();
+            }
+
+            if (Array.isArray(data.lus)) appliquerAccusesLecture(data.lus);
+        } catch (erreur) {
+            console.error("Erreur auto-refresh:", erreur);
+        } finally {
+            enRafraichissement = false;
+        }
+    }
+
     // ============================================
     // MODALE NOUVEAU MESSAGE
     // ============================================
@@ -985,7 +1050,7 @@ function formaterDuree(secondes) {
                 if (!data.success) throw new Error(data.error);
                 
                 // Ajouter le message à la conversation
-                historiqueMessages.appendChild(creerMessageAvecAvatar(data.data));
+                insererMessagesGroupes([data.data], false);
                 historiqueMessages.scrollTop = historiqueMessages.scrollHeight;
                 
                 // Mettre à jour l'ID du dernier message

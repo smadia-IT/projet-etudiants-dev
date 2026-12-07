@@ -1,8 +1,0 @@
-{
-    "routes": [
-        {
-            "src": "^/(?!maintenance\\.html$|\\.well-known/|telechargements/).*$",
-            "dest": "/maintenance.html"
-        }
-    ]
-}
