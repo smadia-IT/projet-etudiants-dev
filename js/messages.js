@@ -447,6 +447,18 @@ document.addEventListener("DOMContentLoaded", function() {
         btnSupprimer.textContent = "🗑️";
         statut.appendChild(btnSupprimer);
     }
+
+    // Bouton signaler : uniquement sur les messages des autres
+    if (!estMoi && msg.id) {
+        const statutAutre = ligne.querySelector(".message-statut");
+        const btnSignaler = document.createElement("button");
+        btnSignaler.className = "btn-signaler-message";
+        btnSignaler.dataset.id = msg.id;
+        btnSignaler.title = "Signaler ce message";
+        btnSignaler.setAttribute("aria-label", "Signaler ce message");
+        btnSignaler.textContent = "🚩";
+        statutAutre.appendChild(btnSignaler);
+    }
     
     // Initialiser le lecteur audio custom si présent
     const audioPlayer = ligne.querySelector(".audio-player");
@@ -567,6 +579,15 @@ function formaterDuree(secondes) {
         }
     });
         // ============================================
+    // SIGNALER UN MESSAGE
+    // ============================================
+    historiqueMessages.addEventListener("click", function (e) {
+        const btn = e.target.closest(".btn-signaler-message");
+        if (!btn) return;
+        ouvrirSignalement("message", btn.dataset.id);
+    });
+
+    // ============================================
     // RÉACTIONS AUX MESSAGES
     // ============================================
     historiqueMessages.addEventListener("click", async function (e) {

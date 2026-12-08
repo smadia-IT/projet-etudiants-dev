@@ -89,6 +89,16 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         }
         
+        // Bouton signaler (connecté, et pas l'auteur du sujet)
+        if (user && post.user_id !== user.id && !document.getElementById("btn-signaler-sujet")) {
+            const btnSignaler = document.createElement("button");
+            btnSignaler.id = "btn-signaler-sujet";
+            btnSignaler.className = "btn-signaler";
+            btnSignaler.textContent = "🚩 Signaler";
+            btnSignaler.addEventListener("click", () => ouvrirSignalement("sujet", post.id));
+            btnSupprimerSujet.insertAdjacentElement("afterend", btnSignaler);
+        }
+        
         // Commentaires
         afficherCommentaires(commentaires);
         
@@ -139,6 +149,7 @@ document.addEventListener("DOMContentLoaded", function() {
         });
         
         const peutSupprimer = user && com.user_id === user.id;
+        const peutSignaler = user && com.user_id !== user.id;
         
         carte.innerHTML = `
             <div class="commentaire-entete">
@@ -150,10 +161,17 @@ document.addEventListener("DOMContentLoaded", function() {
                     </div>
                 </a>
                 ${peutSupprimer ? `<button class="btn-supprimer" data-id="${com.id}">🗑️</button>` : ""}
+                ${peutSignaler ? `<button class="btn-signaler btn-signaler-petit" title="Signaler ce commentaire" aria-label="Signaler ce commentaire">🚩</button>` : ""}
             </div>
             <div class="commentaire-contenu">${escapeHtml(com.contenu)}</div>
         `;
         
+        // Écouteur signaler
+        const btnSignalerCom = carte.querySelector(".btn-signaler");
+        if (btnSignalerCom) {
+            btnSignalerCom.addEventListener("click", () => ouvrirSignalement("commentaire", com.id));
+        }
+
         // Écouteur supprimer
         const btnSuppr = carte.querySelector(".btn-supprimer");
         if (btnSuppr) {

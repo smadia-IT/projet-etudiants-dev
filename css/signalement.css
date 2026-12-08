@@ -1,0 +1,99 @@
+/* ============================================
+   SIGNALEMENT DE CONTENU
+   (la fenêtre réutilise .modale-overlay et .modale)
+   ============================================ */
+
+/* Petit bouton 🚩 à côté de l'heure d'un message */
+.btn-signaler-message {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    opacity: 0.4;
+    padding: 0 4px;
+    font-family: inherit;
+}
+.btn-signaler-message:hover,
+.btn-signaler-message:focus-visible {
+    opacity: 1;
+}
+
+/* Bouton 🚩 des sujets, commentaires et profils */
+.btn-signaler {
+    background: transparent;
+    border: 1px solid var(--couleur-bordure);
+    color: var(--couleur-texte-clair);
+    padding: 6px 12px;
+    border-radius: var(--rayon-petit);
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    transition: all var(--transition-rapide);
+}
+.btn-signaler:hover,
+.btn-signaler:focus-visible {
+    border-color: #dc3545;
+    color: #dc3545;
+}
+.btn-signaler-petit {
+    padding: 2px 8px;
+    border-color: transparent;
+    opacity: 0.6;
+}
+.btn-signaler-petit:hover {
+    opacity: 1;
+}
+
+/* Fenêtre de signalement */
+.signalement-motifs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: var(--espace-moyen);
+}
+.signalement-motif {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon-petit);
+    cursor: pointer;
+    color: var(--couleur-texte);
+    font-size: 15px;
+}
+.signalement-motif:hover {
+    background-color: var(--couleur-fond);
+}
+.signalement-motif:has(input:checked) {
+    border-color: var(--couleur-principale);
+    background-color: var(--couleur-principale-claire);
+}
+.signalement-precision {
+    width: 100%;
+    resize: vertical;
+    padding: 10px 12px;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon-petit);
+    background-color: var(--couleur-carte);
+    color: var(--couleur-texte);
+    font-family: inherit;
+    font-size: 14px;
+}
+.signalement-erreur {
+    color: #dc3545;
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+.signalement-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--espace-petit);
+    margin-top: var(--espace-moyen);
+}
+.signalement-merci {
+    color: var(--couleur-texte);
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 var(--espace-moyen);
+}

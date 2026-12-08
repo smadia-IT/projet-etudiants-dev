@@ -1,4 +1,4 @@
-const CACHE_PAGES = "etudiants-it-v11";
+const CACHE_PAGES = "etudiants-it-v12";
 const CACHE_API = "etudiants-it-api-v1";
 
 const API_ORIGINE = "https://projet-etudiants-it-backend.onrender.com";
@@ -10,7 +10,7 @@ const FICHIERS_ESSENTIELS = [
     "/", "/index.html", "/dictionnaire.html", "/revision.html", "/quiz.html",
     "/documents.html", "/messages.html", "/amis.html", "/chat.html",
     "/forum.html", "/profil.html", "/offline.html","/maintenance.html",
-    "/css/style.css",
+    "/css/style.css", "/css/signalement.css", "/js/signalement.js",
     "/js/config.js","/js/installation.js","/js/invitation.js","/js/app-nav.js", "/js/chargement.js", "/js/theme.js", "/js/nav-dropdown.js",
     "/js/header-auth.js", "/js/avatar-utils.js", "/js/push.js", "/js/chatbot.js",
     "/js/accueil.js", "/js/accueil-dynamique.js", "/js/badges.js", "/js/badges-data.js",

@@ -166,6 +166,15 @@ document.addEventListener("DOMContentLoaded", function() {
             btnAjouter.addEventListener("click", () => envoyerDemande(u.id));
             profilActions.appendChild(btnAjouter);
         }
+
+        // Bouton signaler (connecté, et pas mon propre profil)
+        if (user && u.id !== user.id) {
+            const btnSignaler = document.createElement("button");
+            btnSignaler.className = "btn-signaler";
+            btnSignaler.textContent = "🚩 Signaler";
+            btnSignaler.addEventListener("click", () => ouvrirSignalement("profil", u.id));
+            profilActions.appendChild(btnSignaler);
+        }
     }
     
     // ===== ACTIONS =====
