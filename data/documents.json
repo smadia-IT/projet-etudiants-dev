@@ -1,3 +1,79 @@
 [
-
+  {
+    "titre": "Guide d'hygiène informatique (ANSSI)",
+    "description": "Les 42 mesures de base pour protéger un système d'information : authentification, mises à jour, postes de travail, réseau, supervision. Publié par l'ANSSI, l'agence française de cybersécurité.",
+    "type": "Fiche",
+    "domaine": "Cybersécurité",
+    "taille": "Guide PDF · français",
+    "date": "2026-12-09",
+    "source": "ANSSI (messervices.cyber.gouv.fr)",
+    "licence": "Voir le site de l'éditeur",
+    "fichier": "https://messervices.cyber.gouv.fr/guides/guide-dhygiene-informatique"
+  },
+  {
+    "titre": "Guide de la sécurité des données personnelles (CNIL)",
+    "description": "25 fiches pratiques pour sécuriser des données : authentification, sauvegardes, chiffrement, cloud, applications mobiles, IA, API. Édition de mars 2024. Cadre légal français et européen (RGPD).",
+    "type": "Fiche",
+    "domaine": "Cybersécurité",
+    "taille": "25 fiches · PDF",
+    "date": "2026-12-09",
+    "source": "CNIL (cnil.fr)",
+    "licence": "Voir le site de l'éditeur",
+    "fichier": "https://www.cnil.fr/fr/guide-de-la-securite-des-donnees-personnelles-nouvelle-edition-2024"
+  },
+  {
+    "titre": "Apprendre à programmer avec Python 3 (Gérard Swinnen)",
+    "description": "Livre complet pour apprendre à programmer pas à pas avec Python 3 : bases, fonctions, classes, fenêtres graphiques, fichiers, base de données, applications web. Les solutions des exercices sont à la fin.",
+    "type": "Cours",
+    "domaine": "Programmation",
+    "taille": "Livre PDF · environ 450 p.",
+    "date": "2026-12-09",
+    "source": "Gérard Swinnen (inforef.be)",
+    "licence": "CC BY-NC-SA 2.0 France (usage non commercial)",
+    "fichier": "https://inforef.be/swi/download/apprendre_python3_5.pdf"
+  },
+  {
+    "titre": "Les réseaux de zéro",
+    "description": "Cours complet en français : les bases des réseaux, le modèle OSI, les couches basses et les notions de sécurité réseau. Environ 400 pages.",
+    "type": "Cours",
+    "domaine": "Réseau",
+    "taille": "Cours PDF · environ 400 p.",
+    "date": "2026-12-09",
+    "source": "Vince, publié sur Zeste de Savoir (copie de la bibliothèque de l'enssib)",
+    "licence": "CC BY-NC-ND 2.0 (pas de modification, pas d'usage commercial)",
+    "fichier": "https://www.enssib.fr/bibliotheque-numerique/documents/70347-les-reseaux-de-zero.pdf"
+  },
+  {
+    "titre": "Computer Networking : Principles, Protocols and Practice",
+    "description": "Manuel libre de l'Université catholique de Louvain, en anglais : les principes d'Internet, les protocoles et la pratique. PDF et EPUB gratuits sur le site du projet.",
+    "type": "Cours",
+    "domaine": "Réseau",
+    "taille": "Livre · anglais",
+    "date": "2026-12-09",
+    "source": "Olivier Bonaventure, UCLouvain (inl.info.ucl.ac.be)",
+    "licence": "CC BY 3.0",
+    "fichier": "https://inl.info.ucl.ac.be/CNP3.html"
+  },
+  {
+    "titre": "Bases de données : notes de cours L3 (Yaé Ulrich Gaba)",
+    "description": "Modèle entité-relation, algèbre relationnelle, SQL (requêtes, jointures, agrégation), normalisation, transactions, index, NoSQL. Des exercices à la fin de chaque chapitre.",
+    "type": "Cours",
+    "domaine": "Base de données",
+    "taille": "Cours PDF",
+    "date": "2026-12-09",
+    "source": "Yaé Ulrich Gaba (gabayae.github.io)",
+    "licence": "Non précisée : voir l'auteur",
+    "fichier": "https://gabayae.github.io/courses/bases-donnees/fr/cours.pdf"
+  },
+  {
+    "titre": "Bases de données : introduction et SQL (diapositives)",
+    "description": "70 diapositives pour démarrer : introduction aux bases de données, modèle relationnel, création de tables, requêtes et mises à jour en SQL.",
+    "type": "Résumé",
+    "domaine": "Base de données",
+    "taille": "70 diapositives · PDF",
+    "date": "2026-12-09",
+    "source": "DIU Enseigner l'informatique au lycée (usr.lmf.cnrs.fr)",
+    "licence": "Non précisée : voir l'auteur",
+    "fichier": "https://usr.lmf.cnrs.fr/diu/cours_bd.pdf"
+  }
 ]

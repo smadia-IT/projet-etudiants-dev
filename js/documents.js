@@ -129,6 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 texteRecherche === "" ||
                 doc.titre.toLowerCase().includes(texteRecherche) ||
                 doc.description.toLowerCase().includes(texteRecherche) ||
+                (doc.source || "").toLowerCase().includes(texteRecherche) ||
                 doc.domaine.toLowerCase().includes(texteRecherche);
             return correspondType && correspondDomaine && correspondTexte;
         });
@@ -174,9 +175,27 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // Un lien qui commence par http est un document publié ailleurs (source officielle)
+    function estLienExterne(doc) {
+        return /^https?:\/\//i.test(doc.fichier || "");
+    }
+
     function creerCarte(doc) {
         const carte = document.createElement("article");
         carte.className = "carte-doc";
+        const externe = estLienExterne(doc);
+
+        const ligneSource = (doc.source || doc.licence)
+            ? `<p class="source-doc">
+                    ${doc.source ? "<strong>Source :</strong> " + echapper(doc.source) : ""}
+                    ${doc.source && doc.licence ? "<br>" : ""}
+                    ${doc.licence ? "<strong>Licence :</strong> " + echapper(doc.licence) : ""}
+               </p>`
+            : "";
+
+        const boutonAction = externe
+            ? `<a href="${String(doc.fichier).replace(/"/g, "%22")}" target="_blank" rel="noopener noreferrer" class="btn-telecharger">🔗 Ouvrir le document</a>`
+            : `<a href="${encodeURI(doc.fichier)}" download class="btn-telecharger">⬇️ Télécharger</a>`;
 
         carte.innerHTML = `
             <div class="carte-doc-entete">
@@ -185,6 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
             <h3>📄 ${echapper(doc.titre)}</h3>
             <p>${echapper(doc.description)}</p>
+            ${ligneSource}
             <div class="info-doc">
                 <span class="domaine-doc">${echapper(doc.domaine)}</span>
                 <span>${echapper(doc.taille)}</span>
@@ -193,7 +213,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <span>📅 ${formaterDate(doc.date)}</span>
                 <span class="nb-telechargements">📥 ${getNbTelechargements(doc.titre)}</span>
             </div>
-            <a href="${encodeURI(doc.fichier)}" download class="btn-telecharger">⬇️ Télécharger</a>
+            ${boutonAction}
         `;
 
         carte.querySelector(".btn-telecharger").addEventListener("click", function () {
