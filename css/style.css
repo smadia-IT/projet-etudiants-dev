@@ -4808,3 +4808,5 @@ body.cloche-ouverte {
     background: #ffb300 !important;
     transform: translateY(-1px);
 }
+.coche { font-size: 12px; margin-left: 4px; color: #9aa4b8; }
+.coche.lu { color: #4da3ff; }
