@@ -148,6 +148,16 @@
 
         
 
+        // Inviter des amis : ouvre la fenêtre de partage (js/partage.js)
+        const titreInvitation = document.createElement("div");
+        titreInvitation.className = "app-menu-section";
+        titreInvitation.textContent = "Faire connaître l'appli";
+        tiroir.appendChild(titreInvitation);
+        tiroir.appendChild(creerLienMenu("📲", "Inviter des amis", null, function () {
+            fermerMenu();
+            if (typeof window.ouvrirPartage === "function") window.ouvrirPartage();
+        }));
+
         document.body.appendChild(overlay);
         document.body.appendChild(tiroir);
     }

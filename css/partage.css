@@ -1,0 +1,138 @@
+/* ============================================
+   INVITER DES AMIS
+   (la fenêtre réutilise .modale-overlay et .modale)
+   ============================================ */
+
+/* Ligne : lien + bouton Copier */
+.partage-lien-champ {
+    display: flex;
+    gap: var(--espace-petit);
+    margin-bottom: var(--espace-petit);
+}
+.partage-lien-champ input {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon-petit);
+    background-color: var(--couleur-carte);
+    color: var(--couleur-texte);
+    font-family: inherit;
+    font-size: 14px;
+}
+.partage-lien-champ .partage-copier {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    padding: 10px 14px;
+}
+.partage-retour {
+    min-height: 18px;
+    margin: 0 0 var(--espace-petit);
+    font-size: 13px;
+    color: var(--couleur-texte-clair);
+}
+
+/* Boutons de partage */
+.partage-grille {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espace-petit);
+    margin-bottom: var(--espace-moyen);
+}
+.partage-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 8px;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon-petit);
+    background-color: var(--couleur-carte);
+    color: var(--couleur-texte);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-rapide);
+}
+.partage-btn:hover,
+.partage-btn:focus-visible {
+    border-color: var(--couleur-principale);
+    background-color: var(--couleur-principale-claire);
+    text-decoration: none;
+}
+.partage-btn-principal {
+    grid-column: 1 / -1;
+    background-color: var(--couleur-principale);
+    border-color: var(--couleur-principale);
+    color: #fff;
+}
+.partage-btn-principal:hover,
+.partage-btn-principal:focus-visible {
+    background-color: var(--couleur-principale-fonce);
+    border-color: var(--couleur-principale-fonce);
+}
+
+/* QR code (toujours sur fond blanc pour rester lisible, même en mode sombre) */
+.partage-qr {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border: 1px dashed var(--couleur-bordure);
+    border-radius: var(--rayon-petit);
+}
+.partage-qr img {
+    flex-shrink: 0;
+    width: 112px;
+    height: 112px;
+    background-color: #fff;
+    border-radius: 6px;
+}
+.partage-qr-texte p {
+    margin: 0 0 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--couleur-texte-clair);
+}
+.partage-qr-texte a {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--couleur-principale);
+}
+
+/* Carte d'invitation sur la page d'accueil */
+.carte-invitation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-moyen);
+    flex-wrap: wrap;
+    padding: var(--espace-grand);
+    background-color: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-left: 4px solid var(--couleur-principale);
+    border-radius: var(--rayon-moyen);
+}
+.carte-invitation h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+.carte-invitation p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--couleur-texte-clair);
+}
+.carte-invitation-texte {
+    flex: 1 1 240px;
+}
+
+@media (max-width: 380px) {
+    .partage-qr {
+        flex-direction: column;
+        text-align: center;
+    }
+}
