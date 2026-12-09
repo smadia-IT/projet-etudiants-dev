@@ -8,7 +8,7 @@
     // Adresse officielle de l'appli. Si le site change d'adresse, c'est ici (et dans le QR code) qu'il faut la changer.
     const URL_APPLI = "https://projet-etudiants-it.vercel.app";
     const TITRE = "Étudiants IT";
-    const MESSAGE = "Salut 👋 Je t'invite sur Étudiants IT, l'app gratuite des étudiants en informatique : dictionnaire de plus de 600 mots, quiz, forum, messagerie et documents de cours.";
+    const MESSAGE = "Salut 👋 Je t'invite sur Étudiants IT, l'app gratuite des étudiants en informatique et de toute personne passionnée par l'informatique : un dictionnaire de plus de 600 mots d'informatique, quiz, forum, messagerie et documents de cours.";
     const MESSAGE_COMPLET = MESSAGE + "\n\n👉 " + URL_APPLI;
 
     let fond = null;
