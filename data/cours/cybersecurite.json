@@ -1,0 +1,585 @@
+{
+ "id": "cybersecurite",
+ "titre": "Cybersécurité",
+ "icone": "🛡️",
+ "couleur": "#a61b1b",
+ "description": "Protéger tes comptes, tes données et tes appareils, et reconnaître les attaques courantes.",
+ "notions": [
+  {
+   "id": "cid",
+   "titre": "Les trois piliers de la sécurité",
+   "resume": "Confidentialité, intégrité, disponibilité.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Protéger un système informatique, c'est protéger trois choses. Les spécialistes les appellent la **triade CID** (« CIA » en anglais)."
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Confidentialité** : seules les personnes autorisées peuvent lire l'information. Exemple : tes messages privés.",
+      "**Intégrité** : l'information n'est pas modifiée sans autorisation. Exemple : ta note ne doit pas être changée par quelqu'un d'autre.",
+      "**Disponibilité** : l'information et les services sont accessibles quand on en a besoin. Exemple : le site de ton université ne doit pas tomber en panne le jour des résultats."
+     ]
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Incident",
+      "Pilier touché"
+     ],
+     "lignes": [
+      [
+       "Un inconnu lit tes messages privés",
+       "Confidentialité"
+      ],
+      [
+       "Un pirate change des notes dans une base de données",
+       "Intégrité"
+      ],
+      [
+       "Une attaque rend le site d'une banque inaccessible",
+       "Disponibilité"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Vulnérabilité, menace et risque"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "Une **vulnérabilité** est une faiblesse : un logiciel pas à jour, un mot de passe faible.",
+      "Une **menace** est ce qui peut exploiter cette faiblesse : un pirate, un virus.",
+      "Le **risque** combine la probabilité qu'un incident arrive et sa gravité."
+     ]
+    }
+   ],
+   "retenir": [
+    "Confidentialité, intégrité, disponibilité : les trois piliers.",
+    "Une vulnérabilité est une faiblesse.",
+    "Le risque dépend de la probabilité et de la gravité d'un incident."
+   ],
+   "questions": [
+    {
+     "q": "Un pirate modifie les notes d'une base de données. Quel pilier est touché ?",
+     "choix": [
+      "Confidentialité",
+      "Intégrité",
+      "Disponibilité",
+      "Aucun"
+     ],
+     "bonne": 1,
+     "explication": "Les données ont été modifiées sans autorisation : c'est l'intégrité."
+    },
+    {
+     "q": "Une attaque rend un site inaccessible. Quel pilier est touché ?",
+     "choix": [
+      "Intégrité",
+      "Confidentialité",
+      "Disponibilité",
+      "Aucun"
+     ],
+     "bonne": 2,
+     "explication": "Le service n'est plus disponible pour ceux qui en ont besoin."
+    },
+    {
+     "q": "Un logiciel jamais mis à jour contient une faille. Cette faille est une…",
+     "choix": [
+      "menace",
+      "vulnérabilité",
+      "sauvegarde",
+      "identité"
+     ],
+     "bonne": 1,
+     "explication": "Une faille est une faiblesse : une vulnérabilité."
+    }
+   ]
+  },
+  {
+   "id": "mots-de-passe",
+   "titre": "Mots de passe et double authentification",
+   "resume": "Créer des accès solides et ajouter une deuxième barrière.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Ton mot de passe protège ton compte, ton argent et ta vie privée. La plupart des piratages de comptes viennent de mots de passe faibles, réutilisés ou volés."
+    },
+    {
+     "t": "h",
+     "x": "Un bon mot de passe"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Long** : au moins 12 caractères. La longueur compte plus que la complexité.",
+      "**Unique** : un mot de passe différent pour chaque compte. Si un site est piraté, les autres comptes restent protégés.",
+      "**Imprévisible** : évite ton prénom, ta date de naissance, `123456`, `azerty`, `motdepasse`."
+     ]
+    },
+    {
+     "t": "astuce",
+     "x": "Une **phrase de passe** est facile à retenir et difficile à deviner : trois ou quatre mots sans lien entre eux. Ne copie pas cet exemple, invente la tienne : `manguier-bleu-train-lundi`."
+    },
+    {
+     "t": "h",
+     "x": "Le gestionnaire de mots de passe"
+    },
+    {
+     "t": "p",
+     "x": "Impossible de retenir des dizaines de mots de passe longs et uniques. Un **gestionnaire de mots de passe** les range dans un coffre protégé par un seul mot de passe principal solide."
+    },
+    {
+     "t": "h",
+     "x": "La double authentification (2FA)"
+    },
+    {
+     "t": "p",
+     "x": "La **double authentification** demande une seconde preuve en plus du mot de passe : un code généré par une application d'authentification, un code reçu par SMS, ou une clé physique. Même si quelqu'un vole ton mot de passe, il ne peut pas entrer sans ce second élément."
+    },
+    {
+     "t": "attention",
+     "x": "Ne donne jamais un code de vérification à personne, même à quelqu'un qui dit venir du support d'une entreprise."
+    }
+   ],
+   "retenir": [
+    "Un bon mot de passe est long, unique et imprévisible.",
+    "Un gestionnaire de mots de passe évite d'avoir à tout retenir.",
+    "La double authentification ajoute une deuxième preuve."
+   ],
+   "questions": [
+    {
+     "q": "Qu'est-ce qui rend un mot de passe plus solide ?",
+     "choix": [
+      "Sa longueur et le fait qu'il soit unique",
+      "Qu'il contienne ton prénom",
+      "Qu'il soit court avec un chiffre",
+      "Qu'il soit utilisé partout"
+     ],
+     "bonne": 0,
+     "explication": "Un mot de passe long et utilisé pour un seul compte est le plus difficile à deviner et à réutiliser."
+    },
+    {
+     "q": "À quoi sert la double authentification ?",
+     "choix": [
+      "À remplacer le mot de passe",
+      "À ajouter une deuxième preuve en plus du mot de passe",
+      "À supprimer les virus",
+      "À accélérer la connexion"
+     ],
+     "bonne": 1,
+     "explication": "Avec le mot de passe seul, un voleur peut entrer. Avec la deuxième preuve, il est bloqué."
+    },
+    {
+     "q": "Un site est piraté et tu utilisais le même mot de passe ailleurs. Que fais-tu ?",
+     "choix": [
+      "Rien",
+      "Je change au plus vite le mot de passe de tous les comptes concernés",
+      "J'attends un mois",
+      "Je ne change que le mot de passe de mon e-mail"
+     ],
+     "bonne": 1,
+     "explication": "Les pirates essaient les mots de passe volés sur d'autres sites."
+    }
+   ]
+  },
+  {
+   "id": "phishing",
+   "titre": "Phishing et ingénierie sociale",
+   "resume": "Reconnaître les messages qui cherchent à te piéger.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Beaucoup d'attaques ne piratent pas une machine : elles piratent la **confiance** d'une personne. C'est l'**ingénierie sociale**."
+    },
+    {
+     "t": "p",
+     "x": "Le **phishing** (hameçonnage) est un message qui imite une organisation de confiance (banque, opérateur, réseau social, école) pour te pousser à cliquer sur un lien piégé ou à donner tes informations. Il arrive par e-mail, SMS, WhatsApp ou réseaux sociaux."
+    },
+    {
+     "t": "h",
+     "x": "Les signaux d'alerte"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "Un **sentiment d'urgence** ou de menace : « ton compte sera fermé dans 24 heures ».",
+      "Une **adresse d'expéditeur** ou un **lien** légèrement différent du vrai, par exemple `faceb00k-secure.com`.",
+      "Une demande de **mot de passe, de code reçu par SMS ou de données bancaires**.",
+      "Un **cadeau trop beau** pour être vrai : un gain à un concours auquel tu n'as pas participé.",
+      "Des **fautes** ou un ton étrange. Attention : certains messages sont très bien écrits."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Que faire ?"
+    },
+    {
+     "t": "etapes",
+     "x": [
+      "Ne clique pas et ne réponds pas.",
+      "Vérifie par un autre moyen : ouvre le site toi-même ou appelle le numéro officiel.",
+      "Signale le message, puis supprime-le.",
+      "Si tu as déjà donné un mot de passe : change-le tout de suite et active la double authentification."
+     ]
+    },
+    {
+     "t": "exemple",
+     "x": "Tu reçois un SMS : « Ton compte de paiement mobile est bloqué, clique ici pour le réactiver. » Un vrai service ne te demande pas de saisir ton code secret sur un lien reçu par SMS. Contacte-le par ses canaux officiels."
+    }
+   ],
+   "retenir": [
+    "Le phishing cherche à te faire cliquer ou donner des informations.",
+    "L'urgence et la peur sont des signaux d'alerte.",
+    "Vérifie toujours par un autre canal avant d'agir."
+   ],
+   "questions": [
+    {
+     "q": "Quel est le but principal du phishing ?",
+     "choix": [
+      "Réparer ton ordinateur",
+      "Te pousser à donner des informations ou à cliquer sur un lien piégé",
+      "T'offrir un cadeau",
+      "Mettre à jour tes logiciels"
+     ],
+     "bonne": 1,
+     "explication": "Le message imite quelqu'un de confiance pour te piéger."
+    },
+    {
+     "q": "Un message te dit : « Agis dans l'heure ou ton compte sera supprimé ». C'est…",
+     "choix": [
+      "un signal d'alerte : l'urgence est une technique classique",
+      "un signe de sérieux",
+      "une obligation légale",
+      "sans importance"
+     ],
+     "bonne": 0,
+     "explication": "Les arnaqueurs créent l'urgence pour t'empêcher de réfléchir."
+    },
+    {
+     "q": "Tu as saisi ton mot de passe sur un faux site. Que fais-tu en premier ?",
+     "choix": [
+      "Rien",
+      "Je change tout de suite ce mot de passe (et ceux qui lui ressemblent)",
+      "J'éteins le téléphone pendant une semaine",
+      "Je supprime mon compte"
+     ],
+     "bonne": 1,
+     "explication": "Il faut agir avant que l'attaquant ne s'en serve."
+    }
+   ]
+  },
+  {
+   "id": "malwares",
+   "titre": "Virus, ransomwares et autres malwares",
+   "resume": "Les principaux logiciels malveillants et comment s'en protéger.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un **malware** (logiciel malveillant) est un programme créé pour nuire : voler, détruire, espionner ou bloquer. Il se cache souvent dans un fichier ou un lien d'apparence normale."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Type",
+      "Ce qu'il fait"
+     ],
+     "lignes": [
+      [
+       "Virus",
+       "S'attache à un fichier ou à un programme et se propage quand on l'ouvre"
+      ],
+      [
+       "Ver (worm)",
+       "Se copie tout seul d'un ordinateur à l'autre à travers le réseau"
+      ],
+      [
+       "Cheval de Troie",
+       "Se fait passer pour un logiciel utile, mais fait autre chose en cachette"
+      ],
+      [
+       "Ransomware (rançongiciel)",
+       "Chiffre tes fichiers et demande de l'argent pour les rendre"
+      ],
+      [
+       "Spyware (logiciel espion)",
+       "Observe ce que tu fais et envoie les informations à l'attaquant"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Comment ils arrivent"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "des pièces jointes et des liens reçus par message ;",
+      "des logiciels piratés ou téléchargés sur des sites douteux ;",
+      "des clés USB inconnues ;",
+      "des applications installées hors des boutiques officielles."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Se protéger"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "Garde le système et les applications **à jour**.",
+      "Utilise un **antivirus** sérieux (Microsoft Defender, déjà inclus dans Windows, suffit pour beaucoup d'usages).",
+      "N'ouvre pas les pièces jointes inattendues.",
+      "Fais des **sauvegardes** régulières : c'est la meilleure défense contre un ransomware."
+     ]
+    },
+    {
+     "t": "astuce",
+     "x": "Applique la **règle 3-2-1** : 3 copies de tes fichiers importants, sur 2 supports différents, dont 1 copie hors de chez toi (par exemple dans le cloud)."
+    },
+    {
+     "t": "attention",
+     "x": "Payer la rançon ne garantit pas de récupérer tes fichiers, et encourage les attaquants."
+    }
+   ],
+   "retenir": [
+    "Un malware est un logiciel conçu pour nuire.",
+    "Le ransomware chiffre tes fichiers pour demander de l'argent.",
+    "Les sauvegardes (règle 3-2-1) et les mises à jour sont tes meilleures protections."
+   ],
+   "questions": [
+    {
+     "q": "Quel malware chiffre tes fichiers et demande de l'argent ?",
+     "choix": [
+      "Un spyware",
+      "Un ransomware",
+      "Un ver",
+      "Un cookie"
+     ],
+     "bonne": 1,
+     "explication": "Le ransomware (rançongiciel) bloque tes fichiers contre une rançon."
+    },
+    {
+     "q": "Un programme qui se présente comme un jeu utile mais ouvre une porte à un pirate est un…",
+     "choix": [
+      "cheval de Troie",
+      "pare-feu",
+      "routeur",
+      "pilote"
+     ],
+     "bonne": 0,
+     "explication": "Comme le cheval de la légende, il cache sa vraie nature."
+    },
+    {
+     "q": "Quelle est la meilleure protection contre la perte de fichiers à cause d'un ransomware ?",
+     "choix": [
+      "Des sauvegardes régulières",
+      "Payer rapidement",
+      "Éteindre le Wi-Fi",
+      "Changer le fond d'écran"
+     ],
+     "bonne": 0,
+     "explication": "Avec une copie à l'abri, tu peux restaurer tes fichiers sans payer."
+    }
+   ]
+  },
+  {
+   "id": "chiffrement",
+   "titre": "Chiffrement et hachage",
+   "resume": "Rendre une information illisible, et pourquoi on ne stocke pas les mots de passe en clair.",
+   "duree": 6,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Le **chiffrement** transforme un message lisible en message illisible grâce à une **clé**. Seule une personne qui possède la bonne clé peut le remettre en clair (le **déchiffrer**)."
+    },
+    {
+     "t": "flux",
+     "x": [
+      "Message clair",
+      "Chiffrement + clé",
+      "Message illisible",
+      "Déchiffrement + clé",
+      "Message clair"
+     ]
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Chiffrement symétrique** : la même clé chiffre et déchiffre. C'est rapide, mais il faut transmettre la clé de façon sûre.",
+      "**Chiffrement asymétrique** : une clé publique chiffre, une clé privée déchiffre. Tout le monde peut t'envoyer un message chiffré avec ta clé publique, mais toi seul peux le lire avec ta clé privée."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "HTTPS et les messageries chiffrées de bout en bout, comme WhatsApp, utilisent ces techniques pour protéger tes échanges."
+    },
+    {
+     "t": "h",
+     "x": "Le hachage"
+    },
+    {
+     "t": "p",
+     "x": "Le **hachage** transforme une donnée en une **empreinte** de longueur fixe. Contrairement au chiffrement, on ne peut pas revenir en arrière : à partir de l'empreinte, on ne retrouve pas la donnée d'origine par simple calcul. Et la moindre modification de la donnée change complètement l'empreinte."
+    },
+    {
+     "t": "p",
+     "x": "C'est pourquoi les sites sérieux ne gardent pas ton mot de passe : ils gardent seulement son empreinte. Quand tu te connectes, le site calcule l'empreinte de ce que tu tapes et la compare à celle qui est enregistrée. Si la base de données est volée, les mots de passe ne s'y lisent pas directement. Étudiants IT fonctionne ainsi."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "",
+      "Chiffrement",
+      "Hachage"
+     ],
+     "lignes": [
+      [
+       "Retour en arrière possible ?",
+       "Oui, avec la clé",
+       "Non"
+      ],
+      [
+       "Sert à",
+       "Protéger un message qu'on veut relire",
+       "Vérifier une donnée ou un mot de passe sans la stocker"
+      ]
+     ]
+    }
+   ],
+   "retenir": [
+    "Le chiffrement rend un message illisible sans la clé.",
+    "Le hachage est à sens unique.",
+    "Un site sérieux stocke l'empreinte du mot de passe, pas le mot de passe."
+   ],
+   "questions": [
+    {
+     "q": "Que faut-il pour déchiffrer un message chiffré ?",
+     "choix": [
+      "La bonne clé",
+      "Un antivirus",
+      "Un routeur",
+      "Rien du tout"
+     ],
+     "bonne": 0,
+     "explication": "Sans la clé, le message reste illisible."
+    },
+    {
+     "q": "Le hachage est une opération…",
+     "choix": [
+      "à sens unique : on ne revient pas à la donnée d'origine par simple calcul",
+      "réversible avec une clé",
+      "qui compresse une image",
+      "qui accélère Internet"
+     ],
+     "bonne": 0,
+     "explication": "On peut vérifier une empreinte, mais on ne la « défait » pas."
+    },
+    {
+     "q": "Pourquoi un site sérieux garde-t-il seulement l'empreinte de ton mot de passe ?",
+     "choix": [
+      "Pour qu'un vol de la base de données ne révèle pas directement les mots de passe",
+      "Pour économiser de l'espace",
+      "Pour te l'envoyer par e-mail si tu l'oublies",
+      "Pour le montrer à l'administrateur"
+     ],
+     "bonne": 0,
+     "explication": "Même l'administrateur ne peut pas lire ton mot de passe."
+    }
+   ]
+  },
+  {
+   "id": "habitudes",
+   "titre": "Les bons réflexes au quotidien",
+   "resume": "Mises à jour, Wi-Fi public, permissions : les habitudes qui comptent.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "h",
+     "x": "Mets à jour"
+    },
+    {
+     "t": "p",
+     "x": "Les mises à jour corrigent des failles que les pirates connaissent déjà. Active les mises à jour automatiques du système et des applications."
+    },
+    {
+     "t": "h",
+     "x": "Méfie-toi du Wi-Fi public"
+    },
+    {
+     "t": "p",
+     "x": "Sur un Wi-Fi ouvert (café, gare), d'autres personnes sont connectées au même réseau. Évite d'y saisir des mots de passe sensibles ou d'y faire des opérations bancaires, et préfère ta connexion mobile. Un **VPN** chiffre ton trafic entre ton appareil et le serveur du VPN, ce qui aide sur un réseau public. Choisis un service de confiance."
+    },
+    {
+     "t": "h",
+     "x": "Vérifie les permissions"
+    },
+    {
+     "t": "p",
+     "x": "Une application de lampe torche n'a pas besoin d'accéder à tes contacts. Refuse les autorisations qui ne correspondent pas à l'usage de l'application."
+    },
+    {
+     "t": "h",
+     "x": "Verrouille tes appareils"
+    },
+    {
+     "t": "p",
+     "x": "Utilise un code ou une empreinte, et verrouille l'écran quand tu t'éloignes. Un téléphone volé et non verrouillé donne accès à tout."
+    },
+    {
+     "t": "h",
+     "x": "Partage avec prudence"
+    },
+    {
+     "t": "p",
+     "x": "Ce que tu publies reste souvent en ligne longtemps. Évite de partager ton adresse, tes documents d'identité ou tes codes."
+    }
+   ],
+   "retenir": [
+    "Installe les mises à jour.",
+    "Sur un Wi-Fi public, évite les opérations sensibles.",
+    "Refuse les permissions inutiles et verrouille tes appareils."
+   ],
+   "questions": [
+    {
+     "q": "Pourquoi installer rapidement les mises à jour ?",
+     "choix": [
+      "Elles corrigent des failles de sécurité connues",
+      "Elles changent seulement les couleurs",
+      "Elles ralentissent les virus",
+      "Elles sont obligatoires par la loi"
+     ],
+     "bonne": 0,
+     "explication": "Les pirates exploitent les failles déjà publiées."
+    },
+    {
+     "q": "Sur un Wi-Fi public, qu'est-il préférable d'éviter ?",
+     "choix": [
+      "Lire un article",
+      "Saisir des mots de passe sensibles ou faire des opérations bancaires",
+      "Écouter de la musique",
+      "Regarder les actualités"
+     ],
+     "bonne": 1,
+     "explication": "Sur un réseau partagé, tes échanges sont plus exposés."
+    },
+    {
+     "q": "Une application de lampe torche demande l'accès à tes contacts. Que fais-tu ?",
+     "choix": [
+      "J'accepte, ça ne coûte rien",
+      "Je refuse : cette permission ne correspond pas à son usage",
+      "J'accepte et je la partage",
+      "Je désactive l'écran"
+     ],
+     "bonne": 1,
+     "explication": "Une application ne doit avoir que les permissions dont elle a besoin."
+    }
+   ]
+  }
+ ]
+}

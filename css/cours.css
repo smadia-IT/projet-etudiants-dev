@@ -1,0 +1,862 @@
+/* ============================================
+   PAGE COURS
+   Idée : un cahier de cours. Une couleur par matière (--accent),
+   des titres à empattement, une colonne de lecture étroite.
+   ============================================ */
+
+.cours-page {
+    --cours-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --cours-mono: Consolas, "SF Mono", Menlo, "Courier New", monospace;
+    max-width: 1100px;
+}
+
+.cours-page h1:focus,
+.cours-page p:focus {
+    outline: none;
+}
+
+.cours-chargement {
+    text-align: center;
+    color: var(--couleur-texte-clair);
+    font-style: italic;
+    padding: 60px 0;
+}
+
+/* ---------- Titres et textes communs ---------- */
+.cours-page .cours-titre {
+    font-family: var(--cours-serif);
+    font-size: clamp(30px, 5.5vw, 44px);
+    line-height: 1.15;
+    font-weight: 700;
+    text-align: left;
+    color: var(--couleur-texte);
+    margin: 0 0 12px;
+}
+.cours-page .cours-titre-lecon {
+    font-size: clamp(28px, 5vw, 38px);
+    margin-bottom: 8px;
+}
+.cours-intro {
+    color: var(--couleur-texte-clair);
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 62ch;
+    margin: 0 0 16px;
+}
+.cours-meta {
+    color: var(--couleur-texte-clair);
+    font-size: 14px;
+    margin: 0 0 16px;
+}
+.cours-grande-icone {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
+    border-radius: 16px;
+    background: var(--accent, var(--couleur-principale-claire));
+    font-size: 34px;
+}
+.cours-chiffres {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 20px;
+}
+.cours-chiffres li {
+    background: var(--couleur-principale-claire);
+    color: var(--couleur-principale);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.cours-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 4px 0 8px;
+}
+.cours-actions-centre {
+    justify-content: center;
+}
+.cours-actions .btn-primaire,
+.cours-actions .btn-secondaire {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+}
+.cours-lien-retour {
+    flex-basis: 100%;
+    text-align: center;
+    font-size: 15px;
+    margin-top: 4px;
+}
+
+/* ---------- Barre de progression ---------- */
+.cours-barre {
+    height: 8px;
+    background: var(--couleur-bordure);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.cours-barre span {
+    display: block;
+    height: 100%;
+    min-width: 0;
+    background: var(--accent, var(--couleur-principale));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+.cours-suivi {
+    max-width: 420px;
+    margin: 4px 0 18px;
+}
+.cours-suivi-texte {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--couleur-texte);
+}
+
+/* ---------- Accueil : les domaines ---------- */
+.cours-entete {
+    padding: 8px 0 24px;
+    max-width: 780px;
+}
+.cours-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+}
+.cours-carte {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 18px 16px;
+    background: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-left: 6px solid var(--accent);
+    border-radius: 12px;
+    box-shadow: var(--ombre-legere);
+    color: var(--couleur-texte);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cours-carte:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ombre-moyenne);
+    text-decoration: none;
+}
+.cours-carte:focus-visible,
+.cours-etape-lien:focus-visible,
+.cours-pager-lien:focus-visible {
+    outline: 3px solid var(--couleur-principale);
+    outline-offset: 2px;
+}
+.cours-carte-haut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.cours-carte-icone {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--accent);
+    font-size: 26px;
+}
+.cours-etiquette {
+    background: var(--couleur-accent);
+    color: #3b2f00;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+.cours-page .cours-carte-titre {
+    font-family: var(--cours-serif);
+    font-size: 21px;
+    line-height: 1.25;
+    color: var(--couleur-texte);
+    margin: 4px 0 0;
+    padding: 0;
+    border: none;
+}
+.cours-carte-desc {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--couleur-texte-clair);
+    flex-grow: 1;
+}
+.cours-carte-meta {
+    margin: 0;
+    font-size: 13px;
+    color: var(--couleur-texte-clair);
+}
+.cours-carte-fait {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--couleur-texte);
+}
+.cours-bas {
+    margin: 32px 0 8px;
+    font-size: 15px;
+    color: var(--couleur-texte-clair);
+}
+
+/* ---------- Domaine : le parcours ---------- */
+.cours-ariane {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--couleur-texte-clair);
+}
+.cours-ariane-ici {
+    color: var(--couleur-texte);
+    font-weight: 600;
+}
+.cours-ariane-sep {
+    opacity: 0.6;
+}
+.cours-parcours {
+    list-style: none;
+    max-width: 780px;
+    margin: 4px 0 0;
+    padding: 0;
+}
+.cours-etape {
+    position: relative;
+    margin-bottom: 14px;
+}
+.cours-etape:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 35px;
+    top: 100%;
+    width: 3px;
+    height: 14px;
+    background: var(--couleur-bordure);
+}
+.cours-etape.est-fait:not(:last-child)::after {
+    background: var(--accent);
+}
+.cours-etape-lien {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 12px;
+    box-shadow: var(--ombre-legere);
+    color: var(--couleur-texte);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cours-etape-lien:hover {
+    transform: translateX(3px);
+    box-shadow: var(--ombre-moyenne);
+    text-decoration: none;
+}
+.cours-numero {
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--couleur-carte);
+    border: 3px solid var(--accent);
+    color: var(--couleur-texte);
+    font-weight: 700;
+    font-size: 16px;
+}
+.cours-etape.est-fait .cours-numero {
+    background: var(--accent);
+    color: #fff;
+}
+.cours-etape-corps {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+}
+.cours-etape-titre {
+    font-family: var(--cours-serif);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.cours-etape-resume {
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--couleur-texte-clair);
+}
+.cours-etape-meta {
+    font-size: 12.5px;
+    color: var(--couleur-texte-clair);
+    opacity: 0.85;
+}
+.cours-note {
+    flex: 0 0 auto;
+    align-self: center;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--couleur-principale-claire);
+    color: var(--couleur-principale);
+}
+
+/* ---------- Leçon ---------- */
+.cours-lecon-page {
+    max-width: 760px;
+    margin: 0 auto;
+}
+.cours-lecon-entete {
+    margin-bottom: 24px;
+}
+.cours-kicker {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+.cours-deja {
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--couleur-texte-clair);
+}
+.cours-lecon {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--couleur-texte);
+}
+.cours-lecon p {
+    margin: 0 0 16px;
+}
+.cours-page .cours-h {
+    font-family: var(--cours-serif);
+    font-size: 24px;
+    line-height: 1.25;
+    color: var(--couleur-texte);
+    margin: 36px 0 12px;
+    padding: 0 0 0 12px;
+    border: none;
+    border-left: 5px solid var(--accent);
+}
+.cours-liste {
+    margin: 0 0 16px;
+    padding-left: 22px;
+}
+.cours-liste li {
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+.cours-liste li::marker {
+    color: var(--accent);
+    font-weight: 700;
+}
+.cours-etapes {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: etape;
+}
+.cours-etapes li {
+    position: relative;
+    counter-increment: etape;
+    min-height: 32px;
+    padding-left: 46px;
+    margin-bottom: 12px;
+}
+.cours-etapes li::before {
+    content: counter(etape);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+}
+.cours-code-inline {
+    font-family: var(--cours-mono);
+    font-size: 0.9em;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(127, 127, 127, 0.18);
+    color: var(--couleur-texte);
+    word-break: break-word;
+}
+
+/* Encadrés : exemple, astuce, attention */
+.cours-encart {
+    margin: 22px 0;
+    padding: 14px 16px;
+    border-left: 5px solid;
+    border-radius: 10px;
+}
+.cours-lecon .cours-encart p {
+    margin: 0;
+}
+.cours-encart-etiquette {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.cours-exemple   { background: rgba(26, 115, 232, 0.09); border-color: #1a73e8; }
+.cours-astuce    { background: rgba(30, 140, 80, 0.10);  border-color: #1e8c50; }
+.cours-attention { background: rgba(255, 170, 0, 0.15);  border-color: #e09a00; }
+body.dark .cours-exemple   { background: rgba(74, 158, 255, 0.15); border-color: #4a9eff; }
+body.dark .cours-astuce    { background: rgba(60, 190, 120, 0.14); border-color: #3cbe78; }
+body.dark .cours-attention { background: rgba(255, 190, 40, 0.14); border-color: #ffbe28; }
+
+/* Code : toujours sur fond sombre, dans les deux thèmes */
+.cours-code {
+    margin: 20px 0;
+    background: #0f1424;
+    color: #e8ecf5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.cours-code-langue {
+    padding: 8px 14px;
+    background: #1c2340;
+    color: #a9b8dd;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.cours-code pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: var(--cours-mono);
+    font-size: 14.5px;
+    line-height: 1.6;
+    tab-size: 4;
+}
+.cours-code pre:focus-visible,
+.cours-tableau:focus-visible {
+    outline: 3px solid var(--couleur-principale);
+    outline-offset: -3px;
+}
+.cours-code code {
+    font: inherit;
+    white-space: pre;
+}
+
+/* Tableaux */
+.cours-tableau {
+    margin: 22px 0;
+    overflow-x: auto;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 10px;
+    background: var(--couleur-carte);
+}
+.cours-tableau table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.cours-tableau caption {
+    padding: 10px 14px 4px;
+    text-align: left;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--couleur-texte-clair);
+}
+.cours-tableau th,
+.cours-tableau td {
+    padding: 9px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+.cours-tableau th {
+    background: var(--couleur-principale-claire);
+    color: var(--couleur-texte);
+    font-weight: 700;
+    white-space: nowrap;
+}
+.cours-tableau tbody tr:last-child td {
+    border-bottom: none;
+}
+.cours-tableau .cours-code-inline {
+    white-space: nowrap;
+}
+
+/* Schémas : A → B → C */
+.cours-flux {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+.cours-flux-etape {
+    padding: 10px 14px;
+    background: var(--couleur-carte);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+}
+.cours-flux-fleche::before {
+    content: "→";
+    font-size: 22px;
+    color: var(--couleur-texte-clair);
+}
+
+/* À retenir */
+.cours-retenir {
+    margin: 36px 0 8px;
+    padding: 18px 20px 8px;
+    background: var(--couleur-carte);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+}
+.cours-page .cours-retenir-titre {
+    font-family: var(--cours-serif);
+    font-size: 21px;
+    margin: 0 0 10px;
+    padding: 0;
+    border: none;
+    color: var(--couleur-texte);
+}
+.cours-retenir .cours-liste li {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ---------- Les 3 questions ---------- */
+.cours-quiz {
+    margin: 40px 0 28px;
+    padding: 22px;
+    background: var(--couleur-carte);
+    border-top: 6px solid var(--accent);
+    border-radius: 16px;
+    box-shadow: var(--ombre-moyenne);
+}
+.cours-page .cours-quiz-titre {
+    font-family: var(--cours-serif);
+    font-size: 24px;
+    margin: 0 0 16px;
+    padding: 0;
+    border: none;
+    color: var(--couleur-texte);
+}
+.cours-q-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+.cours-q-compteur {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--couleur-texte-clair);
+}
+.cours-q-points span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: var(--couleur-bordure);
+}
+.cours-q-points span.fait {
+    background: var(--accent);
+}
+.cours-q-points span.courant {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.cours-q-texte {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--couleur-texte);
+}
+.cours-choix {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.cours-choix-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    background: var(--couleur-carte);
+    border: 2px solid var(--couleur-bordure);
+    border-radius: 12px;
+    color: var(--couleur-texte);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.cours-choix-btn:hover:not(:disabled) {
+    border-color: var(--couleur-principale);
+    background: var(--couleur-principale-claire);
+}
+.cours-choix-btn:focus-visible {
+    outline: 3px solid var(--couleur-principale);
+    outline-offset: 2px;
+}
+.cours-choix-lettre {
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--couleur-principale-claire);
+    color: var(--couleur-principale);
+    font-weight: 700;
+    font-size: 14px;
+}
+.cours-choix-texte {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.cours-choix-marque {
+    flex: 0 0 auto;
+    font-weight: 700;
+    font-size: 18px;
+}
+.cours-choix-btn:disabled {
+    cursor: default;
+    color: var(--couleur-texte);
+}
+.cours-choix-btn:disabled:not(.est-bon):not(.est-faux) {
+    opacity: 0.6;
+}
+.cours-choix-btn.est-bon {
+    border-color: #1e9e5a;
+    background: rgba(30, 158, 90, 0.13);
+}
+.cours-choix-btn.est-bon .cours-choix-lettre,
+.cours-choix-btn.est-bon .cours-choix-marque {
+    background: #1e9e5a;
+    color: #fff;
+}
+.cours-choix-btn.est-bon .cours-choix-marque {
+    background: none;
+    color: #1e9e5a;
+}
+.cours-choix-btn.est-faux {
+    border-color: #d93025;
+    background: rgba(217, 48, 37, 0.10);
+}
+.cours-choix-btn.est-faux .cours-choix-lettre {
+    background: #d93025;
+    color: #fff;
+}
+.cours-choix-btn.est-faux .cours-choix-marque {
+    color: #d93025;
+}
+body.dark .cours-choix-btn.est-bon .cours-choix-marque { color: #5fd48f; }
+body.dark .cours-choix-btn.est-faux .cours-choix-marque { color: #ff7a70; }
+
+.cours-retour {
+    margin-top: 14px;
+}
+.cours-verdict {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.cours-verdict.est-bon { color: #137a42; }
+.cours-verdict.est-faux { color: #c5221f; }
+body.dark .cours-verdict.est-bon { color: #5fd48f; }
+body.dark .cours-verdict.est-faux { color: #ff7a70; }
+.cours-explication {
+    margin: 0 0 14px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--couleur-texte);
+}
+.cours-q-suite {
+    max-width: 100%;
+}
+
+.cours-resultat {
+    text-align: center;
+    padding: 6px 0;
+}
+.cours-score {
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 14px;
+    border: 6px solid var(--accent);
+    border-radius: 50%;
+    font-family: var(--cours-serif);
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--couleur-texte);
+}
+.cours-resultat-texte {
+    margin: 0 auto 18px;
+    max-width: 46ch;
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--couleur-texte);
+}
+
+/* ---------- Notion précédente / suivante ---------- */
+.cours-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 8px 0 24px;
+}
+.cours-pager-lien {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 16px;
+    background: var(--couleur-carte);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 12px;
+    color: var(--couleur-texte);
+    text-decoration: none;
+}
+.cours-pager-lien:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+}
+.cours-pager-apres {
+    grid-column: 2;
+    text-align: right;
+}
+.cours-pager-sens {
+    font-size: 13px;
+    color: var(--couleur-texte-clair);
+}
+.cours-pager-titre {
+    font-family: var(--cours-serif);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* ---------- Message (introuvable, erreur) ---------- */
+.cours-message {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 48px 0;
+    text-align: center;
+}
+.cours-message .cours-grande-icone {
+    margin-left: auto;
+    margin-right: auto;
+}
+.cours-page .cours-message .cours-titre {
+    text-align: center;
+}
+.cours-message .cours-intro {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 600px) {
+    .cours-page {
+        padding: 16px;
+    }
+    .cours-grille {
+        grid-template-columns: 1fr;
+    }
+    .cours-lecon {
+        font-size: 16.5px;
+    }
+    .cours-quiz {
+        padding: 16px;
+    }
+    .cours-q-texte {
+        font-size: 17px;
+    }
+    .cours-pager {
+        grid-template-columns: 1fr;
+    }
+    .cours-pager-apres {
+        grid-column: auto;
+        text-align: left;
+    }
+    .cours-actions .btn-primaire,
+    .cours-actions .btn-secondaire {
+        width: 100%;
+    }
+    .cours-flux {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .cours-flux-fleche {
+        text-align: center;
+    }
+    .cours-flux-fleche::before {
+        content: "↓";
+    }
+    .cours-etape-lien {
+        padding: 12px;
+        gap: 12px;
+    }
+    .cours-etape:not(:last-child)::after {
+        left: 31px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cours-carte,
+    .cours-etape-lien,
+    .cours-choix-btn,
+    .cours-barre span {
+        transition: none;
+    }
+    .cours-carte:hover,
+    .cours-etape-lien:hover {
+        transform: none;
+    }
+}

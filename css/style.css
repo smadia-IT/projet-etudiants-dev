@@ -4810,3 +4810,14 @@ body.cloche-ouverte {
 }
 .coche { font-size: 12px; margin-left: 4px; color: #9aa4b8; }
 .coche.lu { color: #4da3ff; }
+
+
+/* ============================================================
+   MENU DU HAUT : un peu plus serré sur ordinateur, pour que « Cours »
+   tienne sur la même ligne que les autres liens
+   ============================================================ */
+@media (min-width: 769px) {
+    .nav-principale { gap: 2px; }
+    .nav-principale > a,
+    .nav-dropdown-btn { padding: 8px 9px; font-size: 14.5px; }
+}

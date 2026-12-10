@@ -1,0 +1,469 @@
+{
+ "id": "reseau",
+ "titre": "Réseau",
+ "icone": "🌐",
+ "couleur": "#0b7a75",
+ "description": "Comment les appareils communiquent : adresses, équipements, DNS et protocoles.",
+ "notions": [
+  {
+   "id": "reseau-internet",
+   "titre": "Qu'est-ce qu'un réseau ?",
+   "resume": "Des appareils reliés pour échanger des données : LAN, WAN, Internet.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un **réseau informatique** est un ensemble d'appareils (ordinateurs, téléphones, imprimantes, serveurs) reliés entre eux pour échanger des données et partager des ressources, comme une connexion Internet ou une imprimante."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Type",
+      "Étendue",
+      "Exemple"
+     ],
+     "lignes": [
+      [
+       "LAN (réseau local)",
+       "une maison, une salle, un bâtiment",
+       "Le Wi-Fi de ton université"
+      ],
+      [
+       "MAN (réseau métropolitain)",
+       "une ville",
+       "Un réseau qui relie plusieurs bâtiments d'une même ville"
+      ],
+      [
+       "WAN (réseau étendu)",
+       "un pays ou plusieurs pays",
+       "Le réseau d'un opérateur de télécommunications"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**Internet** est le plus grand réseau du monde : un réseau de réseaux, qui relie des millions de réseaux locaux entre eux."
+    },
+    {
+     "t": "h",
+     "x": "Client et serveur"
+    },
+    {
+     "t": "p",
+     "x": "Dans beaucoup de services, un **serveur** (un ordinateur qui reste allumé) répond aux demandes des **clients** (ton téléphone, ton navigateur). Quand tu ouvres un site, ton navigateur est le client et la machine qui héberge le site est le serveur."
+    },
+    {
+     "t": "h",
+     "x": "Filaire ou sans fil"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Filaire** : câble Ethernet. Stable et rapide.",
+      "**Sans fil** : Wi-Fi ou réseau mobile (4G, 5G). Pratique, mais plus sensible à la distance et aux interférences."
+     ]
+    }
+   ],
+   "retenir": [
+    "Un réseau relie des appareils pour échanger des données.",
+    "LAN = réseau local. WAN = réseau étendu.",
+    "Internet est un réseau de réseaux."
+   ],
+   "questions": [
+    {
+     "q": "Que veut dire LAN ?",
+     "choix": [
+      "Réseau local",
+      "Réseau mondial",
+      "Réseau mobile",
+      "Réseau sécurisé"
+     ],
+     "bonne": 0,
+     "explication": "LAN = Local Area Network, un réseau limité à un lieu."
+    },
+    {
+     "q": "Internet est…",
+     "choix": [
+      "un seul gros ordinateur",
+      "un réseau de réseaux",
+      "un logiciel",
+      "un câble sous la mer"
+     ],
+     "bonne": 1,
+     "explication": "Internet relie des millions de réseaux entre eux."
+    },
+    {
+     "q": "Quand tu ouvres un site, ton navigateur est…",
+     "choix": [
+      "le serveur",
+      "le client",
+      "le routeur",
+      "le câble"
+     ],
+     "bonne": 1,
+     "explication": "Le navigateur demande la page (client). Le serveur la fournit."
+    }
+   ]
+  },
+  {
+   "id": "equipements",
+   "titre": "Les équipements réseau",
+   "resume": "Switch, routeur, modem, point d'accès : à quoi sert chaque appareil.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "liste",
+     "x": [
+      "**La carte réseau** relie un ordinateur au réseau, par câble ou en Wi-Fi. Elle est déjà intégrée dans la plupart des appareils.",
+      "**Le switch** (commutateur) relie plusieurs appareils d'un même réseau local et envoie chaque message au bon destinataire.",
+      "**Le routeur** relie des réseaux différents entre eux, par exemple ton réseau local et Internet. Il choisit le chemin des données.",
+      "**Le modem** convertit le signal de ton fournisseur d'accès (fibre, ligne téléphonique, radio) en un signal que ton réseau comprend.",
+      "**Le point d'accès Wi-Fi** crée un réseau sans fil pour les appareils qui n'ont pas de câble."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "À la maison, une seule « box » joue souvent tous ces rôles à la fois : modem, routeur, switch et point d'accès Wi-Fi."
+    },
+    {
+     "t": "flux",
+     "x": [
+      "Téléphone",
+      "Point d'accès Wi-Fi",
+      "Routeur",
+      "Modem",
+      "Internet"
+     ]
+    },
+    {
+     "t": "astuce",
+     "x": "Un **hub** (concentrateur) envoie les données à tous les appareils. Un **switch** les envoie seulement au destinataire. Le switch est plus efficace et plus sûr."
+    }
+   ],
+   "retenir": [
+    "Le switch relie les appareils d'un même réseau.",
+    "Le routeur relie des réseaux différents, par exemple ton réseau et Internet.",
+    "Le point d'accès Wi-Fi crée un réseau sans fil."
+   ],
+   "questions": [
+    {
+     "q": "Quel appareil relie ton réseau local à Internet ?",
+     "choix": [
+      "Le switch",
+      "Le routeur",
+      "L'imprimante",
+      "Le clavier"
+     ],
+     "bonne": 1,
+     "explication": "Le routeur relie des réseaux différents."
+    },
+    {
+     "q": "Quelle est la principale différence entre un hub et un switch ?",
+     "choix": [
+      "Le switch envoie les données seulement au bon destinataire",
+      "Le hub est plus rapide",
+      "Le switch ne fonctionne que sans fil",
+      "Il n'y en a aucune"
+     ],
+     "bonne": 0,
+     "explication": "Le hub répète tout à tout le monde, le switch cible le destinataire."
+    },
+    {
+     "q": "Quel appareil crée un réseau Wi-Fi ?",
+     "choix": [
+      "Le point d'accès Wi-Fi",
+      "Le câble Ethernet",
+      "Le disque dur",
+      "Le pilote"
+     ],
+     "bonne": 0,
+     "explication": "Le point d'accès émet le signal sans fil."
+    }
+   ]
+  },
+  {
+   "id": "adresse-ip",
+   "titre": "L'adresse IP",
+   "resume": "Le numéro qui identifie un appareil sur un réseau.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Pour s'envoyer des données, deux appareils doivent savoir où se trouve l'autre. Chaque appareil d'un réseau reçoit une **adresse IP**, comme chaque maison a une adresse postale."
+    },
+    {
+     "t": "p",
+     "x": "Une adresse **IPv4** s'écrit avec quatre nombres de 0 à 255 séparés par des points : `192.168.1.25`. Il en existe environ 4,3 milliards, ce qui ne suffit plus. C'est pourquoi **IPv6**, avec des adresses beaucoup plus longues, se déploie progressivement."
+    },
+    {
+     "t": "h",
+     "x": "Adresse privée ou publique"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "Une adresse **privée** sert à l'intérieur d'un réseau local. Elle commence par exemple par `192.168.`, `10.` ou `172.16.` à `172.31.`.",
+      "Une adresse **publique** identifie ton réseau sur Internet. C'est ton fournisseur d'accès qui l'attribue."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Chez toi, plusieurs appareils partagent souvent la même adresse publique, et le routeur donne à chacun une adresse privée différente."
+    },
+    {
+     "t": "h",
+     "x": "Le masque de sous-réseau"
+    },
+    {
+     "t": "p",
+     "x": "Le **masque** (par exemple `255.255.255.0`) indique quelle partie de l'adresse désigne le réseau et quelle partie désigne l'appareil. Avec `192.168.1.25` et ce masque, le réseau est `192.168.1` et l'appareil porte le numéro `25`."
+    },
+    {
+     "t": "astuce",
+     "x": "Sous Windows, tape `ipconfig` dans PowerShell pour voir l'adresse IP de ton ordinateur."
+    },
+    {
+     "t": "p",
+     "x": "L'adresse `127.0.0.1` (« localhost ») désigne ton propre ordinateur. Elle sert à tester un programme sans quitter la machine."
+    }
+   ],
+   "retenir": [
+    "Une adresse IPv4 = 4 nombres entre 0 et 255.",
+    "Privée : dans le réseau local. Publique : sur Internet.",
+    "`ipconfig` affiche ta configuration IP sous Windows."
+   ],
+   "questions": [
+    {
+     "q": "Laquelle de ces adresses IPv4 est impossible ?",
+     "choix": [
+      "192.168.1.1",
+      "10.0.0.5",
+      "172.16.4.9",
+      "192.168.1.300"
+     ],
+     "bonne": 3,
+     "explication": "Chaque nombre doit rester entre 0 et 255."
+    },
+    {
+     "q": "L'adresse 192.168.0.12 est…",
+     "choix": [
+      "publique",
+      "privée",
+      "de type IPv6",
+      "fausse"
+     ],
+     "bonne": 1,
+     "explication": "192.168.x.x est une plage réservée aux réseaux locaux."
+    },
+    {
+     "q": "Quelle commande Windows affiche la configuration IP ?",
+     "choix": [
+      "ipconfig",
+      "dir",
+      "copy",
+      "format"
+     ],
+     "bonne": 0,
+     "explication": "ipconfig montre l'adresse IP, le masque et la passerelle."
+    }
+   ]
+  },
+  {
+   "id": "dns-dhcp",
+   "titre": "DNS et DHCP",
+   "resume": "Comment un nom de site devient une adresse, et comment un appareil reçoit la sienne.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Deux services invisibles travaillent chaque fois que tu te connectes."
+    },
+    {
+     "t": "h",
+     "x": "Le DNS : l'annuaire d'Internet"
+    },
+    {
+     "t": "p",
+     "x": "Les humains retiennent des noms (`projet-etudiants-it.vercel.app`), alors que les machines utilisent des adresses IP. Le **DNS** (Domain Name System) traduit le nom en adresse IP."
+    },
+    {
+     "t": "flux",
+     "x": [
+      "Tu tapes un nom de site",
+      "Le serveur DNS donne l'adresse IP",
+      "Ton navigateur contacte le serveur"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Si le DNS ne répond pas, tu peux avoir Internet mais ne plus pouvoir ouvrir de site par son nom."
+    },
+    {
+     "t": "h",
+     "x": "Le DHCP : la distribution automatique des adresses"
+    },
+    {
+     "t": "p",
+     "x": "Quand ton téléphone se connecte au Wi-Fi, il n'a pas encore d'adresse. Le service **DHCP** (en général dans le routeur) lui en attribue une automatiquement, avec les autres réglages nécessaires. Sans DHCP, il faudrait configurer chaque appareil à la main."
+    },
+    {
+     "t": "exemple",
+     "x": "Un nom de domaine comme `exemple.cd` se lit de droite à gauche : `.cd` est l'extension (celle de la République démocratique du Congo) et `exemple` est le nom choisi."
+    }
+   ],
+   "retenir": [
+    "Le DNS traduit un nom de site en adresse IP.",
+    "Le DHCP donne automatiquement une adresse IP aux appareils.",
+    "`.cd` est l'extension de la RDC."
+   ],
+   "questions": [
+    {
+     "q": "À quoi sert le DNS ?",
+     "choix": [
+      "À traduire un nom de site en adresse IP",
+      "À attribuer une adresse IP à ton téléphone",
+      "À chiffrer tes messages",
+      "À augmenter la vitesse d'Internet"
+     ],
+     "bonne": 0,
+     "explication": "Le DNS est l'annuaire qui relie les noms aux adresses."
+    },
+    {
+     "q": "Quel service donne automatiquement une adresse IP à un appareil qui se connecte ?",
+     "choix": [
+      "DNS",
+      "DHCP",
+      "HTTP",
+      "SMTP"
+     ],
+     "bonne": 1,
+     "explication": "DHCP = Dynamic Host Configuration Protocol."
+    },
+    {
+     "q": "Que représente l'extension .cd dans un nom de domaine ?",
+     "choix": [
+      "La République démocratique du Congo",
+      "Les sites de musique",
+      "Les écoles",
+      "Rien de précis"
+     ],
+     "bonne": 0,
+     "explication": ".cd est l'extension de domaine du pays."
+    }
+   ]
+  },
+  {
+   "id": "tcp-ip",
+   "titre": "TCP/IP, HTTP et HTTPS",
+   "resume": "Les règles (protocoles) qui permettent aux machines de se comprendre.",
+   "duree": 6,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un **protocole** est un ensemble de règles qui permet à deux machines de se comprendre, comme une langue commune. Internet repose sur la famille de protocoles **TCP/IP**."
+    },
+    {
+     "t": "h",
+     "x": "Les couches"
+    },
+    {
+     "t": "p",
+     "x": "Pour simplifier, on découpe la communication en couches. Chaque couche a un rôle et s'appuie sur celle d'en dessous."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Couche (modèle TCP/IP)",
+      "Rôle",
+      "Exemples"
+     ],
+     "lignes": [
+      [
+       "Application",
+       "Services utilisés par les programmes",
+       "HTTP, HTTPS, SMTP, DNS"
+      ],
+      [
+       "Transport",
+       "Découpe et livre les données",
+       "TCP, UDP"
+      ],
+      [
+       "Internet",
+       "Choisit le chemin grâce aux adresses IP",
+       "IP"
+      ],
+      [
+       "Accès réseau",
+       "Envoie les signaux sur le câble ou en Wi-Fi",
+       "Ethernet, Wi-Fi"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Dans les cours, on rencontre aussi le **modèle OSI**, qui décrit la même idée avec 7 couches : physique, liaison, réseau, transport, session, présentation, application."
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**TCP** vérifie que toutes les données arrivent, dans l'ordre. C'est fiable, un peu plus lent. Il sert par exemple aux e-mails et aux transferts de fichiers.",
+      "**UDP** envoie sans vérifier. C'est très rapide mais sans garantie. Il sert par exemple aux appels vidéo et aux jeux en ligne."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "HTTP et HTTPS"
+    },
+    {
+     "t": "p",
+     "x": "**HTTP** est le protocole du web : ton navigateur envoie une **requête**, le serveur renvoie une **réponse** (la page). **HTTPS** est la version chiffrée : les données sont protégées pendant le trajet. Le cadenas dans la barre d'adresse indique une connexion HTTPS."
+    },
+    {
+     "t": "attention",
+     "x": "Le cadenas prouve que la connexion est chiffrée, pas que le site est honnête. Un site de phishing peut aussi utiliser HTTPS."
+    }
+   ],
+   "retenir": [
+    "Un protocole est un ensemble de règles de communication.",
+    "TCP est fiable, UDP est rapide.",
+    "HTTPS = HTTP chiffré. Le cadenas ne garantit pas l'honnêteté du site."
+   ],
+   "questions": [
+    {
+     "q": "Qu'est-ce qu'un protocole ?",
+     "choix": [
+      "Un virus",
+      "Un ensemble de règles pour que deux machines se comprennent",
+      "Un câble",
+      "Un mot de passe"
+     ],
+     "bonne": 1,
+     "explication": "C'est la « langue » commune de deux machines."
+    },
+    {
+     "q": "Quel protocole sert à afficher des pages web de façon chiffrée ?",
+     "choix": [
+      "HTTP",
+      "FTP",
+      "HTTPS",
+      "DHCP"
+     ],
+     "bonne": 2,
+     "explication": "Le S de HTTPS veut dire « sécurisé »."
+    },
+    {
+     "q": "Combien de couches compte le modèle OSI ?",
+     "choix": [
+      "4",
+      "5",
+      "7",
+      "9"
+     ],
+     "bonne": 2,
+     "explication": "Le modèle OSI a 7 couches."
+    }
+   ]
+  }
+ ]
+}

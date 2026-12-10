@@ -1,0 +1,361 @@
+{
+ "domaines": [
+  {
+   "id": "bases",
+   "titre": "Bases de l'informatique",
+   "icone": "💻",
+   "couleur": "#1766d1",
+   "description": "Ce qu'est un ordinateur, ce qu'il contient et comment il range l'information.",
+   "notions": [
+    {
+     "id": "ordinateur",
+     "titre": "Qu'est-ce qu'un ordinateur ?",
+     "resume": "Une machine qui reçoit des données, les traite et donne un résultat.",
+     "duree": 3
+    },
+    {
+     "id": "materiel",
+     "titre": "Processeur, RAM et stockage",
+     "resume": "Les trois pièces qui décident de la vitesse et de la capacité d'un ordinateur.",
+     "duree": 4
+    },
+    {
+     "id": "binaire",
+     "titre": "Bits, octets et binaire",
+     "resume": "Comment un ordinateur représente tout avec des 0 et des 1.",
+     "duree": 5
+    },
+    {
+     "id": "logiciels",
+     "titre": "Les logiciels : système et applications",
+     "resume": "Système d'exploitation, applications et pilotes : qui fait quoi.",
+     "duree": 4
+    },
+    {
+     "id": "fichiers",
+     "titre": "Fichiers, dossiers et extensions",
+     "resume": "Comment ranger tes fichiers et reconnaître leur type.",
+     "duree": 4
+    }
+   ]
+  },
+  {
+   "id": "systemes",
+   "titre": "Systèmes d'exploitation",
+   "icone": "⚙️",
+   "couleur": "#455a64",
+   "description": "Ce que font Windows, Linux ou Android en coulisses, et comment utiliser la ligne de commande.",
+   "notions": [
+    {
+     "id": "role-os",
+     "titre": "Le rôle d'un système d'exploitation",
+     "resume": "L'intermédiaire entre le matériel et les programmes.",
+     "duree": 4
+    },
+    {
+     "id": "processus-memoire",
+     "titre": "Processus et mémoire",
+     "resume": "Comment le système fait tourner plusieurs programmes à la fois.",
+     "duree": 5
+    },
+    {
+     "id": "systeme-fichiers",
+     "titre": "Le système de fichiers",
+     "resume": "Arborescence, chemins absolus et relatifs.",
+     "duree": 5
+    },
+    {
+     "id": "utilisateurs-droits",
+     "titre": "Utilisateurs et droits",
+     "resume": "Pourquoi tout le monde n'a pas le droit de tout faire.",
+     "duree": 4
+    },
+    {
+     "id": "ligne-commande",
+     "titre": "La ligne de commande",
+     "resume": "Piloter l'ordinateur en tapant des commandes.",
+     "duree": 6
+    }
+   ]
+  },
+  {
+   "id": "algorithmique",
+   "titre": "Algorithmique",
+   "icone": "🧩",
+   "couleur": "#9a6a00",
+   "description": "Apprendre à réfléchir avant de coder : décomposer un problème en étapes claires.",
+   "notions": [
+    {
+     "id": "algorithme",
+     "titre": "Qu'est-ce qu'un algorithme ?",
+     "resume": "Une suite d'étapes précises qui résout un problème.",
+     "duree": 4
+    },
+    {
+     "id": "pseudo-code",
+     "titre": "Écrire en pseudo-code",
+     "resume": "Un langage simple pour écrire un algorithme avant de coder.",
+     "duree": 5
+    },
+    {
+     "id": "conditions-algo",
+     "titre": "Décider : Si… Alors… Sinon",
+     "resume": "Choisir entre plusieurs chemins selon une condition.",
+     "duree": 5
+    },
+    {
+     "id": "boucles-algo",
+     "titre": "Répéter : Pour et Tant que",
+     "resume": "Répéter des étapes un nombre de fois connu, ou tant qu'une condition est vraie.",
+     "duree": 5
+    },
+    {
+     "id": "tableaux",
+     "titre": "Les tableaux et la recherche",
+     "resume": "Ranger plusieurs valeurs sous un seul nom et y chercher un élément.",
+     "duree": 5
+    }
+   ]
+  },
+  {
+   "id": "programmation",
+   "titre": "Programmation (Python)",
+   "icone": "⌨️",
+   "couleur": "#6d3fc0",
+   "description": "Écrire tes premiers programmes avec Python, un langage lisible et adapté aux débutants.",
+   "notions": [
+    {
+     "id": "premier-programme",
+     "titre": "Ton premier programme en Python",
+     "resume": "Écrire, lancer et comprendre un programme de trois lignes.",
+     "duree": 4
+    },
+    {
+     "id": "variables",
+     "titre": "Variables et types de données",
+     "resume": "Stocker des valeurs et savoir de quel type elles sont.",
+     "duree": 5
+    },
+    {
+     "id": "conditions",
+     "titre": "Les conditions : if, elif, else",
+     "resume": "Faire choisir au programme entre plusieurs chemins.",
+     "duree": 5
+    },
+    {
+     "id": "boucles",
+     "titre": "Les boucles : for et while",
+     "resume": "Répéter des instructions sans les recopier.",
+     "duree": 5
+    },
+    {
+     "id": "fonctions",
+     "titre": "Les fonctions",
+     "resume": "Donner un nom à un bloc de code pour le réutiliser.",
+     "duree": 5
+    }
+   ]
+  },
+  {
+   "id": "reseau",
+   "titre": "Réseau",
+   "icone": "🌐",
+   "couleur": "#0b7a75",
+   "description": "Comment les appareils communiquent : adresses, équipements, DNS et protocoles.",
+   "notions": [
+    {
+     "id": "reseau-internet",
+     "titre": "Qu'est-ce qu'un réseau ?",
+     "resume": "Des appareils reliés pour échanger des données : LAN, WAN, Internet.",
+     "duree": 4
+    },
+    {
+     "id": "equipements",
+     "titre": "Les équipements réseau",
+     "resume": "Switch, routeur, modem, point d'accès : à quoi sert chaque appareil.",
+     "duree": 4
+    },
+    {
+     "id": "adresse-ip",
+     "titre": "L'adresse IP",
+     "resume": "Le numéro qui identifie un appareil sur un réseau.",
+     "duree": 5
+    },
+    {
+     "id": "dns-dhcp",
+     "titre": "DNS et DHCP",
+     "resume": "Comment un nom de site devient une adresse, et comment un appareil reçoit la sienne.",
+     "duree": 4
+    },
+    {
+     "id": "tcp-ip",
+     "titre": "TCP/IP, HTTP et HTTPS",
+     "resume": "Les règles (protocoles) qui permettent aux machines de se comprendre.",
+     "duree": 6
+    }
+   ]
+  },
+  {
+   "id": "bases-de-donnees",
+   "titre": "Bases de données",
+   "icone": "🗄️",
+   "couleur": "#1e7a45",
+   "description": "Organiser, stocker et interroger des données avec des tables et le langage SQL.",
+   "notions": [
+    {
+     "id": "base-de-donnees",
+     "titre": "Qu'est-ce qu'une base de données ?",
+     "resume": "Un endroit organisé pour stocker des données et les retrouver vite.",
+     "duree": 4
+    },
+    {
+     "id": "cles-relations",
+     "titre": "Clés et relations",
+     "resume": "Identifier chaque ligne et relier les tables entre elles.",
+     "duree": 5
+    },
+    {
+     "id": "select",
+     "titre": "Lire des données : SELECT",
+     "resume": "Interroger une table avec SQL.",
+     "duree": 6
+    },
+    {
+     "id": "modifier-donnees",
+     "titre": "Ajouter, modifier, supprimer",
+     "resume": "INSERT, UPDATE et DELETE, et le danger d'oublier WHERE.",
+     "duree": 5
+    },
+    {
+     "id": "jointures",
+     "titre": "Relier deux tables : JOIN",
+     "resume": "Combiner les informations de plusieurs tables dans un seul résultat.",
+     "duree": 6
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "titre": "Développement web",
+   "icone": "🖥️",
+   "couleur": "#c2410c",
+   "description": "Comprendre comment fonctionne un site et créer tes premières pages avec HTML, CSS et JavaScript.",
+   "notions": [
+    {
+     "id": "fonctionnement-web",
+     "titre": "Comment fonctionne le web ?",
+     "resume": "Navigateur, serveur, URL, requête et réponse.",
+     "duree": 5
+    },
+    {
+     "id": "html",
+     "titre": "HTML : la structure d'une page",
+     "resume": "Écrire une page avec des balises.",
+     "duree": 6
+    },
+    {
+     "id": "css",
+     "titre": "CSS : mettre en forme",
+     "resume": "Changer couleurs, tailles et disposition.",
+     "duree": 5
+    },
+    {
+     "id": "javascript",
+     "titre": "JavaScript : rendre la page vivante",
+     "resume": "Réagir aux clics et modifier la page.",
+     "duree": 6
+    },
+    {
+     "id": "front-back-api",
+     "titre": "Front-end, back-end et API",
+     "resume": "Qui fait quoi dans une application web.",
+     "duree": 5
+    }
+   ]
+  },
+  {
+   "id": "cybersecurite",
+   "titre": "Cybersécurité",
+   "icone": "🛡️",
+   "couleur": "#a61b1b",
+   "description": "Protéger tes comptes, tes données et tes appareils, et reconnaître les attaques courantes.",
+   "notions": [
+    {
+     "id": "cid",
+     "titre": "Les trois piliers de la sécurité",
+     "resume": "Confidentialité, intégrité, disponibilité.",
+     "duree": 4
+    },
+    {
+     "id": "mots-de-passe",
+     "titre": "Mots de passe et double authentification",
+     "resume": "Créer des accès solides et ajouter une deuxième barrière.",
+     "duree": 5
+    },
+    {
+     "id": "phishing",
+     "titre": "Phishing et ingénierie sociale",
+     "resume": "Reconnaître les messages qui cherchent à te piéger.",
+     "duree": 5
+    },
+    {
+     "id": "malwares",
+     "titre": "Virus, ransomwares et autres malwares",
+     "resume": "Les principaux logiciels malveillants et comment s'en protéger.",
+     "duree": 5
+    },
+    {
+     "id": "chiffrement",
+     "titre": "Chiffrement et hachage",
+     "resume": "Rendre une information illisible, et pourquoi on ne stocke pas les mots de passe en clair.",
+     "duree": 6
+    },
+    {
+     "id": "habitudes",
+     "titre": "Les bons réflexes au quotidien",
+     "resume": "Mises à jour, Wi-Fi public, permissions : les habitudes qui comptent.",
+     "duree": 4
+    }
+   ]
+  },
+  {
+   "id": "ia",
+   "titre": "Intelligence artificielle",
+   "icone": "🤖",
+   "couleur": "#b0236f",
+   "description": "Ce qu'est l'IA, comment elle apprend, et comment bien t'en servir dans tes études.",
+   "notions": [
+    {
+     "id": "ia-definition",
+     "titre": "Qu'est-ce que l'intelligence artificielle ?",
+     "resume": "Des programmes qui font des tâches demandant d'habitude de l'intelligence humaine.",
+     "duree": 4
+    },
+    {
+     "id": "machine-learning",
+     "titre": "Comment une machine apprend",
+     "resume": "Données, modèle, entraînement, prédiction.",
+     "duree": 6
+    },
+    {
+     "id": "reseaux-neurones",
+     "titre": "Réseaux de neurones et apprentissage profond",
+     "resume": "L'idée derrière la reconnaissance d'images et des assistants modernes.",
+     "duree": 5
+    },
+    {
+     "id": "ia-generative",
+     "titre": "L'IA générative et les modèles de langage",
+     "resume": "Comment ChatGPT, Claude ou Gemini produisent du texte, et leurs limites.",
+     "duree": 6
+    },
+    {
+     "id": "bien-utiliser",
+     "titre": "Bien utiliser l'IA dans tes études",
+     "resume": "Apprendre avec l'IA sans tricher et sans te mettre en danger.",
+     "duree": 5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,513 @@
+{
+ "id": "algorithmique",
+ "titre": "Algorithmique",
+ "icone": "🧩",
+ "couleur": "#9a6a00",
+ "description": "Apprendre à réfléchir avant de coder : décomposer un problème en étapes claires.",
+ "notions": [
+  {
+   "id": "algorithme",
+   "titre": "Qu'est-ce qu'un algorithme ?",
+   "resume": "Une suite d'étapes précises qui résout un problème.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un **algorithme** est une suite d'étapes précises, dans le bon ordre, qui permet de résoudre un problème. Une recette de cuisine est un algorithme : des ingrédients au départ, des étapes, un plat à l'arrivée."
+    },
+    {
+     "t": "p",
+     "x": "Un bon algorithme est :"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**précis** : chaque étape est claire, sans doute possible ;",
+      "**fini** : il s'arrête après un nombre limité d'étapes ;",
+      "**correct** : il donne le bon résultat pour toutes les données prévues."
+     ]
+    },
+    {
+     "t": "exemple",
+     "x": "Problème : trouver le plus grand de deux nombres. Étapes : 1) lire A et B ; 2) si A est plus grand que B, le plus grand est A ; 3) sinon, c'est B ; 4) afficher le plus grand."
+    },
+    {
+     "t": "p",
+     "x": "On écrit d'abord l'algorithme, puis on le traduit dans un langage de programmation. Le même algorithme peut s'écrire en Python, en JavaScript ou en C."
+    },
+    {
+     "t": "h",
+     "x": "Comment résoudre un problème"
+    },
+    {
+     "t": "etapes",
+     "x": [
+      "**Comprendre** : que demande-t-on ? Quelles sont les données de départ ?",
+      "**Décomposer** : couper le problème en petites étapes.",
+      "**Écrire** l'algorithme en pseudo-code ou avec un schéma.",
+      "**Tester à la main** avec quelques exemples, y compris des cas limites."
+     ]
+    }
+   ],
+   "retenir": [
+    "Un algorithme est une suite d'étapes précises qui résout un problème.",
+    "Il doit être précis, fini et correct.",
+    "On réfléchit et on teste à la main avant de coder."
+   ],
+   "questions": [
+    {
+     "q": "Laquelle de ces situations est un algorithme ?",
+     "choix": [
+      "Une photo de paysage",
+      "Une recette de cuisine détaillée",
+      "Un mot de passe",
+      "Un écran d'ordinateur"
+     ],
+     "bonne": 1,
+     "explication": "Une recette est une suite d'étapes précises qui mène à un résultat."
+    },
+    {
+     "q": "Un algorithme « fini » est un algorithme qui…",
+     "choix": [
+      "est très court",
+      "s'arrête après un nombre limité d'étapes",
+      "ne contient aucune erreur",
+      "utilise un seul nombre"
+     ],
+     "bonne": 1,
+     "explication": "Un algorithme qui ne s'arrête jamais ne résout pas le problème."
+    },
+    {
+     "q": "Quelle est la première étape pour résoudre un problème ?",
+     "choix": [
+      "Écrire le code tout de suite",
+      "Le comprendre : données de départ et résultat attendu",
+      "Acheter un nouvel ordinateur",
+      "Tester le programme final"
+     ],
+     "bonne": 1,
+     "explication": "Sans bien comprendre la question, on risque de résoudre le mauvais problème."
+    }
+   ]
+  },
+  {
+   "id": "pseudo-code",
+   "titre": "Écrire en pseudo-code",
+   "resume": "Un langage simple pour écrire un algorithme avant de coder.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Le **pseudo-code** est une façon d'écrire un algorithme en français structuré, sans les règles strictes d'un vrai langage. Chaque école a ses petites variantes, mais l'idée reste la même."
+    },
+    {
+     "t": "code",
+     "x": "Algorithme Bonjour\nVariables\n    prenom : texte\nDébut\n    Afficher(\"Quel est ton prénom ?\")\n    Lire(prenom)\n    Afficher(\"Bonjour \", prenom)\nFin"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "`Variables` : on déclare les noms et les types (entier, réel, texte, booléen).",
+      "`Début` et `Fin` encadrent les instructions.",
+      "`Lire(x)` demande une valeur à l'utilisateur et la range dans x.",
+      "`Afficher(...)` montre un résultat.",
+      "`x ← 5` range la valeur 5 dans x : c'est l'**affectation**."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Autre exemple : calculer le double d'un nombre."
+    },
+    {
+     "t": "code",
+     "x": "Algorithme Double\nVariables\n    n, d : entier\nDébut\n    Lire(n)\n    d ← n * 2\n    Afficher(d)\nFin"
+    },
+    {
+     "t": "p",
+     "x": "Si l'utilisateur tape 7, la variable d vaut 14 et l'algorithme affiche 14."
+    },
+    {
+     "t": "astuce",
+     "x": "Fais toujours une **trace** : un tableau où tu notes la valeur de chaque variable après chaque ligne. C'est la meilleure façon de trouver une erreur de logique."
+    }
+   ],
+   "retenir": [
+    "Le pseudo-code décrit un algorithme en français structuré.",
+    "Lire demande une valeur, Afficher montre un résultat, ← range une valeur dans une variable.",
+    "La trace permet de vérifier un algorithme à la main."
+   ],
+   "questions": [
+    {
+     "q": "Que fait l'instruction Lire(n) ?",
+     "choix": [
+      "Elle affiche n",
+      "Elle demande une valeur à l'utilisateur et la range dans n",
+      "Elle supprime n",
+      "Elle calcule n"
+     ],
+     "bonne": 1,
+     "explication": "Lire sert à recevoir une valeur de l'utilisateur."
+    },
+    {
+     "q": "Dans l'algorithme Double, si l'utilisateur tape 7, que vaut d ?",
+     "choix": [
+      "7",
+      "9",
+      "14",
+      "27"
+     ],
+     "bonne": 2,
+     "explication": "d ← n * 2, donc 7 × 2 = 14."
+    },
+    {
+     "q": "À quoi sert une trace ?",
+     "choix": [
+      "À embellir le code",
+      "À suivre la valeur des variables ligne par ligne pour trouver les erreurs",
+      "À compresser le programme",
+      "À sauvegarder le fichier"
+     ],
+     "bonne": 1,
+     "explication": "En écrivant les valeurs à chaque étape, on voit où le raisonnement se trompe."
+    }
+   ]
+  },
+  {
+   "id": "conditions-algo",
+   "titre": "Décider : Si… Alors… Sinon",
+   "resume": "Choisir entre plusieurs chemins selon une condition.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Une **structure conditionnelle** fait suivre au programme un chemin ou un autre, selon qu'une condition est vraie ou fausse."
+    },
+    {
+     "t": "code",
+     "x": "Si note >= 10 Alors\n    Afficher(\"Admis\")\nSinon\n    Afficher(\"Ajourné\")\nFinSi"
+    },
+    {
+     "t": "h",
+     "x": "Combiner des conditions"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "`ET` : vraie seulement si **les deux** conditions sont vraies.",
+      "`OU` : vraie si **au moins une** condition est vraie.",
+      "`NON` : inverse la condition (vrai devient faux)."
+     ]
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "A",
+      "B",
+      "A ET B",
+      "A OU B"
+     ],
+     "lignes": [
+      [
+       "Vrai",
+       "Vrai",
+       "Vrai",
+       "Vrai"
+      ],
+      [
+       "Vrai",
+       "Faux",
+       "Faux",
+       "Vrai"
+      ],
+      [
+       "Faux",
+       "Vrai",
+       "Faux",
+       "Vrai"
+      ],
+      [
+       "Faux",
+       "Faux",
+       "Faux",
+       "Faux"
+      ]
+     ]
+    },
+    {
+     "t": "exemple",
+     "x": "Une personne peut s'inscrire à un concours si elle a au moins 18 ans ET si elle a son diplôme : Si age >= 18 ET diplome = Vrai Alors…"
+    },
+    {
+     "t": "attention",
+     "x": "Pense aux cas limites. Avec `note > 10`, une note de 10 est refusée. Avec `note >= 10`, elle est acceptée."
+    }
+   ],
+   "retenir": [
+    "Si… Alors… Sinon choisit un chemin selon une condition.",
+    "ET exige que tout soit vrai, OU exige qu'au moins une condition soit vraie.",
+    "Teste toujours les valeurs limites (par exemple 10 pour la moyenne)."
+   ],
+   "questions": [
+    {
+     "q": "A est Vrai et B est Faux. Que vaut A ET B ?",
+     "choix": [
+      "Vrai",
+      "Faux",
+      "Impossible à dire",
+      "Les deux"
+     ],
+     "bonne": 1,
+     "explication": "ET est vrai seulement quand les deux sont vrais."
+    },
+    {
+     "q": "A est Vrai et B est Faux. Que vaut A OU B ?",
+     "choix": [
+      "Faux",
+      "Vrai",
+      "Ni l'un ni l'autre",
+      "Une erreur"
+     ],
+     "bonne": 1,
+     "explication": "OU est vrai dès qu'une des deux conditions est vraie."
+    },
+    {
+     "q": "Avec la condition note > 10, la note 10 est…",
+     "choix": [
+      "acceptée",
+      "refusée",
+      "modifiée",
+      "impossible"
+     ],
+     "bonne": 1,
+     "explication": "10 n'est pas strictement plus grand que 10."
+    }
+   ]
+  },
+  {
+   "id": "boucles-algo",
+   "titre": "Répéter : Pour et Tant que",
+   "resume": "Répéter des étapes un nombre de fois connu, ou tant qu'une condition est vraie.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Une **boucle** répète des instructions. On choisit le type de boucle selon ce qu'on sait à l'avance."
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Pour** : on connaît le nombre de répétitions.",
+      "**Tant que** : on répète tant qu'une condition est vraie, sans savoir combien de tours cela fera."
+     ]
+    },
+    {
+     "t": "code",
+     "x": "Pour i de 1 à 5 Faire\n    Afficher(i)\nFinPour"
+    },
+    {
+     "t": "p",
+     "x": "Cet algorithme affiche 1, 2, 3, 4, 5."
+    },
+    {
+     "t": "p",
+     "x": "Autre exemple : calculer la somme des nombres de 1 à 4."
+    },
+    {
+     "t": "code",
+     "x": "somme ← 0\nPour i de 1 à 4 Faire\n    somme ← somme + i\nFinPour\nAfficher(somme)"
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Tour",
+      "i",
+      "somme"
+     ],
+     "lignes": [
+      [
+       "départ",
+       "—",
+       "0"
+      ],
+      [
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "2",
+       "3"
+      ],
+      [
+       "3",
+       "3",
+       "6"
+      ],
+      [
+       "4",
+       "4",
+       "10"
+      ]
+     ],
+     "legende": "La trace de l'algorithme : il affiche 10."
+    },
+    {
+     "t": "h",
+     "x": "Tant que"
+    },
+    {
+     "t": "code",
+     "x": "Lire(mot_de_passe)\nTant que mot_de_passe ≠ \"sesame\" Faire\n    Afficher(\"Faux, réessaie\")\n    Lire(mot_de_passe)\nFinTantQue"
+    },
+    {
+     "t": "attention",
+     "x": "Dans un Tant que, quelque chose doit changer à chaque tour (ici, on relit le mot de passe). Sinon la condition ne devient jamais fausse et la boucle ne s'arrête jamais."
+    }
+   ],
+   "retenir": [
+    "Pour : le nombre de tours est connu.",
+    "Tant que : on répète tant que la condition est vraie.",
+    "Dans un Tant que, il faut modifier quelque chose pour que la boucle puisse s'arrêter."
+   ],
+   "questions": [
+    {
+     "q": "Quelle boucle convient quand on connaît le nombre de répétitions ?",
+     "choix": [
+      "Tant que",
+      "Pour",
+      "Si",
+      "Sinon"
+     ],
+     "bonne": 1,
+     "explication": "Pour est faite pour un nombre de tours connu."
+    },
+    {
+     "q": "Que vaut somme à la fin de : somme ← 0, puis Pour i de 1 à 3 : somme ← somme + i ?",
+     "choix": [
+      "3",
+      "5",
+      "6",
+      "9"
+     ],
+     "bonne": 2,
+     "explication": "0 + 1 + 2 + 3 = 6."
+    },
+    {
+     "q": "Pourquoi faut-il relire le mot de passe dans la boucle Tant que ?",
+     "choix": [
+      "Pour que la condition puisse devenir fausse",
+      "Pour ralentir le programme",
+      "Pour économiser de la mémoire",
+      "Ce n'est pas nécessaire"
+     ],
+     "bonne": 0,
+     "explication": "Sans nouvelle lecture, la valeur ne change pas et la boucle tourne sans fin."
+    }
+   ]
+  },
+  {
+   "id": "tableaux",
+   "titre": "Les tableaux et la recherche",
+   "resume": "Ranger plusieurs valeurs sous un seul nom et y chercher un élément.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un **tableau** range plusieurs valeurs du même type sous un seul nom. Chaque valeur a un **indice**, c'est-à-dire sa position. Dans la plupart des langages, on commence à compter à **0**."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Indice",
+      "0",
+      "1",
+      "2",
+      "3"
+     ],
+     "lignes": [
+      [
+       "notes",
+       "12",
+       "8",
+       "15",
+       "10"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "`notes[2]` vaut 15. Le tableau a 4 cases : les indices vont de 0 à 3."
+    },
+    {
+     "t": "h",
+     "x": "Parcourir un tableau"
+    },
+    {
+     "t": "code",
+     "x": "somme ← 0\nPour i de 0 à 3 Faire\n    somme ← somme + notes[i]\nFinPour\nmoyenne ← somme / 4"
+    },
+    {
+     "t": "p",
+     "x": "Avec ce tableau, somme vaut 45 et moyenne vaut 11,25."
+    },
+    {
+     "t": "h",
+     "x": "Chercher un élément"
+    },
+    {
+     "t": "p",
+     "x": "La **recherche séquentielle** regarde les cases une par une, de la première à la dernière, jusqu'à trouver la valeur cherchée ou arriver à la fin."
+    },
+    {
+     "t": "code",
+     "x": "trouve ← Faux\nPour i de 0 à 3 Faire\n    Si notes[i] = 15 Alors\n        trouve ← Vrai\n    FinSi\nFinPour"
+    },
+    {
+     "t": "p",
+     "x": "Cette méthode marche toujours, mais elle peut être longue sur un très grand tableau. Si le tableau est trié, la **recherche par dichotomie** (on coupe la zone de recherche en deux à chaque étape) est beaucoup plus rapide. Tu la verras plus tard."
+    }
+   ],
+   "retenir": [
+    "Un tableau range plusieurs valeurs, chacune avec un indice qui commence à 0.",
+    "Un tableau de n cases a des indices de 0 à n − 1.",
+    "La recherche séquentielle regarde les cases une par une."
+   ],
+   "questions": [
+    {
+     "q": "Dans le tableau notes = [12, 8, 15, 10], que vaut notes[1] ?",
+     "choix": [
+      "12",
+      "8",
+      "15",
+      "10"
+     ],
+     "bonne": 1,
+     "explication": "L'indice 0 est la première case (12). L'indice 1 est la deuxième : 8."
+    },
+    {
+     "q": "Un tableau de 5 cases : quels sont ses indices (en commençant à 0) ?",
+     "choix": [
+      "1 à 5",
+      "0 à 4",
+      "0 à 5",
+      "1 à 4"
+     ],
+     "bonne": 1,
+     "explication": "5 cases numérotées de 0 à 4."
+    },
+    {
+     "q": "Que fait la recherche séquentielle ?",
+     "choix": [
+      "Elle regarde les cases une par une jusqu'à trouver la valeur",
+      "Elle trie le tableau",
+      "Elle coupe le tableau en deux à chaque étape",
+      "Elle supprime les doublons"
+     ],
+     "bonne": 0,
+     "explication": "C'est la méthode la plus simple : on parcourt tout, case après case."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,474 @@
+{
+ "id": "web",
+ "titre": "Développement web",
+ "icone": "🖥️",
+ "couleur": "#c2410c",
+ "description": "Comprendre comment fonctionne un site et créer tes premières pages avec HTML, CSS et JavaScript.",
+ "notions": [
+  {
+   "id": "fonctionnement-web",
+   "titre": "Comment fonctionne le web ?",
+   "resume": "Navigateur, serveur, URL, requête et réponse.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Quand tu ouvres un site, voici ce qui se passe en une fraction de seconde."
+    },
+    {
+     "t": "etapes",
+     "x": [
+      "Tu tapes une adresse (une **URL**) ou tu cliques sur un lien.",
+      "Le navigateur demande l'adresse IP du site grâce au **DNS**.",
+      "Le navigateur envoie une **requête** HTTP au serveur.",
+      "Le serveur renvoie une **réponse** : les fichiers de la page (HTML, CSS, JavaScript, images).",
+      "Le navigateur lit ces fichiers et **affiche** la page."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Les morceaux d'une URL"
+    },
+    {
+     "t": "code",
+     "x": "https://projet-etudiants-it.vercel.app/quiz.html"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "`https` : le protocole.",
+      "`projet-etudiants-it.vercel.app` : le nom de domaine, qui désigne le serveur.",
+      "`/quiz.html` : le chemin de la page demandée."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Web et Internet, ce n'est pas la même chose"
+    },
+    {
+     "t": "p",
+     "x": "**Internet** est le réseau qui relie les machines. Le **web** est un service qui fonctionne sur Internet. Le courrier électronique est un autre service : il utilise Internet mais ce n'est pas le web."
+    },
+    {
+     "t": "h",
+     "x": "Les trois langages du front-end"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**HTML** : le contenu et la structure.",
+      "**CSS** : l'apparence.",
+      "**JavaScript** : le comportement."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Tu les verras un par un dans les notions suivantes."
+    }
+   ],
+   "retenir": [
+    "Le navigateur envoie une requête, le serveur renvoie une réponse.",
+    "Une URL se compose d'un protocole, d'un nom de domaine et d'un chemin.",
+    "HTML structure, CSS décore, JavaScript anime."
+   ],
+   "questions": [
+    {
+     "q": "Que renvoie un serveur web quand il reçoit une requête ?",
+     "choix": [
+      "Une réponse (par exemple les fichiers d'une page)",
+      "Un virus",
+      "Un câble",
+      "Une adresse MAC"
+     ],
+     "bonne": 0,
+     "explication": "Requête du navigateur, réponse du serveur."
+    },
+    {
+     "q": "Dans https://exemple.cd/cours.html, quelle partie est le nom de domaine ?",
+     "choix": [
+      "https",
+      "exemple.cd",
+      "/cours.html",
+      "cours"
+     ],
+     "bonne": 1,
+     "explication": "Le nom de domaine est la partie qui désigne le serveur."
+    },
+    {
+     "q": "Quelle phrase est correcte ?",
+     "choix": [
+      "Le web est un service qui fonctionne sur Internet",
+      "Internet et le web sont exactement la même chose",
+      "Le web est un logiciel installé sur ton ordinateur",
+      "Internet est un navigateur"
+     ],
+     "bonne": 0,
+     "explication": "Internet est le réseau. Le web est l'un des services qui l'utilisent."
+    }
+   ]
+  },
+  {
+   "id": "html",
+   "titre": "HTML : la structure d'une page",
+   "resume": "Écrire une page avec des balises.",
+   "duree": 6,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Le **HTML** (HyperText Markup Language) décrit le contenu d'une page à l'aide de **balises**. Une balise s'écrit entre chevrons : `<p>`. La plupart ont une balise ouvrante et une balise fermante : `<p>…</p>`."
+    },
+    {
+     "t": "code",
+     "x": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Ma première page</title>\n</head>\n<body>\n  <h1>Bonjour</h1>\n  <p>Ceci est un paragraphe.</p>\n  <a href=\"https://exemple.cd\">Un lien</a>\n  <img src=\"photo.jpg\" alt=\"Une photo de la salle de cours\">\n</body>\n</html>",
+     "langage": "HTML"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "`<head>` contient des informations sur la page (titre, encodage). Elles ne s'affichent pas dans la page.",
+      "`<body>` contient ce qui s'affiche.",
+      "`<h1>` à `<h6>` sont des titres, `<p>` est un paragraphe.",
+      "`<a href=\"...\">` crée un lien.",
+      "`<img>` affiche une image. L'attribut `alt` la décrit : il est utile aux personnes qui ne la voient pas.",
+      "`<ul>` et `<li>` créent une liste à puces."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Les mots comme `href`, `src` ou `alt` sont des **attributs** : ils donnent des informations supplémentaires à la balise."
+    },
+    {
+     "t": "astuce",
+     "x": "Pour tester : copie ce code dans le Bloc-notes, enregistre-le sous `page.html`, puis double-clique sur le fichier. Il s'ouvre dans ton navigateur."
+    }
+   ],
+   "retenir": [
+    "Une page HTML est faite de balises.",
+    "`<head>` contient les informations, `<body>` le contenu visible.",
+    "Les attributs (`href`, `src`, `alt`) précisent le rôle d'une balise."
+   ],
+   "questions": [
+    {
+     "q": "Quelle balise crée un paragraphe ?",
+     "choix": [
+      "<p>",
+      "<h1>",
+      "<a>",
+      "<img>"
+     ],
+     "bonne": 0,
+     "explication": "p comme « paragraphe »."
+    },
+    {
+     "q": "Où se trouve le contenu visible de la page ?",
+     "choix": [
+      "Dans <head>",
+      "Dans <body>",
+      "Dans <title> seulement",
+      "Dans <meta>"
+     ],
+     "bonne": 1,
+     "explication": "Le contenu affiché est placé dans <body>."
+    },
+    {
+     "q": "À quoi sert l'attribut href ?",
+     "choix": [
+      "À donner l'adresse vers laquelle pointe un lien",
+      "À changer la couleur du texte",
+      "À afficher une image",
+      "À créer un titre"
+     ],
+     "bonne": 0,
+     "explication": "href est l'adresse de destination d'un lien."
+    }
+   ]
+  },
+  {
+   "id": "css",
+   "titre": "CSS : mettre en forme",
+   "resume": "Changer couleurs, tailles et disposition.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Le **CSS** (Cascading Style Sheets) décrit l'apparence des éléments HTML : couleurs, tailles, espaces, polices, disposition."
+    },
+    {
+     "t": "code",
+     "x": "p {\n  color: #1a73e8;\n  font-size: 18px;\n}\n\n.alerte {\n  background: #fff3cd;\n  padding: 12px;\n  border-radius: 8px;\n}",
+     "langage": "CSS"
+    },
+    {
+     "t": "p",
+     "x": "Une règle CSS se compose d'un **sélecteur** (qui est concerné ?) et de **déclarations** `propriété: valeur;` (que change-t-on ?)."
+    },
+    {
+     "t": "liste",
+     "x": [
+      "`p` cible toutes les balises `<p>`.",
+      "`.alerte` cible les éléments qui ont `class=\"alerte\"` (le point signifie « classe »).",
+      "`#titre` cible l'élément qui a `id=\"titre\"`."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Relier le CSS à la page"
+    },
+    {
+     "t": "code",
+     "x": "<link rel=\"stylesheet\" href=\"style.css\">",
+     "langage": "HTML"
+    },
+    {
+     "t": "p",
+     "x": "Cette ligne, placée dans `<head>`, relie ton fichier CSS à la page."
+    },
+    {
+     "t": "h",
+     "x": "Le modèle de boîte"
+    },
+    {
+     "t": "p",
+     "x": "Chaque élément est une boîte : le **contenu**, entouré d'un **padding** (espace intérieur), d'une **bordure** (`border`) et d'une **marge** (`margin`, espace extérieur)."
+    },
+    {
+     "t": "astuce",
+     "x": "Dans ton navigateur, fais un clic droit sur un élément puis « Inspecter » (ou appuie sur F12). Tu vois son HTML et son CSS, et tu peux les modifier pour essayer."
+    }
+   ],
+   "retenir": [
+    "Le CSS décrit l'apparence.",
+    "Un sélecteur désigne les éléments, les déclarations disent quoi changer.",
+    "padding = espace intérieur, margin = espace extérieur."
+   ],
+   "questions": [
+    {
+     "q": "Que décrit le CSS ?",
+     "choix": [
+      "L'apparence des éléments",
+      "La structure de la base de données",
+      "Le chemin des données sur le réseau",
+      "Les mots de passe"
+     ],
+     "bonne": 0,
+     "explication": "Le CSS gère les couleurs, les tailles et la disposition."
+    },
+    {
+     "q": "Quel sélecteur cible les éléments de classe « alerte » ?",
+     "choix": [
+      ".alerte",
+      "#alerte",
+      "alerte()",
+      "<alerte>"
+     ],
+     "bonne": 0,
+     "explication": "Le point sert à désigner une classe."
+    },
+    {
+     "q": "Quelle propriété ajoute de l'espace à l'extérieur d'un élément ?",
+     "choix": [
+      "padding",
+      "margin",
+      "border",
+      "color"
+     ],
+     "bonne": 1,
+     "explication": "margin = marge extérieure. padding = espace à l'intérieur."
+    }
+   ]
+  },
+  {
+   "id": "javascript",
+   "titre": "JavaScript : rendre la page vivante",
+   "resume": "Réagir aux clics et modifier la page.",
+   "duree": 6,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "**JavaScript** est le langage qui fait réagir la page : un clic, une saisie, une animation, un calcul. Il s'exécute directement dans le navigateur."
+    },
+    {
+     "t": "code",
+     "x": "<button id=\"bouton\">Dis bonjour</button>\n<p id=\"message\"></p>\n\n<script>\n  const bouton = document.getElementById(\"bouton\");\n  const message = document.getElementById(\"message\");\n\n  bouton.addEventListener(\"click\", function () {\n    message.textContent = \"Bonjour !\";\n  });\n</script>",
+     "langage": "HTML + JavaScript"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "`document.getElementById(\"bouton\")` retrouve l'élément dont l'id est `bouton`.",
+      "`addEventListener(\"click\", ...)` signifie : quand on clique, exécute cette fonction.",
+      "`message.textContent = ...` change le texte affiché."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Les variables se créent avec `const` (valeur qui ne sera pas réassignée) ou `let` (valeur qui peut changer)."
+    },
+    {
+     "t": "code",
+     "x": "let compteur = 0;\ncompteur = compteur + 1;\nconsole.log(compteur);   // affiche 1 dans la console",
+     "langage": "JavaScript"
+    },
+    {
+     "t": "astuce",
+     "x": "Appuie sur F12 et ouvre l'onglet **Console** : tu y vois les messages de `console.log()` et les erreurs de ton code."
+    },
+    {
+     "t": "p",
+     "x": "Si tu connais déjà les conditions, les boucles et les fonctions en Python, tu retrouves les mêmes idées en JavaScript : seule l'écriture change."
+    }
+   ],
+   "retenir": [
+    "JavaScript s'exécute dans le navigateur et rend la page interactive.",
+    "`addEventListener` réagit à un événement, comme un clic.",
+    "F12 puis Console montre les messages et les erreurs."
+   ],
+   "questions": [
+    {
+     "q": "Que fait addEventListener(\"click\", ...) ?",
+     "choix": [
+      "Il exécute une fonction quand l'utilisateur clique",
+      "Il supprime l'élément",
+      "Il change la couleur automatiquement",
+      "Il envoie un e-mail"
+     ],
+     "bonne": 0,
+     "explication": "Il « écoute » les clics et réagit."
+    },
+    {
+     "q": "Où voit-on les erreurs JavaScript dans le navigateur ?",
+     "choix": [
+      "Dans la console des outils de développement (F12)",
+      "Dans le fichier CSS",
+      "Dans la barre des tâches Windows",
+      "Nulle part"
+     ],
+     "bonne": 0,
+     "explication": "La console affiche les erreurs avec le numéro de ligne."
+    },
+    {
+     "q": "Quel mot-clé crée une variable dont la valeur ne sera pas réassignée ?",
+     "choix": [
+      "let",
+      "const",
+      "def",
+      "set"
+     ],
+     "bonne": 1,
+     "explication": "const déclare une constante."
+    }
+   ]
+  },
+  {
+   "id": "front-back-api",
+   "titre": "Front-end, back-end et API",
+   "resume": "Qui fait quoi dans une application web.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Une application web comme Étudiants IT est composée de plusieurs parties."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Partie",
+      "Rôle",
+      "Technologies courantes"
+     ],
+     "lignes": [
+      [
+       "Front-end (côté client)",
+       "Ce que tu vois et touches dans le navigateur",
+       "HTML, CSS, JavaScript"
+      ],
+      [
+       "Back-end (côté serveur)",
+       "Les règles du site, la sécurité, le dialogue avec la base de données",
+       "Node.js, Python, PHP…"
+      ],
+      [
+       "Base de données",
+       "Stocke les données durablement",
+       "PostgreSQL, MySQL…"
+      ]
+     ]
+    },
+    {
+     "t": "flux",
+     "x": [
+      "Navigateur (front-end)",
+      "API",
+      "Serveur (back-end)",
+      "Base de données"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "L'API"
+    },
+    {
+     "t": "p",
+     "x": "Une **API** est une porte d'entrée par laquelle le front-end demande des services au back-end. Elle est faite d'adresses (URL) et de **méthodes HTTP** : GET pour lire, POST pour créer, PUT ou PATCH pour modifier, DELETE pour supprimer."
+    },
+    {
+     "t": "p",
+     "x": "Les données voyagent souvent au format **JSON**."
+    },
+    {
+     "t": "code",
+     "x": "{\n  \"nom\": \"Awa\",\n  \"filiere\": \"Informatique\",\n  \"notes\": [12, 15, 9]\n}",
+     "langage": "JSON"
+    },
+    {
+     "t": "attention",
+     "x": "Ne mets jamais un secret (mot de passe de base de données, clé privée) dans le code front-end : tout visiteur peut le lire. Les secrets restent côté serveur."
+    },
+    {
+     "t": "p",
+     "x": "Dans Étudiants IT, les pages que tu vois sont hébergées sur Vercel (front-end), le serveur tourne sur Render (back-end) et les données sont dans une base PostgreSQL."
+    }
+   ],
+   "retenir": [
+    "Le front-end s'affiche chez l'utilisateur, le back-end tourne sur un serveur.",
+    "Une API relie les deux, avec les méthodes GET, POST, PUT et DELETE.",
+    "Les secrets restent côté serveur."
+   ],
+   "questions": [
+    {
+     "q": "Qui s'occupe de ce qui s'affiche dans le navigateur ?",
+     "choix": [
+      "Le front-end",
+      "La base de données",
+      "Le back-end uniquement",
+      "Le routeur"
+     ],
+     "bonne": 0,
+     "explication": "Le front-end, c'est la partie visible."
+    },
+    {
+     "q": "Quelle méthode HTTP sert à lire des données ?",
+     "choix": [
+      "GET",
+      "POST",
+      "DELETE",
+      "PUT"
+     ],
+     "bonne": 0,
+     "explication": "GET demande des données sans les modifier."
+    },
+    {
+     "q": "Pourquoi ne faut-il pas mettre de mot de passe de base de données dans le code front-end ?",
+     "choix": [
+      "Parce que tout le monde peut lire le code du front-end",
+      "Parce que ça ralentit la page",
+      "Parce que JavaScript l'interdit",
+      "Parce que le CSS le casse"
+     ],
+     "bonne": 0,
+     "explication": "Le code du front-end est envoyé au navigateur du visiteur : il est public."
+    }
+   ]
+  }
+ ]
+}

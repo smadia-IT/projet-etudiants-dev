@@ -1,0 +1,496 @@
+{
+ "id": "programmation",
+ "titre": "Programmation (Python)",
+ "icone": "⌨️",
+ "couleur": "#6d3fc0",
+ "description": "Écrire tes premiers programmes avec Python, un langage lisible et adapté aux débutants.",
+ "notions": [
+  {
+   "id": "premier-programme",
+   "titre": "Ton premier programme en Python",
+   "resume": "Écrire, lancer et comprendre un programme de trois lignes.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un **programme** est une suite d'instructions écrites dans un **langage de programmation** que l'ordinateur sait exécuter. Python est l'un des langages les plus utilisés pour débuter, car il se lit presque comme de l'anglais simple."
+    },
+    {
+     "t": "code",
+     "x": "print(\"Bonjour, Étudiants IT !\")\nnom = \"Awa\"\nprint(\"Je m'appelle\", nom)",
+     "langage": "Python"
+    },
+    {
+     "t": "p",
+     "x": "`print()` affiche un texte à l'écran. Le texte s'écrit entre guillemets. La ligne `nom = \"Awa\"` range le mot Awa dans une sorte de boîte appelée `nom`. Le programme affiche :"
+    },
+    {
+     "t": "code",
+     "x": "Bonjour, Étudiants IT !\nJe m'appelle Awa"
+    },
+    {
+     "t": "h",
+     "x": "Les commentaires"
+    },
+    {
+     "t": "p",
+     "x": "Un commentaire commence par `#`. Python l'ignore : il sert à t'expliquer le code à toi-même et aux autres."
+    },
+    {
+     "t": "code",
+     "x": "# Ceci est un commentaire\nprint(\"Salut\")  # affiche Salut",
+     "langage": "Python"
+    },
+    {
+     "t": "h",
+     "x": "Lancer le programme"
+    },
+    {
+     "t": "etapes",
+     "x": [
+      "Écris le code dans un fichier qui se termine par `.py`, par exemple `salut.py`.",
+      "Ouvre un terminal dans le dossier du fichier.",
+      "Tape `python salut.py` (ou `py salut.py` sous Windows), puis Entrée."
+     ]
+    },
+    {
+     "t": "attention",
+     "x": "Python lit le code de haut en bas, ligne par ligne. Une faute de frappe (par exemple un guillemet oublié) provoque une erreur. Lis le message : il indique la ligne en cause."
+    }
+   ],
+   "retenir": [
+    "`print()` affiche du texte.",
+    "Un commentaire commence par `#`.",
+    "Un fichier Python se termine par `.py`."
+   ],
+   "questions": [
+    {
+     "q": "Que fait print(\"Salut\") ?",
+     "choix": [
+      "Il supprime le mot Salut",
+      "Il affiche Salut à l'écran",
+      "Il enregistre Salut dans un fichier",
+      "Il imprime Salut sur papier"
+     ],
+     "bonne": 1,
+     "explication": "print() affiche son contenu à l'écran."
+    },
+    {
+     "q": "Quel symbole commence un commentaire en Python ?",
+     "choix": [
+      "//",
+      "#",
+      "--",
+      "<!--"
+     ],
+     "bonne": 1,
+     "explication": "En Python, tout ce qui suit # sur la ligne est ignoré."
+    },
+    {
+     "q": "Quelle extension a un fichier de programme Python ?",
+     "choix": [
+      ".pt",
+      ".python",
+      ".py",
+      ".pyt"
+     ],
+     "bonne": 2,
+     "explication": "Les fichiers Python se terminent par .py."
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "titre": "Variables et types de données",
+   "resume": "Stocker des valeurs et savoir de quel type elles sont.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Une **variable** est un nom qui désigne une valeur gardée en mémoire. En Python, on la crée avec le signe `=`."
+    },
+    {
+     "t": "code",
+     "x": "age = 19\nprix = 2.5\nprenom = \"Awa\"\nest_etudiant = True",
+     "langage": "Python"
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Type",
+      "Exemple",
+      "Sert à"
+     ],
+     "lignes": [
+      [
+       "int",
+       "19",
+       "un nombre entier"
+      ],
+      [
+       "float",
+       "2.5",
+       "un nombre à virgule (écrit avec un point)"
+      ],
+      [
+       "str",
+       "\"Awa\"",
+       "du texte (chaîne de caractères)"
+      ],
+      [
+       "bool",
+       "True ou False",
+       "vrai ou faux"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Faire des calculs"
+    },
+    {
+     "t": "code",
+     "x": "a = 7\nb = 2\nprint(a + b)    # 9\nprint(a * b)    # 14\nprint(a / b)    # 3.5\nprint(a // b)   # 3  (division entière)\nprint(a % b)    # 1  (reste de la division)",
+     "langage": "Python"
+    },
+    {
+     "t": "h",
+     "x": "Demander une valeur à l'utilisateur"
+    },
+    {
+     "t": "code",
+     "x": "prenom = input(\"Ton prénom : \")\nprint(\"Bonjour\", prenom)",
+     "langage": "Python"
+    },
+    {
+     "t": "attention",
+     "x": "`input()` renvoie toujours du **texte**. Pour calculer avec ce que l'utilisateur tape, convertis-le : `age = int(input(\"Ton âge : \"))`."
+    },
+    {
+     "t": "astuce",
+     "x": "Choisis des noms de variables clairs : `prix_total` plutôt que `x`. Écris-les en minuscules, sans espaces ni accents."
+    }
+   ],
+   "retenir": [
+    "Une variable range une valeur sous un nom.",
+    "Les types de base : int, float, str, bool.",
+    "`input()` renvoie du texte : utilise `int()` pour obtenir un nombre."
+   ],
+   "questions": [
+    {
+     "q": "Quel est le type de la valeur 3.14 ?",
+     "choix": [
+      "int",
+      "str",
+      "float",
+      "bool"
+     ],
+     "bonne": 2,
+     "explication": "Un nombre à virgule est de type float."
+    },
+    {
+     "q": "Que vaut 17 % 5 en Python ?",
+     "choix": [
+      "3",
+      "2",
+      "3.4",
+      "12"
+     ],
+     "bonne": 1,
+     "explication": "17 = 3 × 5 + 2 : le reste de la division est 2."
+    },
+    {
+     "q": "Pourquoi écrit-on int(input(...)) quand on veut un nombre ?",
+     "choix": [
+      "Parce que input() renvoie du texte qu'il faut convertir en nombre",
+      "Pour accélérer le programme",
+      "Pour cacher ce que tape l'utilisateur",
+      "Parce que Python interdit input() sans int()"
+     ],
+     "bonne": 0,
+     "explication": "Sans conversion, \"5\" + \"5\" donnerait \"55\" au lieu de 10."
+    }
+   ]
+  },
+  {
+   "id": "conditions",
+   "titre": "Les conditions : if, elif, else",
+   "resume": "Faire choisir au programme entre plusieurs chemins.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Une **condition** permet au programme de décider. Il exécute un bloc de code seulement si une affirmation est vraie."
+    },
+    {
+     "t": "code",
+     "x": "note = 12\nif note >= 10:\n    print(\"Admis\")\nelse:\n    print(\"Ajourné\")",
+     "langage": "Python"
+    },
+    {
+     "t": "p",
+     "x": "Les deux-points `:` et le **retrait** (l'indentation, en général 4 espaces) sont obligatoires. C'est ce retrait qui indique quelles lignes appartiennent au `if`."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Opérateur",
+      "Signification"
+     ],
+     "lignes": [
+      [
+       "==",
+       "égal à"
+      ],
+      [
+       "!=",
+       "différent de"
+      ],
+      [
+       ">",
+       "plus grand que"
+      ],
+      [
+       "<",
+       "plus petit que"
+      ],
+      [
+       ">=",
+       "plus grand ou égal à"
+      ],
+      [
+       "<=",
+       "plus petit ou égal à"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Plusieurs cas"
+    },
+    {
+     "t": "code",
+     "x": "note = 15\nif note >= 16:\n    print(\"Très bien\")\nelif note >= 12:\n    print(\"Bien\")\nelif note >= 10:\n    print(\"Passable\")\nelse:\n    print(\"Insuffisant\")",
+     "langage": "Python"
+    },
+    {
+     "t": "p",
+     "x": "Avec note = 15, Python affiche **Bien** : la première condition est fausse, la deuxième est vraie, et il ignore le reste."
+    },
+    {
+     "t": "p",
+     "x": "On peut combiner des conditions avec `and` (les deux doivent être vraies), `or` (au moins une) et `not` (le contraire)."
+    },
+    {
+     "t": "attention",
+     "x": "`=` range une valeur dans une variable, alors que `==` compare deux valeurs. Écrire `if note = 10:` provoque une erreur."
+    }
+   ],
+   "retenir": [
+    "`if`, `elif` et `else` choisissent un chemin.",
+    "`==` compare, `=` range une valeur.",
+    "Le retrait (indentation) délimite le bloc."
+   ],
+   "questions": [
+    {
+     "q": "Quel opérateur teste l'égalité de deux valeurs ?",
+     "choix": [
+      "=",
+      "==",
+      "!=",
+      "=>"
+     ],
+     "bonne": 1,
+     "explication": "== compare deux valeurs. = range une valeur dans une variable."
+    },
+    {
+     "q": "Avec note = 15, que va afficher l'exemple à plusieurs cas (seuils 16, 12 et 10) ?",
+     "choix": [
+      "Très bien",
+      "Bien",
+      "Passable",
+      "Insuffisant"
+     ],
+     "bonne": 1,
+     "explication": "15 n'est pas >= 16, mais 15 >= 12 : Python affiche Bien."
+    },
+    {
+     "q": "À quoi sert le retrait (l'indentation) après un if ?",
+     "choix": [
+      "À rien, c'est seulement joli",
+      "À indiquer quelles lignes font partie du bloc du if",
+      "À arrêter le programme",
+      "À transformer la ligne en commentaire"
+     ],
+     "bonne": 1,
+     "explication": "En Python, l'indentation fait partie de la syntaxe."
+    }
+   ]
+  },
+  {
+   "id": "boucles",
+   "titre": "Les boucles : for et while",
+   "resume": "Répéter des instructions sans les recopier.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Une **boucle** répète un bloc d'instructions. Elle évite de copier-coller dix fois la même ligne."
+    },
+    {
+     "t": "h",
+     "x": "for : quand on sait combien de fois"
+    },
+    {
+     "t": "code",
+     "x": "for i in range(5):\n    print(\"Tour numéro\", i)",
+     "langage": "Python"
+    },
+    {
+     "t": "p",
+     "x": "`range(5)` produit les nombres 0, 1, 2, 3 et 4. Python commence à compter à **0** et s'arrête avant 5. Le programme affiche donc 5 lignes."
+    },
+    {
+     "t": "code",
+     "x": "prenoms = [\"Awa\", \"Jean\", \"Grace\"]\nfor p in prenoms:\n    print(\"Bonjour\", p)",
+     "langage": "Python"
+    },
+    {
+     "t": "h",
+     "x": "while : tant qu'une condition est vraie"
+    },
+    {
+     "t": "code",
+     "x": "compteur = 3\nwhile compteur > 0:\n    print(compteur)\n    compteur = compteur - 1\nprint(\"Décollage !\")",
+     "langage": "Python"
+    },
+    {
+     "t": "p",
+     "x": "Ce programme affiche 3, 2, 1, puis « Décollage ! »."
+    },
+    {
+     "t": "attention",
+     "x": "Si la condition d'un `while` ne devient jamais fausse, la boucle ne s'arrête jamais : c'est une **boucle infinie**. Ici, `compteur` diminue à chaque tour, donc la boucle finit. Pour arrêter un programme bloqué, appuie sur Ctrl + C dans le terminal."
+    }
+   ],
+   "retenir": [
+    "`for` répète pour chaque élément ou un nombre de fois connu.",
+    "`while` répète tant que la condition est vraie.",
+    "`range(5)` donne 0, 1, 2, 3, 4."
+   ],
+   "questions": [
+    {
+     "q": "Combien de lignes affiche : for i in range(5): print(i) ?",
+     "choix": [
+      "4",
+      "5",
+      "6",
+      "1"
+     ],
+     "bonne": 1,
+     "explication": "range(5) donne 5 valeurs : 0, 1, 2, 3 et 4."
+    },
+    {
+     "q": "Quelle boucle choisir pour parcourir une liste de prénoms ?",
+     "choix": [
+      "for",
+      "if",
+      "print",
+      "def"
+     ],
+     "bonne": 0,
+     "explication": "for permet de passer sur chaque élément d'une liste."
+    },
+    {
+     "q": "Qu'est-ce qu'une boucle infinie ?",
+     "choix": [
+      "Une boucle très rapide",
+      "Une boucle dont la condition ne devient jamais fausse",
+      "Une boucle for avec range(100)",
+      "Une boucle sans indentation"
+     ],
+     "bonne": 1,
+     "explication": "Sans changement dans la boucle, la condition reste vraie pour toujours."
+    }
+   ]
+  },
+  {
+   "id": "fonctions",
+   "titre": "Les fonctions",
+   "resume": "Donner un nom à un bloc de code pour le réutiliser.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Une **fonction** est un bloc de code qui porte un nom. Tu l'écris une fois, puis tu l'appelles autant de fois que tu veux. Tu en utilises déjà : `print()` et `input()` sont des fonctions."
+    },
+    {
+     "t": "code",
+     "x": "def saluer(prenom):\n    print(\"Bonjour\", prenom, \"!\")\n\nsaluer(\"Awa\")\nsaluer(\"Jean\")",
+     "langage": "Python"
+    },
+    {
+     "t": "p",
+     "x": "`def` crée la fonction. Ce qui est entre parenthèses est un **paramètre** : une valeur que la fonction reçoit. Rien ne s'exécute tant qu'on n'appelle pas la fonction par son nom."
+    },
+    {
+     "t": "h",
+     "x": "Renvoyer un résultat"
+    },
+    {
+     "t": "code",
+     "x": "def carre(n):\n    return n * n\n\nresultat = carre(4)\nprint(resultat)   # 16",
+     "langage": "Python"
+    },
+    {
+     "t": "p",
+     "x": "`return` renvoie une valeur à l'endroit où la fonction a été appelée. Une fonction peut aussi ne rien renvoyer, comme `saluer`."
+    },
+    {
+     "t": "astuce",
+     "x": "Une bonne fonction fait une seule chose, et son nom dit laquelle : `calculer_moyenne`, `est_majeur`."
+    }
+   ],
+   "retenir": [
+    "`def` crée une fonction.",
+    "Un paramètre est une valeur que la fonction reçoit.",
+    "`return` renvoie un résultat."
+   ],
+   "questions": [
+    {
+     "q": "Quel mot-clé crée une fonction en Python ?",
+     "choix": [
+      "function",
+      "def",
+      "fun",
+      "create"
+     ],
+     "bonne": 1,
+     "explication": "def vient de « define »."
+    },
+    {
+     "q": "Que renvoie carre(5) avec la fonction de l'exemple ?",
+     "choix": [
+      "10",
+      "25",
+      "5",
+      "Rien"
+     ],
+     "bonne": 1,
+     "explication": "5 × 5 = 25."
+    },
+    {
+     "q": "Quand le code d'une fonction s'exécute-t-il ?",
+     "choix": [
+      "Dès qu'on l'écrit",
+      "Quand on l'appelle par son nom",
+      "À la fermeture du programme",
+      "Jamais"
+     ],
+     "bonne": 1,
+     "explication": "Définir une fonction ne l'exécute pas. Il faut l'appeler."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,478 @@
+{
+ "id": "bases",
+ "titre": "Bases de l'informatique",
+ "icone": "💻",
+ "couleur": "#1766d1",
+ "description": "Ce qu'est un ordinateur, ce qu'il contient et comment il range l'information.",
+ "notions": [
+  {
+   "id": "ordinateur",
+   "titre": "Qu'est-ce qu'un ordinateur ?",
+   "resume": "Une machine qui reçoit des données, les traite et donne un résultat.",
+   "duree": 3,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un **ordinateur** est une machine électronique qui reçoit des informations, les traite en suivant des instructions, puis donne un résultat. Ton téléphone, une tablette et le serveur d'un site web sont aussi des ordinateurs."
+    },
+    {
+     "t": "flux",
+     "x": [
+      "Entrée",
+      "Traitement",
+      "Sortie"
+     ]
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Entrée** : ce que tu donnes à la machine (clavier, souris, micro, écran tactile).",
+      "**Traitement** : le calcul fait par le processeur, d'après un programme.",
+      "**Sortie** : ce que la machine te renvoie (écran, haut-parleur, imprimante)."
+     ]
+    },
+    {
+     "t": "exemple",
+     "x": "Tu tapes 12 + 8 dans la calculatrice (entrée). Le processeur calcule (traitement). L'écran affiche 20 (sortie)."
+    },
+    {
+     "t": "h",
+     "x": "Matériel et logiciel"
+    },
+    {
+     "t": "p",
+     "x": "Le **matériel** (« hardware ») est tout ce que tu peux toucher : écran, clavier, processeur. Le **logiciel** (« software ») est l'ensemble des programmes qui disent au matériel quoi faire."
+    },
+    {
+     "t": "p",
+     "x": "Sans logiciel, le matériel ne sert à rien. Sans matériel, le logiciel ne tourne nulle part."
+    }
+   ],
+   "retenir": [
+    "Un ordinateur suit toujours le schéma entrée, traitement, sortie.",
+    "Le matériel, c'est ce qu'on touche. Le logiciel, ce sont les programmes.",
+    "Un téléphone est un ordinateur."
+   ],
+   "questions": [
+    {
+     "q": "Quelle est la bonne suite d'étapes dans un ordinateur ?",
+     "choix": [
+      "Sortie, traitement, entrée",
+      "Entrée, traitement, sortie",
+      "Traitement, entrée, sortie",
+      "Entrée, sortie, traitement"
+     ],
+     "bonne": 1,
+     "explication": "L'ordinateur reçoit d'abord des données (entrée), les calcule (traitement), puis affiche le résultat (sortie)."
+    },
+    {
+     "q": "Lequel de ces éléments est du matériel ?",
+     "choix": [
+      "Le clavier",
+      "Un tableur",
+      "Un navigateur web",
+      "Un système d'exploitation"
+     ],
+     "bonne": 0,
+     "explication": "Le clavier se touche : c'est du matériel. Les trois autres sont des logiciels."
+    },
+    {
+     "q": "Le micro d'un téléphone enregistre ta voix. Quel rôle joue-t-il ?",
+     "choix": [
+      "Périphérique de sortie",
+      "Périphérique d'entrée",
+      "Stockage",
+      "Calcul"
+     ],
+     "bonne": 1,
+     "explication": "Le micro envoie un son à la machine : c'est une entrée."
+    }
+   ]
+  },
+  {
+   "id": "materiel",
+   "titre": "Processeur, RAM et stockage",
+   "resume": "Les trois pièces qui décident de la vitesse et de la capacité d'un ordinateur.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Trois composants reviennent chaque fois qu'on compare des ordinateurs."
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Le processeur (CPU)** est le cerveau : il exécute les instructions. Sa vitesse se mesure en gigahertz (GHz). Il peut avoir plusieurs **cœurs** pour faire plusieurs tâches en même temps.",
+      "**La mémoire vive (RAM)** garde ce que tu utilises en ce moment : les programmes ouverts et les fichiers en cours. Elle est très rapide, mais elle se vide quand l'ordinateur s'éteint.",
+      "**Le stockage** (disque dur HDD, SSD, clé USB) garde tes fichiers même quand l'ordinateur est éteint. Un SSD est bien plus rapide qu'un disque dur classique."
+     ]
+    },
+    {
+     "t": "exemple",
+     "x": "Imagine un bureau. Le processeur, c'est toi qui travailles. La RAM, c'est la surface du bureau : plus elle est grande, plus tu peux étaler de documents en même temps. Le stockage, c'est l'armoire où tu ranges le reste."
+    },
+    {
+     "t": "h",
+     "x": "Et la carte mère ?"
+    },
+    {
+     "t": "p",
+     "x": "La **carte mère** est la grande carte électronique sur laquelle tous les composants se branchent et communiquent entre eux."
+    },
+    {
+     "t": "attention",
+     "x": "Quand un ordinateur ralentit parce que trop de programmes sont ouverts, c'est souvent un manque de RAM, pas un manque de stockage."
+    }
+   ],
+   "retenir": [
+    "Le processeur calcule.",
+    "La RAM est la mémoire de travail : elle est temporaire.",
+    "Le stockage garde les fichiers durablement.",
+    "Un SSD est plus rapide qu'un disque dur classique."
+   ],
+   "questions": [
+    {
+     "q": "Quel composant garde tes fichiers quand l'ordinateur est éteint ?",
+     "choix": [
+      "La RAM",
+      "Le processeur",
+      "Le stockage (SSD, disque dur)",
+      "La carte mère"
+     ],
+     "bonne": 2,
+     "explication": "Le stockage est fait pour conserver les données sans courant électrique."
+    },
+    {
+     "q": "Que devient le contenu de la RAM quand on éteint l'ordinateur ?",
+     "choix": [
+      "Il est copié dans le processeur",
+      "Il est effacé",
+      "Il reste pour toujours",
+      "Il est envoyé sur Internet"
+     ],
+     "bonne": 1,
+     "explication": "La RAM est une mémoire temporaire : sans courant, elle se vide. C'est pourquoi il faut enregistrer son travail."
+    },
+    {
+     "q": "Quel composant exécute les instructions des programmes ?",
+     "choix": [
+      "Le processeur",
+      "Le SSD",
+      "L'écran",
+      "La clé USB"
+     ],
+     "bonne": 0,
+     "explication": "Le processeur lit les instructions et les exécute : c'est le cerveau de la machine."
+    }
+   ]
+  },
+  {
+   "id": "binaire",
+   "titre": "Bits, octets et binaire",
+   "resume": "Comment un ordinateur représente tout avec des 0 et des 1.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un ordinateur ne connaît que deux états : le courant passe ou ne passe pas. On les écrit **0** et **1**. Un seul chiffre, 0 ou 1, s'appelle un **bit**."
+    },
+    {
+     "t": "p",
+     "x": "Un seul bit ne représente que 2 choses. En groupant des bits, on en représente beaucoup plus : 2 bits donnent 4 combinaisons, 3 bits en donnent 8, et 8 bits en donnent 256."
+    },
+    {
+     "t": "h",
+     "x": "L'octet"
+    },
+    {
+     "t": "p",
+     "x": "Un groupe de 8 bits s'appelle un **octet** (« byte » en anglais). C'est l'unité de base pour mesurer la taille des fichiers."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Unité",
+      "Valeur approximative"
+     ],
+     "lignes": [
+      [
+       "1 Ko (kilo-octet)",
+       "environ 1 000 octets"
+      ],
+      [
+       "1 Mo (méga-octet)",
+       "environ 1 000 Ko"
+      ],
+      [
+       "1 Go (giga-octet)",
+       "environ 1 000 Mo"
+      ],
+      [
+       "1 To (téraoctet)",
+       "environ 1 000 Go"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Lire un nombre binaire"
+    },
+    {
+     "t": "p",
+     "x": "En binaire, chaque position vaut le double de la précédente, en partant de la droite : 1, 2, 4, 8, 16…"
+    },
+    {
+     "t": "exemple",
+     "x": "Le nombre binaire 1011 vaut 1×8 + 0×4 + 1×2 + 1×1 = 11."
+    },
+    {
+     "t": "p",
+     "x": "Les lettres sont aussi stockées sous forme de nombres. La lettre A correspond au nombre 65, soit 01000001 en binaire (code ASCII)."
+    }
+   ],
+   "retenir": [
+    "1 octet = 8 bits.",
+    "Avec n bits, on obtient 2 × 2 × … (n fois) combinaisons.",
+    "1011 en binaire = 11.",
+    "Textes, images et sons sont stockés sous forme de nombres binaires."
+   ],
+   "questions": [
+    {
+     "q": "Combien de bits y a-t-il dans un octet ?",
+     "choix": [
+      "4",
+      "8",
+      "16",
+      "1 000"
+     ],
+     "bonne": 1,
+     "explication": "Un octet est un groupe de 8 bits."
+    },
+    {
+     "q": "Combien vaut le nombre binaire 101 ?",
+     "choix": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "bonne": 2,
+     "explication": "1×4 + 0×2 + 1×1 = 5."
+    },
+    {
+     "q": "Avec 3 bits, combien de combinaisons différentes peut-on écrire ?",
+     "choix": [
+      "3",
+      "6",
+      "8",
+      "9"
+     ],
+     "bonne": 2,
+     "explication": "2 × 2 × 2 = 8 combinaisons : de 000 à 111."
+    }
+   ]
+  },
+  {
+   "id": "logiciels",
+   "titre": "Les logiciels : système et applications",
+   "resume": "Système d'exploitation, applications et pilotes : qui fait quoi.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un ordinateur fonctionne avec plusieurs couches de logiciels."
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Le système d'exploitation** (Windows, Linux, macOS, Android) gère le matériel et permet aux autres programmes de fonctionner.",
+      "**Les applications** sont les programmes que tu utilises : navigateur, traitement de texte, jeu, messagerie.",
+      "**Les pilotes** (« drivers ») sont de petits programmes qui expliquent au système comment utiliser un matériel précis, comme une imprimante."
+     ]
+    },
+    {
+     "t": "flux",
+     "x": [
+      "Toi",
+      "Application",
+      "Système d'exploitation",
+      "Matériel"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Libre ou propriétaire ?"
+    },
+    {
+     "t": "p",
+     "x": "Un logiciel **propriétaire** (comme Microsoft Office) appartient à une entreprise, qui fixe les conditions d'utilisation, souvent payantes. Un logiciel **libre** (comme Linux ou LibreOffice) peut être utilisé, étudié, modifié et partagé selon sa licence."
+    },
+    {
+     "t": "attention",
+     "x": "Gratuit ne veut pas dire libre : un logiciel peut être gratuit et rester propriétaire."
+    },
+    {
+     "t": "astuce",
+     "x": "Installe tes applications depuis la boutique officielle de ton téléphone (Play Store, App Store) ou depuis le site officiel de l'éditeur. C'est beaucoup plus sûr qu'un site inconnu."
+    }
+   ],
+   "retenir": [
+    "Le système d'exploitation fait le lien entre le matériel et les applications.",
+    "Un pilote explique au système comment utiliser un matériel.",
+    "Un logiciel libre peut être étudié et modifié. Gratuit n'est pas synonyme de libre."
+   ],
+   "questions": [
+    {
+     "q": "Qui gère le matériel et permet aux applications de fonctionner ?",
+     "choix": [
+      "Le navigateur",
+      "Le système d'exploitation",
+      "Le pilote d'imprimante",
+      "La RAM"
+     ],
+     "bonne": 1,
+     "explication": "C'est le rôle du système d'exploitation : Windows, Linux, macOS, Android…"
+    },
+    {
+     "q": "Lequel de ces systèmes est un logiciel libre ?",
+     "choix": [
+      "Linux",
+      "Windows",
+      "macOS",
+      "Photoshop"
+     ],
+     "bonne": 0,
+     "explication": "Le code de Linux peut être étudié, modifié et partagé selon sa licence."
+    },
+    {
+     "q": "À quoi sert un pilote (driver) ?",
+     "choix": [
+      "À accélérer Internet",
+      "À dire au système comment utiliser un matériel précis",
+      "À protéger contre les virus",
+      "À stocker des fichiers"
+     ],
+     "bonne": 1,
+     "explication": "Sans le bon pilote, le système ne sait pas communiquer avec certains matériels."
+    }
+   ]
+  },
+  {
+   "id": "fichiers",
+   "titre": "Fichiers, dossiers et extensions",
+   "resume": "Comment ranger tes fichiers et reconnaître leur type.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un **fichier** est un ensemble d'informations enregistré sous un nom : un document, une photo, une chanson, un programme. Un **dossier** (ou répertoire) sert à ranger des fichiers et d'autres dossiers."
+    },
+    {
+     "t": "h",
+     "x": "L'extension"
+    },
+    {
+     "t": "p",
+     "x": "L'**extension** est la fin du nom du fichier, après le point. Elle indique le type de fichier et le programme qui peut l'ouvrir."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Extension",
+      "Type de fichier"
+     ],
+     "lignes": [
+      [
+       ".docx",
+       "Document Word"
+      ],
+      [
+       ".pdf",
+       "Document à lire, avec une mise en page figée"
+      ],
+      [
+       ".jpg ou .png",
+       "Image"
+      ],
+      [
+       ".mp3",
+       "Son"
+      ],
+      [
+       ".mp4",
+       "Vidéo"
+      ],
+      [
+       ".zip",
+       "Archive compressée"
+      ],
+      [
+       ".py",
+       "Programme Python"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Le chemin d'un fichier"
+    },
+    {
+     "t": "p",
+     "x": "Le **chemin** dit où se trouve un fichier. Sous Windows, il ressemble à ceci : `C:\\Users\\Awa\\Documents\\cours.docx`."
+    },
+    {
+     "t": "p",
+     "x": "Lis-le de gauche à droite : le disque C:, le dossier Users, le dossier Awa, le dossier Documents, puis le fichier cours.docx."
+    },
+    {
+     "t": "astuce",
+     "x": "Donne des noms clairs : `cours-reseau-chapitre1.pdf` se retrouve bien plus facilement que `document (3).pdf`."
+    },
+    {
+     "t": "attention",
+     "x": "Changer l'extension à la main ne change pas le contenu. Renommer `photo.jpg` en `photo.pdf` ne crée pas un PDF : le fichier devient simplement illisible."
+    }
+   ],
+   "retenir": [
+    "Un dossier range des fichiers et d'autres dossiers.",
+    "L'extension indique le type du fichier.",
+    "Le chemin décrit où se trouve le fichier, dossier après dossier."
+   ],
+   "questions": [
+    {
+     "q": "Que nous dit l'extension d'un fichier ?",
+     "choix": [
+      "Sa taille",
+      "Son type, donc le programme qui peut l'ouvrir",
+      "Son auteur",
+      "Sa date de création"
+     ],
+     "bonne": 1,
+     "explication": "L'extension (.pdf, .mp3, .docx…) indique le type de fichier."
+    },
+    {
+     "q": "Dans C:\\Users\\Awa\\Documents\\cours.docx, quel est le nom du fichier ?",
+     "choix": [
+      "Awa",
+      "Documents",
+      "cours.docx",
+      "C:"
+     ],
+     "bonne": 2,
+     "explication": "Le fichier est le dernier élément du chemin. Les autres éléments sont des dossiers."
+    },
+    {
+     "q": "Que se passe-t-il si tu renommes photo.jpg en photo.pdf ?",
+     "choix": [
+      "Le fichier devient un vrai PDF",
+      "Le contenu ne change pas : ce n'est toujours pas un PDF",
+      "La photo est compressée",
+      "Le fichier est supprimé"
+     ],
+     "bonne": 1,
+     "explication": "Renommer ne convertit rien. Pour changer de format, il faut utiliser un logiciel de conversion."
+    }
+   ]
+  }
+ ]
+}

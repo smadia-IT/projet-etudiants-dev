@@ -1,0 +1,431 @@
+{
+ "id": "ia",
+ "titre": "Intelligence artificielle",
+ "icone": "🤖",
+ "couleur": "#b0236f",
+ "description": "Ce qu'est l'IA, comment elle apprend, et comment bien t'en servir dans tes études.",
+ "notions": [
+  {
+   "id": "ia-definition",
+   "titre": "Qu'est-ce que l'intelligence artificielle ?",
+   "resume": "Des programmes qui font des tâches demandant d'habitude de l'intelligence humaine.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "L'**intelligence artificielle (IA)** regroupe les techniques qui permettent à une machine d'accomplir des tâches qui demandent d'habitude de l'intelligence humaine : reconnaître une image, comprendre une phrase, traduire, recommander une vidéo, jouer aux échecs."
+    },
+    {
+     "t": "p",
+     "x": "Une IA ne « comprend » pas comme un humain. Elle repère des régularités dans de très grandes quantités de données et s'en sert pour produire un résultat."
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**IA** : le grand domaine.",
+      "**Apprentissage automatique** (« machine learning ») : une branche de l'IA où la machine apprend à partir d'exemples, sans qu'on écrive chaque règle.",
+      "**Apprentissage profond** (« deep learning ») : une branche de l'apprentissage automatique qui utilise des réseaux de neurones à plusieurs couches."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Des exemples du quotidien"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "le correcteur et la saisie prédictive du clavier de ton téléphone ;",
+      "la reconnaissance du visage pour déverrouiller un téléphone ;",
+      "les recommandations de vidéos ;",
+      "la traduction automatique ;",
+      "les assistants conversationnels, comme Claude, ChatGPT ou Gemini."
+     ]
+    },
+    {
+     "t": "attention",
+     "x": "Les robots conscients des films relèvent de la fiction. Les IA actuelles calculent : elles ne ressentent rien."
+    }
+   ],
+   "retenir": [
+    "L'IA est le grand domaine, l'apprentissage automatique en est une branche, l'apprentissage profond une branche de celle-ci.",
+    "Une IA repère des régularités dans des données.",
+    "Tu en utilises déjà tous les jours."
+   ],
+   "questions": [
+    {
+     "q": "Que fait en général une IA ?",
+     "choix": [
+      "Elle repère des régularités dans des données pour produire un résultat",
+      "Elle pense exactement comme un humain",
+      "Elle remplace le processeur",
+      "Elle ne fonctionne qu'avec Internet"
+     ],
+     "bonne": 0,
+     "explication": "C'est le principe de base de l'apprentissage automatique."
+    },
+    {
+     "q": "Quel est le lien entre IA et apprentissage automatique ?",
+     "choix": [
+      "L'apprentissage automatique est une branche de l'IA",
+      "Ce sont deux langages de programmation",
+      "L'IA est une branche de l'apprentissage automatique",
+      "Ils n'ont aucun rapport"
+     ],
+     "bonne": 0,
+     "explication": "L'IA est le domaine large. L'apprentissage automatique en fait partie."
+    },
+    {
+     "q": "Lequel de ces outils utilise de l'IA ?",
+     "choix": [
+      "Les recommandations de vidéos",
+      "Une règle de trois sur papier",
+      "Un câble Ethernet",
+      "Un fichier ZIP"
+     ],
+     "bonne": 0,
+     "explication": "Les recommandations sont calculées à partir des données de millions d'utilisateurs."
+    }
+   ]
+  },
+  {
+   "id": "machine-learning",
+   "titre": "Comment une machine apprend",
+   "resume": "Données, modèle, entraînement, prédiction.",
+   "duree": 6,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "En programmation classique, tu écris les règles : « si le message contient telle expression, c'est du spam ». Avec l'**apprentissage automatique**, tu donnes des **exemples** et la machine trouve les règles elle-même."
+    },
+    {
+     "t": "etapes",
+     "x": [
+      "**Collecter des données** : par exemple des milliers de messages déjà classés « spam » ou « normal ».",
+      "**Entraîner un modèle** : un algorithme ajuste ses paramètres pour réussir sur ces exemples.",
+      "**Tester** : on vérifie le modèle sur des exemples qu'il n'a jamais vus.",
+      "**Utiliser** : le modèle fait des **prédictions** sur de nouvelles données."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Les grandes familles"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Apprentissage supervisé** : les exemples sont étiquetés (« cette image est un chat »). Il sert à classer ou à prédire.",
+      "**Apprentissage non supervisé** : pas d'étiquettes. La machine regroupe des données qui se ressemblent.",
+      "**Apprentissage par renforcement** : la machine essaie, reçoit une récompense ou une pénalité, et améliore sa stratégie (jeux, robots)."
+     ]
+    },
+    {
+     "t": "exemple",
+     "x": "Un modèle qui estime le prix d'une maison apprend à partir de milliers de ventes passées (surface, quartier, prix). Pour une nouvelle maison, il prédit un prix."
+    },
+    {
+     "t": "attention",
+     "x": "**Un modèle n'est bon que si ses données le sont.** Des données trop peu nombreuses, erronées, ou qui ne représentent pas tout le monde donnent des résultats faux ou injustes. C'est le **biais**."
+    },
+    {
+     "t": "p",
+     "x": "Le **surapprentissage** arrive quand le modèle apprend ses exemples « par cœur » et réussit mal sur de nouvelles données, comme un étudiant qui mémorise les annales sans comprendre le cours."
+    }
+   ],
+   "retenir": [
+    "La machine apprend des règles à partir d'exemples.",
+    "On teste un modèle sur des données qu'il n'a jamais vues.",
+    "Des données de mauvaise qualité créent des résultats biaisés."
+   ],
+   "questions": [
+    {
+     "q": "Qu'est-ce qui distingue l'apprentissage automatique de la programmation classique ?",
+     "choix": [
+      "La machine trouve des règles à partir d'exemples",
+      "Il n'utilise pas d'ordinateur",
+      "Il ne demande aucune donnée",
+      "Il n'a aucun lien avec les mathématiques"
+     ],
+     "bonne": 0,
+     "explication": "On ne code plus chaque règle : on fournit des exemples."
+    },
+    {
+     "q": "Pourquoi teste-t-on un modèle sur des données qu'il n'a jamais vues ?",
+     "choix": [
+      "Pour vérifier qu'il généralise et ne fait pas que mémoriser",
+      "Pour le ralentir",
+      "Pour économiser de la mémoire",
+      "Pour changer de langage"
+     ],
+     "bonne": 0,
+     "explication": "Un bon modèle doit réussir sur de nouveaux cas, pas seulement sur ses exemples."
+    },
+    {
+     "q": "Des données qui ne représentent qu'une partie des gens provoquent…",
+     "choix": [
+      "un biais",
+      "un virus",
+      "une meilleure précision pour tous",
+      "un routeur plus rapide"
+     ],
+     "bonne": 0,
+     "explication": "Le modèle reproduit les défauts de ses données."
+    }
+   ]
+  },
+  {
+   "id": "reseaux-neurones",
+   "titre": "Réseaux de neurones et apprentissage profond",
+   "resume": "L'idée derrière la reconnaissance d'images et des assistants modernes.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un **réseau de neurones artificiels** est un modèle inspiré, de loin, du cerveau. Il est fait de couches de petites unités de calcul, appelées neurones, reliées entre elles."
+    },
+    {
+     "t": "flux",
+     "x": [
+      "Entrée (les pixels d'une image)",
+      "Couches cachées",
+      "Sortie (par exemple : chat ou chien)"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Chaque connexion a un **poids**, un nombre qui dit son importance. Pendant l'entraînement, le modèle compare sa réponse à la bonne réponse et ajuste très légèrement ses poids, des millions de fois, pour réduire son erreur."
+    },
+    {
+     "t": "p",
+     "x": "Quand le réseau a **beaucoup de couches**, on parle d'**apprentissage profond** (« deep learning »). Il a permis de gros progrès en reconnaissance d'images, en reconnaissance vocale et en traduction."
+    },
+    {
+     "t": "h",
+     "x": "Ce qu'il faut pour que ça marche"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Beaucoup de données** d'exemples.",
+      "**Beaucoup de calcul**, souvent sur des cartes graphiques (GPU).",
+      "**Du temps** : l'entraînement d'un grand modèle peut durer des jours ou des semaines."
+     ]
+    },
+    {
+     "t": "astuce",
+     "x": "Un réseau de neurones ressemble à une boîte noire : il donne un résultat, mais il est souvent difficile d'expliquer précisément pourquoi. C'est un enjeu important pour les décisions sensibles (santé, justice, crédit)."
+    }
+   ],
+   "retenir": [
+    "Un réseau de neurones est fait de couches reliées par des poids.",
+    "L'apprentissage profond utilise beaucoup de couches.",
+    "Il faut beaucoup de données et de calcul."
+   ],
+   "questions": [
+    {
+     "q": "Que sont les « poids » dans un réseau de neurones ?",
+     "choix": [
+      "Des nombres qui indiquent l'importance de chaque connexion",
+      "Le poids du serveur en kilos",
+      "Des fichiers images",
+      "Des mots de passe"
+     ],
+     "bonne": 0,
+     "explication": "L'entraînement consiste à ajuster ces poids."
+    },
+    {
+     "q": "Que signifie « apprentissage profond » ?",
+     "choix": [
+      "Un réseau de neurones avec de nombreuses couches",
+      "Un apprentissage très long en classe",
+      "Un stockage sous terre",
+      "Un apprentissage sans données"
+     ],
+     "bonne": 0,
+     "explication": "« Profond » veut dire beaucoup de couches."
+    },
+    {
+     "q": "Pourquoi dit-on qu'un réseau de neurones est une « boîte noire » ?",
+     "choix": [
+      "Il est difficile d'expliquer précisément pourquoi il donne tel résultat",
+      "Il est toujours de couleur noire",
+      "Il n'a aucune donnée",
+      "Il fonctionne sans électricité"
+     ],
+     "bonne": 0,
+     "explication": "Les millions de poids rendent le raisonnement difficile à expliquer."
+    }
+   ]
+  },
+  {
+   "id": "ia-generative",
+   "titre": "L'IA générative et les modèles de langage",
+   "resume": "Comment ChatGPT, Claude ou Gemini produisent du texte, et leurs limites.",
+   "duree": 6,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "L'**IA générative** crée du contenu nouveau : texte, image, son, code, vidéo. Les **grands modèles de langage** (LLM, pour « Large Language Model ») produisent du texte."
+    },
+    {
+     "t": "p",
+     "x": "Un LLM est entraîné sur une énorme quantité de textes. Il a appris à **prédire la suite la plus probable** d'une phrase, petit morceau après petit morceau (on les appelle des **tokens**). En répétant cette prédiction, il écrit des réponses entières."
+    },
+    {
+     "t": "h",
+     "x": "Le prompt"
+    },
+    {
+     "t": "p",
+     "x": "Le **prompt** est la consigne que tu donnes. Plus il est précis, meilleure est la réponse."
+    },
+    {
+     "t": "code",
+     "x": "Moins bien : Parle-moi des réseaux.\n\nMieux : Explique-moi la différence entre un switch et un routeur\nen 5 lignes, avec un exemple, pour un étudiant de première année."
+    },
+    {
+     "t": "h",
+     "x": "Les limites"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Hallucinations** : le modèle peut inventer avec aplomb un fait, une source ou une citation qui n'existe pas.",
+      "**Connaissances datées** : il ne connaît pas ce qui s'est passé après son entraînement, sauf s'il a accès à une recherche.",
+      "**Biais** : il reflète les défauts de ses données d'entraînement.",
+      "**Erreurs de logique ou de calcul** : il peut se tromper sur un raisonnement ou une opération."
+     ]
+    },
+    {
+     "t": "attention",
+     "x": "Vérifie toujours les informations importantes (dates, chiffres, lois, sources) auprès d'une source fiable avant de les utiliser."
+    }
+   ],
+   "retenir": [
+    "Un LLM prédit la suite la plus probable d'un texte.",
+    "Un prompt précis donne une meilleure réponse.",
+    "Les hallucinations existent : vérifie les informations importantes."
+   ],
+   "questions": [
+    {
+     "q": "Que fait principalement un modèle de langage ?",
+     "choix": [
+      "Il prédit la suite la plus probable du texte",
+      "Il cherche toujours dans une base officielle",
+      "Il se connecte à ton téléphone",
+      "Il lit dans tes pensées"
+     ],
+     "bonne": 0,
+     "explication": "C'est son principe de fonctionnement : prédire la suite."
+    },
+    {
+     "q": "Qu'est-ce qu'une hallucination ?",
+     "choix": [
+      "Une réponse inventée, présentée comme vraie",
+      "Un virus informatique",
+      "Un bug d'affichage",
+      "Une réponse en retard"
+     ],
+     "bonne": 0,
+     "explication": "Le modèle peut produire des faits ou des sources qui n'existent pas."
+    },
+    {
+     "q": "Quel prompt donnera probablement la meilleure réponse ?",
+     "choix": [
+      "Parle-moi des réseaux",
+      "Explique la différence entre switch et routeur en 5 lignes avec un exemple, pour un débutant",
+      "Réseaux ?",
+      "Dis quelque chose"
+     ],
+     "bonne": 1,
+     "explication": "Un prompt précis indique le sujet, la longueur, le niveau et le format attendus."
+    }
+   ]
+  },
+  {
+   "id": "bien-utiliser",
+   "titre": "Bien utiliser l'IA dans tes études",
+   "resume": "Apprendre avec l'IA sans tricher et sans te mettre en danger.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "L'IA peut t'aider à apprendre plus vite, ou t'empêcher d'apprendre. Tout dépend de la façon dont tu t'en sers."
+    },
+    {
+     "t": "h",
+     "x": "À faire"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "Demande une **explication simple** d'une notion que tu n'as pas comprise, puis reformule-la avec tes mots.",
+      "Demande-lui de te poser des **questions d'entraînement**, puis corrige-toi.",
+      "Demande-lui de **relire ton code** et d'expliquer une erreur, puis essaie de la corriger toi-même.",
+      "**Compare** avec ton cours et avec d'autres sources."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "À éviter"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "Copier une réponse sans la comprendre : tu ne sauras pas la refaire à l'examen.",
+      "Rendre un travail écrit par l'IA comme s'il était de toi. Beaucoup d'établissements l'interdisent : respecte leurs règles.",
+      "Croire une réponse sans la vérifier.",
+      "Donner des informations personnelles ou confidentielles (mots de passe, documents d'identité, données d'autres personnes) : selon le service, ce que tu écris peut être conservé."
+     ]
+    },
+    {
+     "t": "astuce",
+     "x": "Essaie d'abord seul pendant 15 minutes. Ensuite seulement, demande de l'aide à l'IA, et demande-lui de t'**expliquer**, pas de te donner la solution."
+    },
+    {
+     "t": "p",
+     "x": "L'IA est un outil : la responsabilité de ce que tu rends, publies ou appliques reste la tienne."
+    }
+   ],
+   "retenir": [
+    "Utilise l'IA pour comprendre, pas pour copier.",
+    "Vérifie les réponses importantes.",
+    "Ne donne pas d'informations personnelles ou confidentielles."
+   ],
+   "questions": [
+    {
+     "q": "Quel usage de l'IA t'aide vraiment à apprendre ?",
+     "choix": [
+      "Lui demander d'expliquer une notion, puis la reformuler avec tes mots",
+      "Copier-coller ses réponses sans les lire",
+      "Lui confier tes mots de passe",
+      "Lui faire passer tes examens"
+     ],
+     "bonne": 0,
+     "explication": "Reformuler avec tes mots montre que tu as compris."
+    },
+    {
+     "q": "Que ne faut-il pas écrire dans une conversation avec une IA en ligne ?",
+     "choix": [
+      "Ses mots de passe et ses documents confidentiels",
+      "Une question sur un cours",
+      "Un exercice de Python",
+      "Une demande de résumé d'un texte public"
+     ],
+     "bonne": 0,
+     "explication": "Ce qui est confidentiel ne doit pas être partagé avec un service en ligne."
+    },
+    {
+     "q": "Une IA t'affirme une date précise pour un événement historique. Que fais-tu avant de l'utiliser dans un travail ?",
+     "choix": [
+      "Je la vérifie dans une source fiable",
+      "Je la copie : l'IA ne se trompe jamais",
+      "Je la modifie au hasard",
+      "Je ne vérifie que les petites dates"
+     ],
+     "bonne": 0,
+     "explication": "Les IA peuvent se tromper avec beaucoup d'assurance."
+    }
+   ]
+  }
+ ]
+}

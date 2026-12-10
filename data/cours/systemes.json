@@ -1,0 +1,496 @@
+{
+ "id": "systemes",
+ "titre": "Systèmes d'exploitation",
+ "icone": "⚙️",
+ "couleur": "#455a64",
+ "description": "Ce que font Windows, Linux ou Android en coulisses, et comment utiliser la ligne de commande.",
+ "notions": [
+  {
+   "id": "role-os",
+   "titre": "Le rôle d'un système d'exploitation",
+   "resume": "L'intermédiaire entre le matériel et les programmes.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Le **système d'exploitation** (SE, ou « OS » en anglais) est le premier programme qui démarre avec l'ordinateur. Il fait le lien entre le matériel et les applications."
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Gérer les programmes** : en lancer plusieurs et leur donner du temps de processeur.",
+      "**Gérer la mémoire** : distribuer la RAM aux programmes.",
+      "**Gérer les fichiers** : les ranger, les retrouver, les protéger.",
+      "**Gérer le matériel** : clavier, écran, imprimante, réseau, grâce aux pilotes.",
+      "**Gérer les utilisateurs** et leurs droits.",
+      "**Fournir une interface** : fenêtres et icônes, ou lignes de commande."
+     ]
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Système",
+      "Utilisé surtout sur"
+     ],
+     "lignes": [
+      [
+       "Windows",
+       "Ordinateurs de bureau et portables"
+      ],
+      [
+       "macOS",
+       "Ordinateurs Apple"
+      ],
+      [
+       "Linux",
+       "Serveurs, ordinateurs, et base de nombreux autres systèmes"
+      ],
+      [
+       "Android",
+       "Téléphones et tablettes (il repose sur le noyau Linux)"
+      ],
+      [
+       "iOS",
+       "iPhone"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Au cœur du système se trouve le **noyau** (« kernel »), qui contrôle directement le matériel."
+    },
+    {
+     "t": "exemple",
+     "x": "Quand tu enregistres un document, l'application demande au système d'exploitation de le sauvegarder. C'est lui qui écrit sur le disque."
+    }
+   ],
+   "retenir": [
+    "Le système d'exploitation relie le matériel et les applications.",
+    "Il gère les programmes, la mémoire, les fichiers, le matériel et les utilisateurs.",
+    "Le noyau est le cœur du système."
+   ],
+   "questions": [
+    {
+     "q": "Que fait un système d'exploitation ?",
+     "choix": [
+      "Il relie le matériel et les applications",
+      "Il remplace le processeur",
+      "Il crée des sites web",
+      "Il fabrique le Wi-Fi"
+     ],
+     "bonne": 0,
+     "explication": "C'est l'intermédiaire entre le matériel et les programmes."
+    },
+    {
+     "q": "Android repose sur le noyau…",
+     "choix": [
+      "Linux",
+      "Windows",
+      "macOS",
+      "DOS"
+     ],
+     "bonne": 0,
+     "explication": "Android est construit sur le noyau Linux."
+    },
+    {
+     "q": "Comment s'appelle le cœur d'un système d'exploitation ?",
+     "choix": [
+      "Le noyau (kernel)",
+      "Le pilote",
+      "Le fichier",
+      "Le cache"
+     ],
+     "bonne": 0,
+     "explication": "Le noyau contrôle directement le matériel."
+    }
+   ]
+  },
+  {
+   "id": "processus-memoire",
+   "titre": "Processus et mémoire",
+   "resume": "Comment le système fait tourner plusieurs programmes à la fois.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un **programme** est un fichier sur le disque. Quand tu le lances, il devient un **processus** : un programme en cours d'exécution, avec sa part de mémoire."
+    },
+    {
+     "t": "p",
+     "x": "Tu peux écouter de la musique, écrire un document et télécharger un fichier en même temps. En réalité, le processeur passe très vite d'un processus à l'autre : c'est le **multitâche**. Avec plusieurs cœurs, plusieurs processus avancent vraiment en parallèle."
+    },
+    {
+     "t": "h",
+     "x": "Le Gestionnaire des tâches"
+    },
+    {
+     "t": "p",
+     "x": "Sous Windows, **Ctrl + Maj + Échap** ouvre le Gestionnaire des tâches. Tu y vois les processus, leur consommation de processeur et de mémoire, et tu peux fermer un programme qui ne répond plus."
+    },
+    {
+     "t": "h",
+     "x": "La mémoire"
+    },
+    {
+     "t": "p",
+     "x": "Chaque processus reçoit sa zone de RAM et ne peut pas lire celle des autres : c'est une protection. Si la RAM est pleine, le système utilise une partie du disque comme mémoire de secours (le **fichier d'échange**, ou « swap »). Mais le disque est bien plus lent, donc l'ordinateur ralentit."
+    },
+    {
+     "t": "astuce",
+     "x": "Si un programme se bloque, ferme son processus depuis le Gestionnaire des tâches. Les autres programmes continuent de fonctionner, car chaque processus est isolé."
+    }
+   ],
+   "retenir": [
+    "Un processus est un programme en cours d'exécution.",
+    "Le multitâche donne l'impression que tout tourne en même temps.",
+    "Quand la RAM est pleine, l'ordinateur utilise le disque, qui est plus lent."
+   ],
+   "questions": [
+    {
+     "q": "Qu'est-ce qu'un processus ?",
+     "choix": [
+      "Un programme en cours d'exécution",
+      "Un fichier sur le disque",
+      "Un virus",
+      "Un câble"
+     ],
+     "bonne": 0,
+     "explication": "Le programme est un fichier. Le processus est ce programme quand il tourne."
+    },
+    {
+     "q": "Quel raccourci ouvre le Gestionnaire des tâches sous Windows ?",
+     "choix": [
+      "Ctrl + Maj + Échap",
+      "Alt + F4",
+      "Ctrl + C",
+      "Windows + L"
+     ],
+     "bonne": 0,
+     "explication": "Ctrl + Maj + Échap ouvre directement le Gestionnaire des tâches."
+    },
+    {
+     "q": "Pourquoi l'ordinateur ralentit-il quand la RAM est pleine ?",
+     "choix": [
+      "Le système utilise le disque, beaucoup plus lent, comme mémoire de secours",
+      "Le processeur chauffe moins",
+      "Internet est coupé",
+      "Les fichiers sont supprimés"
+     ],
+     "bonne": 0,
+     "explication": "Écrire et lire sur le disque est bien plus lent que dans la RAM."
+    }
+   ]
+  },
+  {
+   "id": "systeme-fichiers",
+   "titre": "Le système de fichiers",
+   "resume": "Arborescence, chemins absolus et relatifs.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Le système d'exploitation range les fichiers dans une **arborescence** : un dossier peut contenir des fichiers et d'autres dossiers, comme les branches d'un arbre."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "",
+      "Windows",
+      "Linux"
+     ],
+     "lignes": [
+      [
+       "Racine",
+       "`C:\\` (une lettre par disque)",
+       "`/` (une seule racine)"
+      ],
+      [
+       "Séparateur dans un chemin",
+       "`\\` (antislash)",
+       "`/` (slash)"
+      ],
+      [
+       "Dossier personnel",
+       "`C:\\Users\\Awa`",
+       "`/home/awa`"
+      ],
+      [
+       "Majuscules et minuscules",
+       "Ignorées par défaut",
+       "Elles comptent : `Cours.txt` et `cours.txt` sont deux fichiers"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Chemin absolu et chemin relatif"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "Un chemin **absolu** part de la racine : `C:\\Users\\Awa\\Documents\\cours.txt`.",
+      "Un chemin **relatif** part du dossier où tu te trouves : `Documents\\cours.txt`. Les deux points `..` désignent le dossier parent."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Les formats de système de fichiers"
+    },
+    {
+     "t": "p",
+     "x": "Le **système de fichiers** (NTFS, FAT32, exFAT, ext4…) est la méthode que le système utilise pour organiser les données sur un disque. FAT32 n'accepte pas les fichiers de plus de 4 Go : c'est un piège classique avec les clés USB."
+    }
+   ],
+   "retenir": [
+    "Les fichiers sont rangés dans une arborescence de dossiers.",
+    "Sous Windows, on sépare avec `\\`. Sous Linux, avec `/`.",
+    "`..` désigne le dossier parent."
+   ],
+   "questions": [
+    {
+     "q": "Quel est le séparateur de chemin sous Windows ?",
+     "choix": [
+      "/",
+      "\\",
+      "|",
+      ":"
+     ],
+     "bonne": 1,
+     "explication": "Windows utilise l'antislash. Linux et macOS utilisent le slash."
+    },
+    {
+     "q": "Que désigne .. dans un chemin ?",
+     "choix": [
+      "Le dossier parent",
+      "Le disque dur",
+      "Un fichier caché",
+      "Le dossier actuel"
+     ],
+     "bonne": 0,
+     "explication": "Deux points = le dossier juste au-dessus."
+    },
+    {
+     "q": "Quel est le problème classique du format FAT32 sur une clé USB ?",
+     "choix": [
+      "Il refuse les fichiers de plus de 4 Go",
+      "Il n'accepte que les photos",
+      "Il efface les fichiers le soir",
+      "Il ne fonctionne qu'avec le Wi-Fi"
+     ],
+     "bonne": 0,
+     "explication": "Un fichier de plus de 4 Go ne peut pas être copié sur une clé en FAT32. exFAT règle ce problème."
+    }
+   ]
+  },
+  {
+   "id": "utilisateurs-droits",
+   "titre": "Utilisateurs et droits",
+   "resume": "Pourquoi tout le monde n'a pas le droit de tout faire.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Un système d'exploitation moderne sépare les utilisateurs. Chacun a son compte, ses fichiers et ses **droits** (permissions)."
+    },
+    {
+     "t": "liste",
+     "x": [
+      "Un **utilisateur standard** peut utiliser les programmes et modifier ses propres fichiers.",
+      "Un **administrateur** peut installer des logiciels, modifier le système et gérer les autres comptes. Sous Linux, ce compte s'appelle **root**."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Quand une fenêtre te demande « Voulez-vous autoriser cette application à apporter des modifications à cet appareil ? », c'est une protection. Ne réponds pas oui sans savoir pourquoi."
+    },
+    {
+     "t": "h",
+     "x": "Les droits sur un fichier"
+    },
+    {
+     "t": "p",
+     "x": "Sous Linux, chaque fichier a trois droits : **lire** (r), **écrire** (w) et **exécuter** (x). Ils sont définis séparément pour le propriétaire, son groupe et les autres."
+    },
+    {
+     "t": "code",
+     "x": "-rwxr-xr-- 1 awa etudiants 120 cours.sh"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "`rwx` : le propriétaire peut lire, écrire et exécuter.",
+      "`r-x` : le groupe peut lire et exécuter, mais pas écrire.",
+      "`r--` : les autres peuvent seulement lire."
+     ]
+    },
+    {
+     "t": "astuce",
+     "x": "Applique le **principe du moindre privilège** : utilise un compte standard pour ton travail de tous les jours, et réserve l'administrateur aux installations."
+    }
+   ],
+   "retenir": [
+    "Chaque utilisateur a son compte et ses droits.",
+    "L'administrateur (root sous Linux) peut modifier tout le système.",
+    "Les droits sur un fichier sont r (lire), w (écrire), x (exécuter)."
+   ],
+   "questions": [
+    {
+     "q": "Qui peut généralement installer des logiciels pour tout le système ?",
+     "choix": [
+      "L'administrateur",
+      "N'importe quel visiteur",
+      "Le clavier",
+      "Personne"
+     ],
+     "bonne": 0,
+     "explication": "Seul un compte administrateur peut modifier le système."
+    },
+    {
+     "q": "Que signifie le droit x sous Linux ?",
+     "choix": [
+      "Exécuter",
+      "Écrire",
+      "Lire",
+      "Supprimer le disque"
+     ],
+     "bonne": 0,
+     "explication": "r = lire, w = écrire, x = exécuter."
+    },
+    {
+     "q": "Que dit le principe du moindre privilège ?",
+     "choix": [
+      "N'utiliser que les droits dont on a besoin",
+      "Donner tous les droits à tout le monde",
+      "Ne jamais créer de compte",
+      "Toujours travailler en root"
+     ],
+     "bonne": 0,
+     "explication": "Moins un compte a de droits, moins une erreur ou une attaque peut faire de dégâts."
+    }
+   ]
+  },
+  {
+   "id": "ligne-commande",
+   "titre": "La ligne de commande",
+   "resume": "Piloter l'ordinateur en tapant des commandes.",
+   "duree": 6,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "La **ligne de commande** permet de donner des ordres à l'ordinateur en tapant du texte, au lieu de cliquer. C'est souvent plus rapide, et indispensable pour administrer des serveurs. Sous Windows, on utilise **PowerShell**. Sous Linux et macOS, on utilise un **terminal**."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "Action",
+      "Windows (PowerShell)",
+      "Linux / macOS"
+     ],
+     "lignes": [
+      [
+       "Où suis-je ?",
+       "`pwd`",
+       "`pwd`"
+      ],
+      [
+       "Lister les fichiers",
+       "`dir` ou `ls`",
+       "`ls`"
+      ],
+      [
+       "Entrer dans un dossier",
+       "`cd Documents`",
+       "`cd Documents`"
+      ],
+      [
+       "Remonter d'un dossier",
+       "`cd ..`",
+       "`cd ..`"
+      ],
+      [
+       "Créer un dossier",
+       "`mkdir cours`",
+       "`mkdir cours`"
+      ],
+      [
+       "Copier un fichier",
+       "`copy a.txt b.txt`",
+       "`cp a.txt b.txt`"
+      ],
+      [
+       "Supprimer un fichier",
+       "`del a.txt`",
+       "`rm a.txt`"
+      ],
+      [
+       "Afficher un fichier texte",
+       "`type a.txt`",
+       "`cat a.txt`"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Exemple : ces quatre commandes te placent dans Documents, créent un dossier, entrent dedans et affichent son contenu (vide pour l'instant)."
+    },
+    {
+     "t": "code",
+     "x": "cd Documents\nmkdir cours-python\ncd cours-python\ndir",
+     "langage": "PowerShell"
+    },
+    {
+     "t": "astuce",
+     "x": "Appuie sur la touche **Tab** pour compléter automatiquement un nom de fichier, et sur la **flèche du haut** pour rappeler la commande précédente."
+    },
+    {
+     "t": "astuce",
+     "x": "Dans l'Explorateur de fichiers, tape `powershell` dans la barre d'adresse puis Entrée : PowerShell s'ouvre directement dans le dossier affiché."
+    },
+    {
+     "t": "attention",
+     "x": "Dans le terminal, la suppression est **définitive** : il n'y a pas de corbeille. Relis la commande avant d'appuyer sur Entrée."
+    }
+   ],
+   "retenir": [
+    "`pwd` montre où tu es, `cd` change de dossier, `mkdir` crée un dossier.",
+    "`dir` ou `ls` liste les fichiers.",
+    "Une suppression dans le terminal est définitive."
+   ],
+   "questions": [
+    {
+     "q": "Quelle commande affiche le dossier dans lequel tu te trouves ?",
+     "choix": [
+      "pwd",
+      "mkdir",
+      "copy",
+      "type"
+     ],
+     "bonne": 0,
+     "explication": "pwd signifie « print working directory »."
+    },
+    {
+     "q": "Que fait cd .. ?",
+     "choix": [
+      "Il remonte au dossier parent",
+      "Il crée un dossier",
+      "Il supprime le dossier",
+      "Il liste les fichiers"
+     ],
+     "bonne": 0,
+     "explication": "cd change de dossier, et .. désigne le dossier parent."
+    },
+    {
+     "q": "Pourquoi faut-il être prudent avec rm ou del dans un terminal ?",
+     "choix": [
+      "La suppression est définitive : il n'y a pas de corbeille",
+      "Ça ralentit le réseau",
+      "Ça change le mot de passe",
+      "Ça éteint l'écran"
+     ],
+     "bonne": 0,
+     "explication": "Un fichier supprimé en ligne de commande ne passe pas par la corbeille."
+    }
+   ]
+  }
+ ]
+}

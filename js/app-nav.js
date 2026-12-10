@@ -16,7 +16,14 @@
     ];
 
     const MENU = [
-                {
+        {
+            titre: "Apprendre",
+            liens: [
+                { href: "cours.html", icone: "🎓", label: "Cours" },
+                { href: "documents.html", icone: "📄", label: "Documents" }
+            ]
+        },
+        {
             titre: "Mon espace",
             liens: [
                 { href: "profil.html", icone: "👤", label: "Mon profil" },
@@ -35,8 +42,7 @@
         {
             titre: "Outils",
             liens: [
-                { href: "chat.html", icone: "🤖", label: "Assistant IA" },
-                { href: "documents.html", icone: "📄", label: "Documents" }
+                { href: "chat.html", icone: "🤖", label: "Assistant IA" }
             ]
         }
     ];

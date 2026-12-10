@@ -1,0 +1,554 @@
+{
+ "id": "bases-de-donnees",
+ "titre": "Bases de données",
+ "icone": "🗄️",
+ "couleur": "#1e7a45",
+ "description": "Organiser, stocker et interroger des données avec des tables et le langage SQL.",
+ "notions": [
+  {
+   "id": "base-de-donnees",
+   "titre": "Qu'est-ce qu'une base de données ?",
+   "resume": "Un endroit organisé pour stocker des données et les retrouver vite.",
+   "duree": 4,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Une **base de données** est un ensemble de données organisées pour être stockées, retrouvées et modifiées facilement. Les comptes des utilisateurs d'un site, les produits d'une boutique en ligne ou les notes d'une université sont dans des bases de données."
+    },
+    {
+     "t": "p",
+     "x": "Dans une base **relationnelle**, les données sont rangées dans des **tables**, comme dans un tableur."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "id",
+      "nom",
+      "filiere"
+     ],
+     "lignes": [
+      [
+       "1",
+       "Awa",
+       "Informatique"
+      ],
+      [
+       "2",
+       "Jean",
+       "Réseaux"
+      ],
+      [
+       "3",
+       "Grace",
+       "Informatique"
+      ]
+     ],
+     "legende": "Une table « etudiants »"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "La **table** regroupe un type d'objet (les étudiants).",
+      "Une **colonne** (ou champ) décrit une caractéristique (le nom).",
+      "Une **ligne** (ou enregistrement) représente un élément précis (Awa)."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Le SGBD"
+    },
+    {
+     "t": "p",
+     "x": "Le **système de gestion de base de données (SGBD)** est le logiciel qui stocke les données et répond aux demandes. Exemples : MySQL, PostgreSQL, SQLite, SQL Server, Oracle."
+    },
+    {
+     "t": "p",
+     "x": "Pourquoi pas un simple tableur ? Une base de données gère de nombreux utilisateurs en même temps, protège les données et retrouve une information très rapidement, même dans une grande quantité de lignes."
+    }
+   ],
+   "retenir": [
+    "Une base relationnelle range les données dans des tables.",
+    "Une ligne est un enregistrement, une colonne est un champ.",
+    "Le SGBD est le logiciel qui gère la base."
+   ],
+   "questions": [
+    {
+     "q": "Dans une table, que représente une ligne ?",
+     "choix": [
+      "Une caractéristique",
+      "Un enregistrement (un élément précis)",
+      "La table entière",
+      "Le logiciel"
+     ],
+     "bonne": 1,
+     "explication": "Chaque ligne décrit un élément : ici, un étudiant."
+    },
+    {
+     "q": "Lequel de ces logiciels est un SGBD ?",
+     "choix": [
+      "PostgreSQL",
+      "Photoshop",
+      "Chrome",
+      "Zoom"
+     ],
+     "bonne": 0,
+     "explication": "PostgreSQL est un système de gestion de bases de données."
+    },
+    {
+     "q": "Dans la table etudiants, la colonne nom est…",
+     "choix": [
+      "un enregistrement",
+      "une caractéristique (un champ)",
+      "une base",
+      "un serveur"
+     ],
+     "bonne": 1,
+     "explication": "Une colonne décrit une caractéristique commune à toutes les lignes."
+    }
+   ]
+  },
+  {
+   "id": "cles-relations",
+   "titre": "Clés et relations",
+   "resume": "Identifier chaque ligne et relier les tables entre elles.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Pour retrouver une ligne sans se tromper, chaque ligne doit avoir un identifiant unique : la **clé primaire**."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "id",
+      "nom"
+     ],
+     "lignes": [
+      [
+       "1",
+       "Informatique"
+      ],
+      [
+       "2",
+       "Réseaux"
+      ]
+     ],
+     "legende": "Table « filieres »"
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "id",
+      "nom",
+      "filiere_id"
+     ],
+     "lignes": [
+      [
+       "1",
+       "Awa",
+       "1"
+      ],
+      [
+       "2",
+       "Jean",
+       "2"
+      ],
+      [
+       "3",
+       "Grace",
+       "1"
+      ]
+     ],
+     "legende": "Table « etudiants »"
+    },
+    {
+     "t": "p",
+     "x": "Dans `filieres`, `id` est la **clé primaire** : deux filières ne peuvent pas avoir le même `id`. Dans `etudiants`, la colonne `filiere_id` est une **clé étrangère** : elle contient l'`id` d'une filière et crée un lien entre les deux tables. Awa a `filiere_id = 1` : elle est donc en Informatique."
+    },
+    {
+     "t": "h",
+     "x": "Pourquoi séparer les tables ?"
+    },
+    {
+     "t": "p",
+     "x": "On pourrait écrire « Informatique » dans chaque ligne d'étudiant. Mais si le nom de la filière change, il faudrait le corriger partout, avec un risque d'oubli ou de faute. Avec une table séparée, on le modifie à un seul endroit. Éviter les répétitions s'appelle la **normalisation**."
+    },
+    {
+     "t": "h",
+     "x": "Les types de relations"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "**Un à plusieurs (1-N)** : une filière a plusieurs étudiants, un étudiant est dans une seule filière.",
+      "**Plusieurs à plusieurs (N-N)** : un étudiant suit plusieurs cours et un cours a plusieurs étudiants. On ajoute alors une table intermédiaire (par exemple `inscriptions`)."
+     ]
+    }
+   ],
+   "retenir": [
+    "La clé primaire identifie chaque ligne de façon unique.",
+    "La clé étrangère pointe vers la clé primaire d'une autre table.",
+    "Séparer les tables évite les répétitions et les erreurs."
+   ],
+   "questions": [
+    {
+     "q": "Que garantit une clé primaire ?",
+     "choix": [
+      "Que chaque ligne est identifiable de façon unique",
+      "Que la table est chiffrée",
+      "Que la table est vide",
+      "Que les données sont triées"
+     ],
+     "bonne": 0,
+     "explication": "Deux lignes ne peuvent pas avoir la même clé primaire."
+    },
+    {
+     "q": "Dans etudiants, la colonne filiere_id est une…",
+     "choix": [
+      "clé étrangère",
+      "clé primaire",
+      "table",
+      "base de données"
+     ],
+     "bonne": 0,
+     "explication": "Elle renvoie vers l'id de la table filieres."
+    },
+    {
+     "q": "Un étudiant suit plusieurs cours et un cours a plusieurs étudiants. Quelle relation est-ce ?",
+     "choix": [
+      "1-1",
+      "1-N",
+      "N-N",
+      "Aucune"
+     ],
+     "bonne": 2,
+     "explication": "C'est une relation plusieurs à plusieurs, qui demande une table intermédiaire."
+    }
+   ]
+  },
+  {
+   "id": "select",
+   "titre": "Lire des données : SELECT",
+   "resume": "Interroger une table avec SQL.",
+   "duree": 6,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "**SQL** (Structured Query Language) est le langage pour parler à une base relationnelle. La commande `SELECT` sert à lire des données. Nous reprenons la table `etudiants` de la notion précédente."
+    },
+    {
+     "t": "code",
+     "x": "SELECT nom, filiere_id FROM etudiants;",
+     "langage": "SQL"
+    },
+    {
+     "t": "p",
+     "x": "Cela veut dire : « donne-moi les colonnes nom et filiere_id de la table etudiants ». Avec `*`, on demande **toutes** les colonnes."
+    },
+    {
+     "t": "code",
+     "x": "SELECT * FROM etudiants;",
+     "langage": "SQL"
+    },
+    {
+     "t": "h",
+     "x": "Filtrer avec WHERE"
+    },
+    {
+     "t": "code",
+     "x": "SELECT nom FROM etudiants WHERE filiere_id = 1;",
+     "langage": "SQL"
+    },
+    {
+     "t": "p",
+     "x": "Avec nos données, le résultat est : Awa et Grace."
+    },
+    {
+     "t": "h",
+     "x": "Trier avec ORDER BY"
+    },
+    {
+     "t": "code",
+     "x": "SELECT nom FROM etudiants ORDER BY nom ASC;",
+     "langage": "SQL"
+    },
+    {
+     "t": "p",
+     "x": "`ASC` trie du plus petit au plus grand (de A à Z), `DESC` dans l'ordre inverse. Résultat ici : Awa, Grace, Jean."
+    },
+    {
+     "t": "h",
+     "x": "Compter et limiter"
+    },
+    {
+     "t": "code",
+     "x": "SELECT COUNT(*) FROM etudiants;\nSELECT nom FROM etudiants LIMIT 2;",
+     "langage": "SQL"
+    },
+    {
+     "t": "p",
+     "x": "`COUNT(*)` compte les lignes (ici 3). `LIMIT 2` ne garde que deux lignes du résultat."
+    },
+    {
+     "t": "astuce",
+     "x": "Écris les mots-clés SQL en MAJUSCULES et termine chaque requête par un point-virgule : c'est plus lisible."
+    }
+   ],
+   "retenir": [
+    "`SELECT` lit des données, `WHERE` filtre, `ORDER BY` trie.",
+    "`*` veut dire toutes les colonnes.",
+    "`COUNT(*)` compte les lignes."
+   ],
+   "questions": [
+    {
+     "q": "Quelle requête renvoie toutes les colonnes de la table etudiants ?",
+     "choix": [
+      "SELECT * FROM etudiants;",
+      "SELECT ALL etudiants;",
+      "GET etudiants;",
+      "SHOW * etudiants;"
+     ],
+     "bonne": 0,
+     "explication": "SELECT * FROM table; est la forme de base."
+    },
+    {
+     "q": "À quoi sert WHERE ?",
+     "choix": [
+      "À trier",
+      "À filtrer les lignes selon une condition",
+      "À supprimer une table",
+      "À compter les lignes"
+     ],
+     "bonne": 1,
+     "explication": "WHERE ne garde que les lignes qui respectent la condition."
+    },
+    {
+     "q": "Que renvoie SELECT COUNT(*) FROM etudiants; s'il y a 3 étudiants ?",
+     "choix": [
+      "3",
+      "*",
+      "etudiants",
+      "Une erreur"
+     ],
+     "bonne": 0,
+     "explication": "COUNT(*) renvoie le nombre de lignes."
+    }
+   ]
+  },
+  {
+   "id": "modifier-donnees",
+   "titre": "Ajouter, modifier, supprimer",
+   "resume": "INSERT, UPDATE et DELETE, et le danger d'oublier WHERE.",
+   "duree": 5,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Trois commandes modifient les données."
+    },
+    {
+     "t": "h",
+     "x": "INSERT : ajouter une ligne"
+    },
+    {
+     "t": "code",
+     "x": "INSERT INTO etudiants (nom, filiere_id) VALUES ('Patrick', 2);",
+     "langage": "SQL"
+    },
+    {
+     "t": "p",
+     "x": "Le texte s'écrit entre apostrophes simples. L'`id` est souvent attribué automatiquement par la base."
+    },
+    {
+     "t": "h",
+     "x": "UPDATE : modifier"
+    },
+    {
+     "t": "code",
+     "x": "UPDATE etudiants SET filiere_id = 1 WHERE nom = 'Jean';",
+     "langage": "SQL"
+    },
+    {
+     "t": "p",
+     "x": "Cette requête change la filière de Jean."
+    },
+    {
+     "t": "h",
+     "x": "DELETE : supprimer"
+    },
+    {
+     "t": "code",
+     "x": "DELETE FROM etudiants WHERE id = 3;",
+     "langage": "SQL"
+    },
+    {
+     "t": "p",
+     "x": "Elle supprime l'étudiant dont l'id est 3."
+    },
+    {
+     "t": "attention",
+     "x": "**Sans `WHERE`, `UPDATE` et `DELETE` s'appliquent à toutes les lignes de la table.** `DELETE FROM etudiants;` vide la table entière. Avant de modifier ou de supprimer, teste ta condition avec un `SELECT`, et fais une sauvegarde."
+    },
+    {
+     "t": "astuce",
+     "x": "Avant de lancer `DELETE FROM etudiants WHERE id = 3;`, lance d'abord `SELECT * FROM etudiants WHERE id = 3;`. Tu vois exactement ce qui va être supprimé."
+    }
+   ],
+   "retenir": [
+    "`INSERT` ajoute, `UPDATE` modifie, `DELETE` supprime.",
+    "N'oublie jamais `WHERE` avec `UPDATE` et `DELETE`.",
+    "Teste avec un `SELECT` avant de supprimer."
+   ],
+   "questions": [
+    {
+     "q": "Quelle commande ajoute une nouvelle ligne ?",
+     "choix": [
+      "INSERT",
+      "SELECT",
+      "ORDER",
+      "PUT"
+     ],
+     "bonne": 0,
+     "explication": "INSERT INTO ajoute une ligne dans une table."
+    },
+    {
+     "q": "Que fait DELETE FROM etudiants; (sans WHERE) ?",
+     "choix": [
+      "Rien",
+      "Elle supprime toutes les lignes de la table",
+      "Elle supprime une seule ligne",
+      "Elle renomme la table"
+     ],
+     "bonne": 1,
+     "explication": "Sans WHERE, la commande s'applique à toutes les lignes."
+    },
+    {
+     "q": "Comment vérifier ce qu'une suppression va toucher ?",
+     "choix": [
+      "Lancer d'abord un SELECT avec la même condition WHERE",
+      "Redémarrer le serveur",
+      "Supprimer, puis regarder",
+      "Écrire la requête en majuscules"
+     ],
+     "bonne": 0,
+     "explication": "Le SELECT affiche les lignes concernées sans rien supprimer."
+    }
+   ]
+  },
+  {
+   "id": "jointures",
+   "titre": "Relier deux tables : JOIN",
+   "resume": "Combiner les informations de plusieurs tables dans un seul résultat.",
+   "duree": 6,
+   "contenu": [
+    {
+     "t": "p",
+     "x": "Nos données sont réparties entre deux tables. Pour afficher le nom de chaque étudiant **avec** le nom de sa filière, on les relie avec `JOIN`."
+    },
+    {
+     "t": "code",
+     "x": "SELECT etudiants.nom, filieres.nom\nFROM etudiants\nJOIN filieres ON etudiants.filiere_id = filieres.id;",
+     "langage": "SQL"
+    },
+    {
+     "t": "p",
+     "x": "`ON` indique la règle de liaison : la clé étrangère de `etudiants` doit être égale à la clé primaire de `filieres`."
+    },
+    {
+     "t": "tableau",
+     "tete": [
+      "etudiants.nom",
+      "filieres.nom"
+     ],
+     "lignes": [
+      [
+       "Awa",
+       "Informatique"
+      ],
+      [
+       "Jean",
+       "Réseaux"
+      ],
+      [
+       "Grace",
+       "Informatique"
+      ]
+     ],
+     "legende": "Le résultat"
+    },
+    {
+     "t": "h",
+     "x": "Les alias"
+    },
+    {
+     "t": "code",
+     "x": "SELECT e.nom AS etudiant, f.nom AS filiere\nFROM etudiants e\nJOIN filieres f ON e.filiere_id = f.id;",
+     "langage": "SQL"
+    },
+    {
+     "t": "p",
+     "x": "`e` et `f` sont des **alias** : de petits noms qui évitent de réécrire les noms complets. `AS` renomme une colonne dans le résultat."
+    },
+    {
+     "t": "h",
+     "x": "JOIN et LEFT JOIN"
+    },
+    {
+     "t": "liste",
+     "x": [
+      "`JOIN` (ou `INNER JOIN`) ne garde que les lignes qui ont une correspondance dans les deux tables.",
+      "`LEFT JOIN` garde **toutes** les lignes de la table de gauche, même sans correspondance. Les colonnes de droite restent alors vides (`NULL`)."
+     ]
+    },
+    {
+     "t": "exemple",
+     "x": "Pour lister toutes les filières, même celles qui n'ont aucun étudiant :"
+    },
+    {
+     "t": "code",
+     "x": "SELECT f.nom, e.nom\nFROM filieres f\nLEFT JOIN etudiants e ON e.filiere_id = f.id;",
+     "langage": "SQL"
+    }
+   ],
+   "retenir": [
+    "`JOIN ... ON` relie deux tables grâce à leur clé.",
+    "Les alias raccourcissent les noms.",
+    "`LEFT JOIN` garde toutes les lignes de la table de gauche."
+   ],
+   "questions": [
+    {
+     "q": "À quoi sert JOIN ?",
+     "choix": [
+      "À relier des lignes de deux tables selon une condition",
+      "À supprimer une table",
+      "À trier le résultat",
+      "À sauvegarder la base"
+     ],
+     "bonne": 0,
+     "explication": "JOIN combine les informations de plusieurs tables."
+    },
+    {
+     "q": "Dans JOIN ... ON etudiants.filiere_id = filieres.id, que compare-t-on ?",
+     "choix": [
+      "La clé étrangère à la clé primaire correspondante",
+      "Deux noms",
+      "Deux dates",
+      "Deux mots de passe"
+     ],
+     "bonne": 0,
+     "explication": "C'est le lien entre les deux tables."
+    },
+    {
+     "q": "Que garde LEFT JOIN ?",
+     "choix": [
+      "Seulement les correspondances",
+      "Toutes les lignes de la table de gauche, même sans correspondance",
+      "Seulement la table de droite",
+      "Aucune ligne"
+     ],
+     "bonne": 1,
+     "explication": "Les lignes sans correspondance restent, avec des colonnes vides."
+    }
+   ]
+  }
+ ]
+}
