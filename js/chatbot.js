@@ -10,7 +10,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const btnChatbot = document.createElement("button");
     btnChatbot.id = "btn-chatbot";
     btnChatbot.className = "btn-chatbot";
-    btnChatbot.innerHTML = `💬`;
+    btnChatbot.innerHTML = `<i class="ico ico-message" aria-hidden="true"></i>`;
+    btnChatbot.setAttribute("aria-label", "Besoin d'aide ?");
     btnChatbot.title = "Besoin d'aide ?";
     document.body.appendChild(btnChatbot);
 
@@ -23,15 +24,15 @@ document.addEventListener("DOMContentLoaded", function () {
     panneau.innerHTML = `
         <div class="chatbot-entete">
             <div class="chatbot-titre">
-                <span>💬 Aide Étudiants IT</span>
+                <span>Aide Étudiants IT</span>
             </div>
-            <button class="chatbot-fermer" id="chatbot-fermer">✕</button>
+            <button class="chatbot-fermer" id="chatbot-fermer" aria-label="Fermer"><i class="ico ico-fermer" aria-hidden="true"></i></button>
         </div>
         <div class="chatbot-messages" id="chatbot-messages"></div>
         <div class="chatbot-suggestions" id="chatbot-suggestions"></div>
         <form class="chatbot-saisie" id="chatbot-form">
             <input type="text" id="chatbot-input" placeholder="Pose ta question..." autocomplete="off">
-            <button type="submit" class="chatbot-envoyer">➤</button>
+            <button type="submit" class="chatbot-envoyer" aria-label="Envoyer"><i class="ico ico-envoyer" aria-hidden="true"></i></button>
         </form>
     `;
     document.body.appendChild(panneau);
@@ -86,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // Pas grave : on affiche le message d'accueil seul
         }
 
-        afficherMessage("bot", `Salut ! 👋 Je suis là pour t'aider à utiliser Étudiants IT.` +
+        afficherMessage("bot", `Salut ! Je suis là pour t'aider à utiliser Étudiants IT.` +
             (texteAstuce ? `\n\n${texteAstuce}` : ""));
         afficherSuggestions();
     }
@@ -140,7 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const chargement = document.createElement("div");
         chargement.className = "chatbot-message bot chargement";
-        chargement.textContent = "⏳ Réfléchit...";
+        chargement.textContent = "Réfléchit...";
         messages.appendChild(chargement);
         messages.scrollTop = messages.scrollHeight;
 

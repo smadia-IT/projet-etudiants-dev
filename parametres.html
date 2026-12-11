@@ -7,31 +7,30 @@
     <meta name="description" content="Réglages de ton compte et de l'application.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/icones.css">
+    <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/partage.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
        <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/icon-192.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Étudiants IT">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="theme-color" content="#1a73e8">
+    <meta name="theme-color" content="#12161c">
 </head>
 
 <body class="page-parametres">
 
     <header id="header">
         <div class="header-contenu">
-            <a href="index.html" class="logo">🎓 <span>Étudiants IT</span></a>
-            <nav class="nav-principale">
-                <a href="index.html">Accueil</a>
-                <a href="dictionnaire.html">Dictionnaire</a>
-                <a href="cours.html">Cours</a>
-                <a href="quiz.html">Quiz</a>
-                <a href="amis.html">Amis</a>
-                <a href="messages.html">Messages</a>
-                <a href="parametres.html" class="actif">Paramètres</a>
-                <button id="btn-theme" class="btn-theme" title="Changer de thème">🌙</button>
-            </nav>
+            <a href="index.html" class="logo" aria-label="Étudiants IT, accueil">
+                <span class="logo-marque" aria-hidden="true"><i class="ico ico-terminal"></i></span>
+                <span class="logo-texte">Étudiants <b>IT</b></span>
+            </a>
+            <nav class="nav-principale" aria-label="Navigation principale"></nav>
+            <div class="header-outils">
+                <button type="button" id="btn-theme" class="btn-theme" aria-label="Changer de thème"></button>
+            </div>
         </div>
     </header>
 
@@ -131,23 +130,21 @@
 
     <footer id="footer">
         <div class="footer-contenu">
-            <div class="footer-section footer-logo">
-                <p class="footer-titre">🎓 Étudiants IT</p>
-                <p>La plateforme des étudiants en informatique.</p>
-            </div>
-            <div class="footer-section footer-propos">
-                <p class="footer-titre">À propos</p>
-              <a href="mentions.html">📜 Mentions légales</a>
-                <p>© 2026 - Tous droits réservés</p>
-            </div>
+            <p class="footer-droits">© 2026 Étudiants IT</p>
+            <nav class="footer-liens" aria-label="Pied de page">
+                <a href="cours.html">Cours</a>
+                <a href="dictionnaire.html">Dictionnaire</a>
+                <a href="mentions.html">Mentions légales</a>
+            </nav>
         </div>
     </footer>
 
     <script src="js/push.js"></script>
+    <script src="js/avatar-utils.js"></script>
     <script src="js/config.js"></script>
     <script src="js/chargement.js"></script>
     <script src="js/theme.js"></script>
-    <script src="js/nav-dropdown.js"></script>
+    <script src="js/navigation.js"></script>
     <script src="js/partage.js"></script>
     <script src="js/app-nav.js"></script>
     <script src="js/header-auth.js"></script>

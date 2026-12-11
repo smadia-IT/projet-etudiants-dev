@@ -1,0 +1,491 @@
+/* ============================================================
+   ÉTUDIANTS IT — NOUVEAU DESIGN (fondations)
+   Chargé APRÈS style.css : il remplace les couleurs, la police,
+   les boutons et les menus. Les pages sont reprises une par une.
+   Principes : une seule couleur d'accent, pas de dégradé, pas
+   d'emoji, des icônes fines, des bordures fines, peu d'ombres.
+   ============================================================ */
+
+/* ---------- Police Inter (hébergée sur le site, rien à télécharger ailleurs) ---------- */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/Inter-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/Inter-Bold.woff") format("woff"); }
+
+/* ---------- Couleurs : thème clair (par défaut) ---------- */
+:root {
+    --fond: #f5f6f8;
+    --carte: #ffffff;
+    --carte-2: #eef0f4;
+    --bordure: #e1e4ea;
+    --bordure-forte: #cdd2db;
+    --texte: #12161c;
+    --texte-clair: #4f5a6b;
+    --texte-discret: #667284;
+    --accent: #2f5fd0;
+    --accent-fort: #2650b3;
+    --accent-doux: #e9effc;
+    --sur-accent: #ffffff;
+    --danger: #c93a3a;
+    --danger-doux: #fdeeee;
+    --succes: #1f8a55;
+    --succes-doux: #e6f5ee;
+    --alerte: #a8670f;
+    --alerte-doux: #fbf3e2;
+
+    --police-principale: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --police-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", Menlo, monospace;
+
+    --menu-largeur: 256px;
+    --rayon-carte: 16px;
+    --rayon-champ: 12px;
+    --rayon-petit: 8px;
+    --rayon-moyen: 12px;
+    --rayon-grand: 16px;
+
+    /* Anciens noms de variables, redirigés vers les nouvelles couleurs :
+       tout le vieux CSS suit automatiquement. */
+    --couleur-principale: var(--accent);
+    --couleur-principale-fonce: var(--accent-fort);
+    --couleur-principale-claire: var(--accent-doux);
+    --couleur-accent: var(--alerte);
+    --couleur-fond: var(--fond);
+    --couleur-carte: var(--carte);
+    --couleur-texte: var(--texte);
+    --couleur-texte-clair: var(--texte-clair);
+    --couleur-bordure: var(--bordure);
+    --ombre-legere: 0 1px 2px rgba(18, 22, 28, 0.04);
+    --ombre-moyenne: 0 4px 14px rgba(18, 22, 28, 0.06);
+    --ombre-forte: 0 12px 32px rgba(18, 22, 28, 0.12);
+}
+
+/* ---------- Couleurs : thème sombre ---------- */
+body.dark {
+    --fond: #12161c;
+    --carte: #1a1f27;
+    --carte-2: #222834;
+    --bordure: #2b3340;
+    --bordure-forte: #3a4455;
+    --texte: #e8ebf0;
+    --texte-clair: #a9b3c1;
+    --texte-discret: #8b95a5;
+    --accent: #86a9f5;
+    --accent-fort: #a3bdf8;
+    --accent-doux: #1f2a44;
+    --sur-accent: #0f1a33;
+    --danger: #f07178;
+    --danger-doux: #3a1d22;
+    --succes: #5cc995;
+    --succes-doux: #17301f;
+    --alerte: #e3b25a;
+    --alerte-doux: #33290f;
+
+    --ombre-legere: none;
+    --ombre-moyenne: 0 4px 14px rgba(0, 0, 0, 0.3);
+    --ombre-forte: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Base ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: var(--police-principale);
+    font-size: 16px;
+    line-height: 1.55;
+    background-color: var(--fond);
+    color: var(--texte);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+button, input, select, textarea { font-family: inherit; }
+
+h1, h2, h3, h4 { color: var(--texte); letter-spacing: -0.01em; line-height: 1.25; }
+h1 { font-size: 28px; font-weight: 700; text-align: left; margin: 0 0 8px; }
+h2 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; padding: 0; border: none; }
+h3 { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+.titre-page { color: var(--texte); font-size: 28px; font-weight: 700; text-align: left; margin: 8px 0 6px; }
+.sous-titre-page { text-align: left; color: var(--texte-clair); font-size: 16px; margin: 0 0 24px; }
+p { color: inherit; }
+a { color: var(--accent); }
+a:hover { text-decoration: none; }
+::selection { background-color: var(--accent); color: var(--sur-accent); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bordure-forte); border-radius: 8px; border: 2px solid var(--fond); }
+::-webkit-scrollbar-thumb:hover { background: var(--texte-discret); }
+
+.conteneur { max-width: 1040px; padding: 24px 20px 40px; }
+
+/* Petite étiquette en capitales (comme « CONTINUER » sur les maquettes) */
+.etiquette {
+    font-family: var(--police-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texte-discret);
+}
+
+/* ---------- Boutons ---------- */
+.btn-primaire, .btn-secondaire, .btn-danger {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: var(--rayon-champ);
+    font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.2;
+    text-decoration: none; cursor: pointer; box-shadow: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-primaire { background-color: var(--accent); color: var(--sur-accent); border: 1px solid var(--accent); }
+.btn-primaire:hover { background-color: var(--accent-fort); border-color: var(--accent-fort); color: var(--sur-accent); transform: none; box-shadow: none; text-decoration: none; }
+.btn-secondaire,
+body.dark .btn-secondaire { background-color: transparent; color: var(--texte); border: 1px solid var(--bordure-forte); }
+.btn-secondaire:hover,
+body.dark .btn-secondaire:hover { background-color: var(--carte-2); border-color: var(--bordure-forte); color: var(--texte); transform: none; text-decoration: none; }
+.btn-danger { background-color: transparent; color: var(--danger); border: 1px solid var(--danger); }
+.btn-danger:hover { background-color: var(--danger-doux); }
+.btn-large { padding: 14px 24px; font-size: 16px; }
+.btn-mini { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+.btn-primaire:disabled, .btn-secondaire:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ---------- Champs de formulaire ---------- */
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"],
+input[type="search"], input[type="number"], input[type="url"], textarea, select {
+    font-family: inherit; font-size: 16px; padding: 12px 14px;
+    border: 1px solid var(--bordure-forte); border-radius: var(--rayon-champ);
+    background-color: var(--carte); color: var(--texte); outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input::placeholder, textarea::placeholder { color: var(--texte-discret); opacity: 1; }
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="tel"]:focus,
+input[type="search"]:focus, input[type="number"]:focus, input[type="url"]:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-doux);
+}
+
+/* ---------- Cartes génériques ---------- */
+.carte-accueil, .carte-mot, .carte-doc {
+    background-color: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-carte);
+    box-shadow: none;
+}
+
+/* ---------- Avatars ---------- */
+.avatar-utilisateur-initiale, .avatar-utilisateur-photo {
+    background: var(--carte-2); color: var(--texte); border: 1px solid var(--bordure-forte);
+}
+
+/* ============================================================
+   EN-TÊTE ET MENU
+   Téléphone : barre du haut (logo à gauche, cloche et thème à droite)
+   Ordinateur : barre latérale à gauche
+   ============================================================ */
+#header,
+body.dark #header {
+    position: sticky; top: 0; z-index: 1000;
+    background-color: var(--fond); color: var(--texte);
+    box-shadow: none; border-bottom: 1px solid transparent;
+}
+.header-contenu {
+    max-width: none; margin: 0; padding: 12px 20px;
+    display: flex; flex-direction: row; flex-wrap: nowrap;
+    justify-content: space-between; align-items: center; gap: 12px;
+}
+.logo {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--texte); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none;
+}
+.logo:hover { opacity: 1; text-decoration: none; }
+.logo-marque {
+    display: grid; place-items: center; width: 36px; height: 36px; flex: none;
+    border-radius: 10px; border: 1px solid var(--bordure-forte);
+    background: var(--accent-doux); color: var(--accent); font-size: 18px;
+}
+.logo-texte b { color: var(--accent); font-weight: 600; }
+
+.nav-principale { display: none; }
+
+.header-outils { display: flex; align-items: center; gap: 8px; }
+.zone-compte { display: flex; align-items: center; gap: 8px; position: relative; }
+.btn-inscription-menu { display: none; }
+.compte-bouton { display: none; }
+
+.btn-theme, .cloche-btn {
+    position: relative; display: grid; place-items: center;
+    width: 40px; height: 40px; margin: 0; padding: 0;
+    background: transparent; color: var(--texte-clair);
+    border: 1px solid transparent; border-radius: 50%;
+    font-size: 21px; cursor: pointer; transform: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-theme:hover, .cloche-btn:hover { background-color: var(--carte-2); color: var(--texte); transform: none; }
+.cloche-notifs { position: relative; display: block; margin: 0; }
+.cloche-badge {
+    position: absolute; top: 4px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px;
+    border-radius: 8px; background: var(--accent); color: var(--sur-accent);
+    font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
+    box-shadow: 0 0 0 2px var(--fond);
+}
+
+/* Petit menu du compte */
+.menu-user {
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: 220px; z-index: 1101;
+    background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-moyen);
+    box-shadow: var(--ombre-forte); padding: 6px; display: none;
+}
+.menu-user.ouvert { display: block; animation: menu-apparition 0.15s ease; }
+.menu-user a, .menu-user button {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 10px 12px; background: none; border: none; border-radius: 8px;
+    color: var(--texte); font-size: 15px; text-align: left; text-decoration: none; cursor: pointer;
+}
+.menu-user a:hover, .menu-user button:hover { background: var(--carte-2); text-decoration: none; }
+.menu-user button.menu-user-sortie:hover { background: var(--danger-doux); color: var(--danger); }
+.menu-user .ico { color: var(--texte-clair); font-size: 19px; }
+.menu-user button.menu-user-sortie:hover .ico { color: var(--danger); }
+
+/* Pastille de messages non lus */
+.badge-notif {
+    min-width: 20px; height: 20px; padding: 0 6px; margin-left: auto;
+    border-radius: 10px; background: var(--accent); color: var(--sur-accent);
+    font-size: 11px; font-weight: 700; line-height: 20px; text-align: center;
+    box-shadow: none; position: static;
+}
+
+/* ---------- Téléphone : barre du bas ---------- */
+@media (max-width: 768px) {
+    body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .header-contenu { flex-direction: row; padding: 12px 20px; gap: 12px; }
+    .app-nav-bas {
+        background-color: var(--fond); border-top: 1px solid var(--bordure);
+        box-shadow: none; padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+    }
+    .app-nav-item {
+        position: relative; gap: 4px; padding: 6px 0; font-size: 12px; font-weight: 400;
+        color: var(--texte-clair); border-radius: 0;
+    }
+    .app-nav-item .app-nav-icone { font-size: 26px; transform: none; }
+    .app-nav-item.actif { color: var(--accent); font-weight: 600; }
+    .app-nav-item.actif .app-nav-icone { transform: none; }
+    .app-nav-item.actif::before {
+        content: ""; position: absolute; top: -9px; left: 50%; width: 24px; height: 2px;
+        margin-left: -12px; border-radius: 2px; background: var(--accent);
+    }
+    .app-nav-badge { background: var(--accent); color: var(--sur-accent); box-shadow: none; }
+    .btn-chatbot { display: none; }
+    /* La bulle d'aide est cachée sur téléphone : plus besoin de réserver de la place à droite */
+    #zone-saisie, .form-envoi { padding-right: 0; }
+    .chat-layout, .messages-layout { grid-template-columns: minmax(0, 1fr); }
+    /* « Se connecter » reste visible en haut pour les visiteurs */
+    #lien-auth { display: inline-flex !important; }
+}
+
+/* ---------- Ordinateur : barre latérale ---------- */
+@media (min-width: 769px) {
+    body { padding-left: var(--menu-largeur); }
+    #header, body.dark #header {
+        position: fixed; top: 0; left: 0; bottom: 0; width: var(--menu-largeur);
+        overflow-y: auto; overscroll-behavior: contain;
+        border-bottom: none; border-right: 1px solid var(--bordure);
+    }
+    .header-contenu {
+        flex-direction: column; align-items: stretch; justify-content: flex-start;
+        height: 100%; min-height: min-content; padding: 20px 14px 16px; gap: 20px;
+    }
+    .logo { padding: 0 8px; }
+
+    .nav-principale {
+        display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap;
+        gap: 2px; flex: 1 1 auto; width: auto; position: static;
+    }
+    .nav-principale .nav-lien {
+        display: flex; align-items: center; gap: 12px; position: relative;
+        padding: 7px 12px; border-radius: 10px;
+        color: var(--texte-clair); font-size: 15px; font-weight: 400; text-decoration: none;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-principale .nav-lien .ico { font-size: 20px; }
+    .nav-principale .nav-lien:hover { background-color: var(--carte-2); color: var(--texte); text-decoration: none; }
+    .nav-principale .nav-lien.actif { background-color: var(--accent-doux); color: var(--accent); font-weight: 600; }
+    .nav-groupe {
+        margin: 16px 12px 4px; font-family: var(--police-mono); font-size: 11px; font-weight: 600;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--texte-discret);
+    }
+
+    .header-outils {
+        flex-wrap: wrap; align-items: center; gap: 8px;
+        position: sticky; bottom: 0; z-index: 2;
+        margin: 0 -14px -16px; padding: 14px 14px 16px;
+        background: var(--fond); border-top: 1px solid var(--bordure);
+    }
+    .zone-compte { flex: 1 1 100%; flex-direction: column; align-items: stretch; order: 1; }
+    .cloche-notifs { order: 2; }
+    .btn-theme { order: 3; margin-left: auto; }
+    .btn-inscription-menu { display: inline-flex; }
+    .zone-compte .btn-mini { padding: 11px 14px; font-size: 15px; border-radius: var(--rayon-champ); }
+
+    .compte-bouton {
+        display: flex; align-items: center; gap: 10px; width: 100%;
+        padding: 8px 10px; background: var(--carte); color: var(--texte);
+        border: 1px solid var(--bordure); border-radius: var(--rayon-moyen);
+        font-size: 15px; font-weight: 600; cursor: pointer; text-align: left;
+    }
+    .compte-bouton:hover { background: var(--carte-2); }
+    .compte-avatar { flex: none; display: block; line-height: 0; }
+    .compte-nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .compte-fleche { color: var(--texte-discret); font-size: 18px; }
+    .menu-user { top: auto; bottom: calc(100% + 8px); left: 0; right: 0; min-width: 0; }
+
+    /* Le fil de la page n'est plus coincé sous un menu du haut */
+    html { scroll-padding-top: 24px; }
+    /* Les panneaux fixes se calent à droite du menu */
+    .cloche-panneau { top: 24px; right: 24px; max-height: calc(100vh - 48px); }
+    .btn-chatbot { bottom: 24px; right: 24px; }
+}
+
+/* ---------- Pied de page ---------- */
+#footer {
+    background: transparent; color: var(--texte-discret); margin-top: 40px; padding: 20px;
+    border-top: 1px solid var(--bordure);
+}
+.footer-contenu {
+    max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 8px 24px;
+}
+#footer p, .footer-droits { margin: 0; font-size: 13px; color: var(--texte-discret); }
+.footer-liens { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.footer-liens a, #footer a { color: var(--texte-clair); font-size: 13px; padding: 4px 0; text-decoration: none; }
+.footer-liens a:hover, #footer a:hover { color: var(--texte); text-decoration: underline; }
+
+/* ---------- Bouton du chatbot d'aide (global) ---------- */
+.btn-chatbot {
+    width: 52px; height: 52px; font-size: 0; animation: none;
+    background: var(--carte); color: var(--accent);
+    border: 1px solid var(--bordure-forte); box-shadow: var(--ombre-moyenne);
+}
+.btn-chatbot:hover { transform: none; background: var(--accent-doux); box-shadow: var(--ombre-moyenne); }
+.btn-chatbot .ico { font-size: 24px; }
+
+/* ---------- Bandeaux globaux (invitation, notifications, installation) ---------- */
+.invitation-bandeau {
+    background: var(--carte); color: var(--texte); border: 1px solid var(--bordure);
+    border-radius: var(--rayon-carte); box-shadow: none;
+}
+.invitation-btn, .invitation-bandeau .invitation-btn { background: var(--accent); color: var(--sur-accent); }
+.invitation-btn:hover { background: var(--accent-fort); }
+#banniere-notifs, #banniere-installation {
+    background: var(--carte); color: var(--texte); border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon-carte); box-shadow: var(--ombre-forte);
+}
+
+/* ---------- Cloche : panneau de notifications ---------- */
+.cloche-overlay { background: rgba(10, 14, 20, 0.5); }
+.cloche-panneau { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-carte); box-shadow: var(--ombre-forte); }
+.cloche-entete, .cloche-entete h3 { background: transparent; color: var(--texte); }
+.cloche-entete { border-bottom: 1px solid var(--bordure); }
+.cloche-entete h3 { font-size: 17px; font-weight: 600; }
+.cloche-retour {
+    display: grid; place-items: center; background: transparent; color: var(--texte);
+    border: 1px solid var(--bordure); width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer;
+}
+.cloche-tout-lu { background: transparent; color: var(--accent); border: none; font-size: 14px; font-weight: 600; padding: 6px 8px; border-radius: 8px; }
+.cloche-tout-lu:hover { background: var(--accent-doux); }
+.cloche-groupe { font-family: var(--police-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--texte-discret); }
+.cloche-item { border-bottom: 1px solid var(--bordure); }
+.cloche-item:hover, body.dark .cloche-item:hover { background-color: var(--carte-2); }
+.cloche-item.non-lu, body.dark .cloche-item.non-lu { background-color: var(--accent-doux); border-left: none; box-shadow: inset 3px 0 0 var(--accent); }
+.cloche-item-icone {
+    display: grid; place-items: center; width: 36px; height: 36px; flex: none;
+    border-radius: 10px; background: var(--carte-2); color: var(--texte-clair); font-size: 20px;
+}
+.cloche-item-titre { font-weight: 600; }
+.cloche-item-date { font-style: normal; color: var(--texte-discret); }
+.cloche-vide-icone { color: var(--texte-discret); font-size: 32px; }
+.toast-notif { background: var(--carte); color: var(--texte); border: 1px solid var(--bordure-forte); box-shadow: var(--ombre-forte); }
+
+/* ---------- Listes en carte (page « Plus », réglages…) ---------- */
+.groupe-liste { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-carte); overflow: hidden; }
+.ligne-liste {
+    display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px;
+    background: none; border: none; border-bottom: 1px solid var(--bordure);
+    color: var(--texte); font-size: 17px; text-align: left; text-decoration: none; cursor: pointer;
+}
+.ligne-liste:last-child { border-bottom: none; }
+.ligne-liste:hover { background: var(--carte-2); text-decoration: none; }
+.ligne-liste > .ico:first-child { font-size: 22px; color: var(--texte-clair); }
+.ligne-texte { flex: 1; min-width: 0; }
+.ligne-meta { color: var(--texte-discret); font-size: 15px; }
+.ligne-fleche { color: var(--texte-discret); font-size: 20px; }
+
+/* ---------- Page « Plus » ---------- */
+.plus-page .titre-page { margin-top: 0; }
+.plus-profil {
+    display: flex; align-items: center; gap: 16px; padding: 18px;
+    background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-carte);
+    color: var(--texte); text-decoration: none;
+}
+.plus-profil:hover { background: var(--carte-2); text-decoration: none; }
+.plus-profil-avatar { flex: none; line-height: 0; }
+.plus-profil-avatar .avatar-grand { width: 56px; height: 56px; font-size: 24px; }
+.plus-profil-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.plus-profil-nom { font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plus-profil-sous { font-size: 15px; color: var(--texte-clair); }
+.plus-visiteur { padding: 20px; background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-carte); }
+.plus-visiteur-titre { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+.plus-visiteur-texte { margin: 0 0 16px; color: var(--texte-clair); font-size: 15px; }
+.plus-visiteur-boutons { display: flex; flex-direction: column; gap: 10px; }
+.plus-groupe { margin-top: 28px; }
+.plus-groupe-titre { margin: 0 0 10px; padding: 0 2px; font-size: 12px; }
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Correctifs de débordement (téléphone) ---------- */
+#zone-saisie > input, #zone-saisie > textarea { min-width: 0; flex: 1 1 auto; }
+
+/* ---------- Panneau d'aide (chatbot) ---------- */
+.chatbot-panneau, body.dark .chatbot-panneau {
+    background: var(--carte); border: 1px solid var(--bordure);
+    border-radius: var(--rayon-carte); box-shadow: var(--ombre-forte); z-index: 1400;
+}
+.chatbot-entete {
+    background: var(--carte); color: var(--texte); border-bottom: 1px solid var(--bordure);
+}
+.chatbot-titre { font-size: 16px; font-weight: 600; }
+.chatbot-fermer {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; padding: 0; color: var(--texte-clair); font-size: 20px; border-radius: 50%;
+}
+.chatbot-fermer:hover { background: var(--carte-2); color: var(--texte); }
+.chatbot-messages, body.dark .chatbot-messages { background: var(--fond); }
+.chatbot-message.bot, body.dark .chatbot-message.bot {
+    background: var(--carte); color: var(--texte); border: 1px solid var(--bordure); box-shadow: none;
+}
+.chatbot-message.user { background: var(--accent); color: var(--sur-accent); }
+.chatbot-suggestions, body.dark .chatbot-suggestions { background: var(--fond); border-top: 1px solid var(--bordure); }
+.chatbot-suggestion, body.dark .chatbot-suggestion {
+    background: var(--carte); color: var(--texte-clair); border: 1px solid var(--bordure-forte);
+    font-weight: 500;
+}
+.chatbot-suggestion:hover { background: var(--accent-doux); color: var(--accent); border-color: var(--accent); }
+.chatbot-saisie, body.dark .chatbot-saisie { background: var(--carte); border-top: 1px solid var(--bordure); }
+#chatbot-input, body.dark #chatbot-input {
+    background: var(--fond); color: var(--texte); border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon-champ); min-width: 0;
+}
+#chatbot-input:focus, body.dark #chatbot-input:focus { border-color: var(--accent); outline: 2px solid var(--accent-doux); }
+.chatbot-envoyer { background: var(--accent); color: var(--sur-accent); border-radius: var(--rayon-champ); font-size: 20px; }
+.chatbot-envoyer:hover { background: var(--accent-fort); transform: none; }
+@media (max-width: 768px) {
+    /* Sur téléphone, le panneau passe au-dessus de la barre du bas, sinon la saisie est cachée */
+    .chatbot-panneau {
+        top: 12px; bottom: 0; right: 0; left: 0; width: 100%; height: auto; max-height: none;
+        border-radius: 20px 20px 0 0; border-bottom: none;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    .chatbot-saisie { padding-right: 16px; }
+}

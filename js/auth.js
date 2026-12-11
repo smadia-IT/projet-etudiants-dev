@@ -12,7 +12,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const dejaConnecte = document.getElementById("deja-connecte");
     const usernameDejaConnecte = document.getElementById("username-deja-connecte");
     const btnDeconnexion = document.getElementById("btn-deconnexion");
-    const lienAuth = document.getElementById("lien-auth");
 
     // Modale profil
     const modaleProfil = document.getElementById("modale-profil");
@@ -210,8 +209,6 @@ document.addEventListener("DOMContentLoaded", function () {
             : user.username;
 
         usernameDejaConnecte.textContent = nomComplet;
-        lienAuth.textContent = `👤 ${nomComplet}`;
-        lienAuth.classList.add("connecte");
     }
 
     function afficherModaleProfil() {

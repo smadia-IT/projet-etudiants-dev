@@ -182,33 +182,6 @@
         const declencheur = e.target.closest ? e.target.closest("[data-partage]") : null;
         if (!declencheur) return;
         e.preventDefault();
-        const menu = declencheur.closest(".nav-dropdown-menu");
-        if (menu) menu.classList.remove("ouvert");
         window.ouvrirPartage();
     }, true); // « true » : le menu Plus bloque la propagation des clics, on les attrape avant lui
-
-    // ----- Entrées ajoutées automatiquement : menu « Plus » (PC) et pied de page -----
-    function ajouterEntrees() {
-        const menuPc = document.querySelector(".nav-dropdown-menu");
-        if (menuPc && !menuPc.querySelector("[data-partage]")) {
-            const lien = creer("a", "", "📲 Inviter des amis");
-            lien.href = "#";
-            lien.setAttribute("data-partage", "");
-            menuPc.appendChild(lien);
-        }
-
-        const ressources = document.querySelector(".footer-ressources");
-        if (ressources && !ressources.querySelector("[data-partage]")) {
-            const lien = creer("a", "", "📲 Inviter des amis");
-            lien.href = "#";
-            lien.setAttribute("data-partage", "");
-            ressources.appendChild(lien);
-        }
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", ajouterEntrees);
-    } else {
-        ajouterEntrees();
-    }
 })();
