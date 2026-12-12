@@ -1,0 +1,129 @@
+/* ============================================================
+   ÉTUDIANTS IT : ÉCRANS (d'après les maquettes de la refonte)
+   Chargé APRÈS design.css. Contient le style propre à chaque
+   écran : Accueil, Plus, puis les autres pages une à une.
+   Les couleurs viennent toutes des variables de design.css.
+   ============================================================ */
+
+/* ============================================================
+   ACCUEIL
+   ============================================================ */
+.accueil { padding-top: 4px; }
+.accueil-entete { margin: 0 0 20px; }
+.accueil-date { margin: 0; font-size: 13px; line-height: 18px; color: var(--texte-clair); }
+.accueil-salut { margin: 2px 0 0; font-size: 32px; line-height: 38px; }
+
+/* Visiteur : phrase d'accueil, deux boutons, quelques chiffres vrais */
+.accueil-visiteur { margin: 0 0 28px; }
+.accueil-intro { margin: 0 0 20px; font-size: 16px; line-height: 24px; color: var(--texte-clair); }
+.accueil-boutons { display: flex; flex-direction: column; gap: 12px; }
+.chiffres { display: flex; gap: 32px; margin: 28px 0 0; padding: 0; }
+.chiffre { margin: 0; }
+.chiffre-valeur { margin: 0; font-family: var(--police-serif); font-size: 28px; line-height: 32px; color: var(--texte); }
+.chiffre-label { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--texte-clair); }
+
+/* Le cours à suivre */
+.accueil-cours { padding: 18px; margin: 0; box-shadow: none; }
+.accueil-cours-titre { margin: 0 0 11px; font-size: 24px; line-height: 30px; }
+.accueil-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 16px; font-size: 13px; line-height: 20px; color: var(--texte-clair); }
+.accueil-meta-item { display: inline-flex; align-items: center; gap: 8px; }
+.accueil-meta-item .ico { font-size: 19px; }
+.progression { height: 4px; margin: 0 0 16px; border-radius: 4px; background: var(--piste); overflow: hidden; }
+.progression > span { display: block; width: 0; height: 100%; border-radius: 4px; background: var(--accent); transition: width 0.4s ease; }
+
+/* Mot du jour (remplace l'ancienne grande carte bleue de style.css) */
+#mot-du-jour.accueil-mot {
+    margin: 24px 0 0; padding: 0; background: none; color: inherit; border-radius: 0; box-shadow: none;
+}
+#mot-du-jour .titre-section { margin: 0 0 8px; text-align: left; color: var(--texte-clair); font-family: var(--police-principale); font-size: 14px; line-height: 20px; font-weight: 600; }
+.mot-titre {
+    margin: 0 0 4px; font-family: var(--police-serif); font-size: 24px; line-height: 30px; font-weight: 400; color: var(--texte);
+}
+.mot-domaine { margin: 0 0 8px; font-family: var(--police-serif); font-style: italic; font-size: 16px; line-height: 22px; color: var(--texte-clair); }
+.mot-definition { margin: 0 0 12px; font-size: 14.5px; line-height: 21px; color: var(--texte-clair); }
+
+/* Coffre du jour */
+#coffre-quotidien {
+    margin: 16px 0 0; padding: 14px 16px; animation: none;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte);
+}
+.coffre-ligne { display: flex; align-items: center; gap: 16px; }
+.coffre-icone {
+    display: grid; place-items: center; flex: none; width: 40px; height: 40px;
+    border-radius: 12px; background: var(--or-doux); color: var(--or); font-size: 22px;
+}
+.coffre-texte { flex: 1; min-width: 0; }
+.coffre-titre { margin: 0 0 8px; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--texte); }
+.coffre-jours { display: flex; gap: 4px; }
+.coffre-jour { flex: 1; height: 4px; border-radius: 4px; background: var(--piste); }
+.coffre-jour.fait { background: var(--or); }
+.coffre-bouton { flex: none; }
+.coffre-bouton:disabled { opacity: 0.6; }
+.coffre-note { margin: 12px 0 0; font-size: 13px; line-height: 18px; color: var(--texte-clair); }
+
+/* Récompense du coffre */
+.modale-coffre {
+    max-width: 360px; width: calc(100% - 40px); padding: 28px 24px 24px; text-align: center;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte); box-shadow: var(--ombre-forte);
+}
+.coffre-modale-icone {
+    display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 16px;
+    border-radius: 16px; background: var(--or-doux); color: var(--or); font-size: 30px; animation: none;
+}
+.modale-coffre h2 { margin: 0 0 14px; font-family: var(--police-serif); font-size: 28px; line-height: 34px; font-weight: 400; color: var(--texte); text-align: center; }
+.modale-coffre .recompense-points {
+    margin: 0 0 8px; padding: 0; background: none; border-radius: 0; color: var(--texte-clair); font-size: 16px;
+}
+.modale-coffre .recompense-valeur { font-family: var(--police-serif); font-size: 44px; line-height: 48px; font-weight: 400; color: var(--or); }
+.recompense-texte { margin: 0 0 14px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.recompense-mot { margin: 0 0 14px; padding: 14px; border-radius: var(--rayon-champ); background: var(--relief); text-align: left; }
+.recompense-mot .etiquette { margin: 0 0 4px; font-size: 13px; }
+.recompense-mot .mot-titre { font-size: 20px; line-height: 26px; }
+.recompense-mot .mot-definition { margin: 0; font-size: 14px; line-height: 20px; }
+.recompense-total { margin: 0 0 20px; font-size: 13px; line-height: 18px; color: var(--texte-discret); }
+
+/* Explorer */
+.accueil-explorer { margin: 24px 0 0; }
+.explorer-grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.explorer-tuile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    min-height: 75px; padding: 12px 4px; text-align: center; text-decoration: none;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: 14px; color: var(--texte);
+    font-size: 12.5px; line-height: 18px; font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.explorer-tuile:hover { background: var(--relief); text-decoration: none; }
+.explorer-tuile .ico { font-size: 24px; color: var(--accent-texte); }
+.explorer-tuile span { max-width: 100%; white-space: nowrap; }
+@media (max-width: 350px) {
+    .explorer-tuile { font-size: 11.5px; }
+}
+@media (min-width: 769px) {
+    .accueil { padding-top: 24px; }
+    .accueil-boutons { flex-direction: row; max-width: 460px; }
+    .accueil-boutons .btn-plein { flex: 1; }
+    .explorer-tuile { min-height: 96px; font-size: 14.5px; }
+}
+
+/* ============================================================
+   PLUS (téléphone)
+   ============================================================ */
+.plus-page h1.titre-page { margin: 4px 0 16px; }
+.plus-profil {
+    display: flex; align-items: center; gap: 16px; padding: 14px 16px;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte);
+    color: var(--texte); text-decoration: none;
+}
+.plus-profil:hover { background: var(--relief); text-decoration: none; }
+.plus-profil-avatar { flex: none; line-height: 0; }
+.plus-profil-avatar .avatar-moyen, .plus-profil-avatar .avatar-grand { width: 48px; height: 48px; font-size: 20px; }
+.plus-profil-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.plus-profil-nom { font-size: 16px; line-height: 22px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plus-profil-sous { font-size: 13px; line-height: 18px; color: var(--texte-clair); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plus-profil .ligne-fleche { flex: none; }
+.plus-visiteur { padding: 20px; background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte); }
+.plus-visiteur-titre { margin: 0 0 4px; font-family: var(--police-serif); font-size: 22px; line-height: 28px; }
+.plus-visiteur-texte { margin: 0 0 16px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.plus-visiteur-boutons { display: flex; flex-direction: column; gap: 10px; }
+.plus-groupe { margin-top: 22px; }
+.plus-groupe .titre-section { padding: 0 2px; }

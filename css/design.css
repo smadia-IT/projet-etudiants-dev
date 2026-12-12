@@ -1,95 +1,123 @@
 /* ============================================================
-   ÉTUDIANTS IT — NOUVEAU DESIGN (fondations)
-   Chargé APRÈS style.css : il remplace les couleurs, la police,
-   les boutons et les menus. Les pages sont reprises une par une.
-   Principes : une seule couleur d'accent, pas de dégradé, pas
-   d'emoji, des icônes fines, des bordures fines, peu d'ombres.
+   ÉTUDIANTS IT : DESIGN (d'après les maquettes de la refonte)
+   Chargé APRÈS style.css : il remplace couleurs, polices, boutons
+   et menus. Les pages sont reprises une par une (voir ecrans.css).
+
+   Principes : fond bleu-gris doux (jamais noir pur), une seule
+   couleur d'accent, de l'or discret réservé aux récompenses,
+   aucun emoji, des icônes fines, des lignes plutôt que des boîtes.
+   Titres et mots du dictionnaire en Newsreader, interface en
+   Instrument Sans.
    ============================================================ */
 
-/* ---------- Police Inter (hébergée sur le site, rien à télécharger ailleurs) ---------- */
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/Inter-Regular.woff") format("woff"); }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/Inter-SemiBold.woff") format("woff"); }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/Inter-Bold.woff") format("woff"); }
+/* ---------- Polices (hébergées sur le site, rien à télécharger ailleurs) ---------- */
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/InstrumentSans.woff") format("woff"); }
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/Newsreader-Regular.woff") format("woff"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/Newsreader-Italic.woff") format("woff"); }
 
-/* ---------- Couleurs : thème clair (par défaut) ---------- */
+/* ---------- Couleurs : thème clair ---------- */
 :root {
-    --fond: #f5f6f8;
-    --carte: #ffffff;
-    --carte-2: #eef0f4;
-    --bordure: #e1e4ea;
-    --bordure-forte: #cdd2db;
-    --texte: #12161c;
-    --texte-clair: #4f5a6b;
-    --texte-discret: #667284;
-    --accent: #2f5fd0;
-    --accent-fort: #2650b3;
-    --accent-doux: #e9effc;
-    --sur-accent: #ffffff;
-    --danger: #c93a3a;
-    --danger-doux: #fdeeee;
-    --succes: #1f8a55;
-    --succes-doux: #e6f5ee;
-    --alerte: #a8670f;
-    --alerte-doux: #fbf3e2;
+    --fond: #F3F5F8;
+    --carte: #FFFFFF;
+    --relief: #E0E7F1;
+    --piste: #E9EEF4;
+    --filet: #DDE3EC;
+    --filet-fort: #C7D0DD;
+    --texte: #18212E;
+    --texte-clair: #556175;
+    --texte-discret: #657187;
+    --accent: #3D68B8;
+    --accent-fort: #345AA3;
+    --accent-texte: #2F5AA8;
+    --accent-doux: #E0E7F1;
+    --sur-accent: #FFFFFF;
+    --or: #8A6414;
+    --or-doux: #F3EFE8;
+    --debutant: #237A55;
+    --intermediaire: #8A6414;
+    --avance: #A8404F;
+    --danger: #B5444A;
+    --danger-doux: #FBEDEE;
+    --succes: #237A55;
+    --succes-doux: #E5F3EC;
 
-    --police-principale: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --police-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", Menlo, monospace;
+    --police-principale: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --police-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 
     --menu-largeur: 256px;
-    --rayon-carte: 16px;
-    --rayon-champ: 12px;
-    --rayon-petit: 8px;
-    --rayon-moyen: 12px;
-    --rayon-grand: 16px;
+    --rayon-carte: 20px;
+    --rayon-groupe: 16px;
+    --rayon-champ: 14px;
+    --rayon-bouton: 16px;
+    --rayon-petit: 10px;
+    --rayon-moyen: 14px;
+    --rayon-grand: 20px;
+    --entete-hauteur: 52px;
 
     /* Anciens noms de variables, redirigés vers les nouvelles couleurs :
        tout le vieux CSS suit automatiquement. */
     --couleur-principale: var(--accent);
     --couleur-principale-fonce: var(--accent-fort);
     --couleur-principale-claire: var(--accent-doux);
-    --couleur-accent: var(--alerte);
+    --couleur-accent: var(--or);
     --couleur-fond: var(--fond);
     --couleur-carte: var(--carte);
     --couleur-texte: var(--texte);
     --couleur-texte-clair: var(--texte-clair);
-    --couleur-bordure: var(--bordure);
-    --ombre-legere: 0 1px 2px rgba(18, 22, 28, 0.04);
-    --ombre-moyenne: 0 4px 14px rgba(18, 22, 28, 0.06);
-    --ombre-forte: 0 12px 32px rgba(18, 22, 28, 0.12);
-}
-
-/* ---------- Couleurs : thème sombre ---------- */
-body.dark {
-    --fond: #12161c;
-    --carte: #1a1f27;
-    --carte-2: #222834;
-    --bordure: #2b3340;
-    --bordure-forte: #3a4455;
-    --texte: #e8ebf0;
-    --texte-clair: #a9b3c1;
-    --texte-discret: #8b95a5;
-    --accent: #86a9f5;
-    --accent-fort: #a3bdf8;
-    --accent-doux: #1f2a44;
-    --sur-accent: #0f1a33;
-    --danger: #f07178;
-    --danger-doux: #3a1d22;
-    --succes: #5cc995;
-    --succes-doux: #17301f;
-    --alerte: #e3b25a;
-    --alerte-doux: #33290f;
-
+    --couleur-bordure: var(--filet);
     --ombre-legere: none;
-    --ombre-moyenne: 0 4px 14px rgba(0, 0, 0, 0.3);
-    --ombre-forte: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --ombre-moyenne: 0 6px 20px rgba(24, 33, 46, 0.08);
+    --ombre-forte: 0 16px 40px rgba(24, 33, 46, 0.14);
+    /* Noms utilisés par la première version de la refonte */
+    --bordure: var(--filet);
+    --bordure-forte: var(--filet-fort);
+    --carte-2: var(--relief);
+    --police-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
 }
+
+/* ---------- Couleurs : thème sombre (thème par défaut) ---------- */
+body.dark {
+    --fond: #161D29;
+    --carte: #1C2533;
+    --relief: #243044;
+    --piste: #243044;
+    --filet: #2B3649;
+    --filet-fort: #3A465C;
+    --texte: #E8ECF3;
+    --texte-clair: #A2ADBF;
+    --texte-discret: #8490A6;
+    --accent: #8CB4F0;
+    --accent-fort: #A9C8F5;
+    --accent-texte: #A9C8F5;
+    --accent-doux: #243044;
+    --sur-accent: #0F1A2A;
+    --or: #D8B77A;
+    --or-doux: #32363B;
+    --debutant: #7FC7A4;
+    --intermediaire: #D8B77A;
+    --avance: #DE949F;
+    --danger: #E8999A;
+    --danger-doux: #3A2530;
+    --succes: #7FC7A4;
+    --succes-doux: #1C3329;
+
+    --ombre-moyenne: 0 6px 20px rgba(0, 0, 0, 0.3);
+    --ombre-forte: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Icônes : la taille en px donnée par font-size est la taille réelle ---------- */
+.ico { width: 1em; height: 1em; vertical-align: -0.15em; }
+.ico-sm { width: 0.8em; height: 0.8em; }
+.ico-lg { width: 1.25em; height: 1.25em; }
+.ico-xl { width: 1.6em; height: 1.6em; }
 
 /* ---------- Base ---------- */
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
 body {
+    margin: 0;
     font-family: var(--police-principale);
-    font-size: 16px;
-    line-height: 1.55;
+    font-size: 15px;
+    line-height: 22px;
     background-color: var(--fond);
     color: var(--texte);
     -webkit-font-smoothing: antialiased;
@@ -97,14 +125,14 @@ body {
 }
 button, input, select, textarea { font-family: inherit; }
 
-h1, h2, h3, h4 { color: var(--texte); letter-spacing: -0.01em; line-height: 1.25; }
-h1 { font-size: 28px; font-weight: 700; text-align: left; margin: 0 0 8px; }
-h2 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; padding: 0; border: none; }
-h3 { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
-.titre-page { color: var(--texte); font-size: 28px; font-weight: 700; text-align: left; margin: 8px 0 6px; }
-.sous-titre-page { text-align: left; color: var(--texte-clair); font-size: 16px; margin: 0 0 24px; }
+h1, h2 { font-family: var(--police-serif); font-weight: 400; color: var(--texte); letter-spacing: 0; }
+h1 { font-size: 32px; line-height: 38px; text-align: left; margin: 0 0 8px; }
+h2 { font-size: 24px; line-height: 30px; margin: 32px 0 12px; padding: 0; border: none; }
+h3, h4 { font-family: var(--police-principale); font-weight: 500; font-size: 16px; line-height: 22px; color: var(--texte); margin: 0 0 6px; }
+.titre-page { font-family: var(--police-serif); font-weight: 400; color: var(--texte); font-size: 32px; line-height: 38px; text-align: left; margin: 8px 0 6px; }
+.sous-titre-page { text-align: left; color: var(--texte-clair); font-size: 16px; line-height: 22px; margin: 0 0 24px; }
 p { color: inherit; }
-a { color: var(--accent); }
+a { color: var(--accent-texte); }
 a:hover { text-decoration: none; }
 ::selection { background-color: var(--accent); color: var(--sur-accent); }
 a:focus-visible, button:focus-visible, input:focus-visible,
@@ -114,46 +142,50 @@ textarea:focus-visible, select:focus-visible, summary:focus-visible {
 }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--bordure-forte); border-radius: 8px; border: 2px solid var(--fond); }
+::-webkit-scrollbar-thumb { background: var(--filet-fort); border-radius: 8px; border: 2px solid var(--fond); }
 ::-webkit-scrollbar-thumb:hover { background: var(--texte-discret); }
 
-.conteneur { max-width: 1040px; padding: 24px 20px 40px; }
+.conteneur { max-width: 760px; margin-left: auto; margin-right: auto; padding: 8px 20px 32px; }
+body.page-messages .conteneur, body.page-chat .conteneur { max-width: 1040px; }
 
-/* Petite étiquette en capitales (comme « CONTINUER » sur les maquettes) */
-.etiquette {
-    font-family: var(--police-mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--texte-discret);
+/* Petit titre de section (« Mot du jour », « Explorer », « Apprendre »…) */
+.etiquette, .titre-section {
+    font-family: var(--police-principale); font-size: 14px; line-height: 20px; font-weight: 600;
+    letter-spacing: 0; text-transform: none; color: var(--texte-clair);
 }
+.titre-section { margin: 0 0 10px; }
 
 /* ---------- Boutons ---------- */
 .btn-primaire, .btn-secondaire, .btn-danger {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 12px 20px; border-radius: var(--rayon-champ);
-    font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.2;
+    min-height: 50px; padding: 0 22px; border-radius: var(--rayon-bouton);
+    font-family: inherit; font-size: 15.5px; font-weight: 600; line-height: 1.2;
     text-decoration: none; cursor: pointer; box-shadow: none;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn-primaire { background-color: var(--accent); color: var(--sur-accent); border: 1px solid var(--accent); }
 .btn-primaire:hover { background-color: var(--accent-fort); border-color: var(--accent-fort); color: var(--sur-accent); transform: none; box-shadow: none; text-decoration: none; }
 .btn-secondaire,
-body.dark .btn-secondaire { background-color: transparent; color: var(--texte); border: 1px solid var(--bordure-forte); }
+body.dark .btn-secondaire { background-color: transparent; color: var(--texte); border: 1px solid var(--filet); }
 .btn-secondaire:hover,
-body.dark .btn-secondaire:hover { background-color: var(--carte-2); border-color: var(--bordure-forte); color: var(--texte); transform: none; text-decoration: none; }
+body.dark .btn-secondaire:hover { background-color: var(--relief); border-color: var(--filet); color: var(--texte); transform: none; text-decoration: none; }
 .btn-danger { background-color: transparent; color: var(--danger); border: 1px solid var(--danger); }
 .btn-danger:hover { background-color: var(--danger-doux); }
-.btn-large { padding: 14px 24px; font-size: 16px; }
-.btn-mini { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+.btn-large { min-height: 50px; font-size: 16px; }
+.btn-mini { width: auto; min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 12px; }
 .btn-primaire:disabled, .btn-secondaire:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-plein { display: flex; width: 100%; }
+.btn-lien {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; background: none; border: none;
+    color: var(--accent-texte); font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.btn-lien:hover { text-decoration: underline; }
 
 /* ---------- Champs de formulaire ---------- */
 input[type="text"], input[type="email"], input[type="password"], input[type="tel"],
 input[type="search"], input[type="number"], input[type="url"], textarea, select {
     font-family: inherit; font-size: 16px; padding: 12px 14px;
-    border: 1px solid var(--bordure-forte); border-radius: var(--rayon-champ);
+    border: 1px solid var(--filet); border-radius: var(--rayon-champ);
     background-color: var(--carte); color: var(--texte); outline: none;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -164,22 +196,40 @@ input[type="search"]:focus, input[type="number"]:focus, input[type="url"]:focus,
     box-shadow: 0 0 0 3px var(--accent-doux);
 }
 
-/* ---------- Cartes génériques ---------- */
-.carte-accueil, .carte-mot, .carte-doc {
-    background-color: var(--carte);
-    border: 1px solid var(--bordure);
-    border-radius: var(--rayon-carte);
-    box-shadow: none;
+/* ---------- Cartes ---------- */
+.carte {
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte); padding: 20px;
 }
+.carte-accueil, .carte-mot, .carte-doc {
+    background-color: var(--carte); border: 1px solid var(--filet);
+    border-radius: var(--rayon-carte); box-shadow: none;
+}
+
+/* ---------- Pastilles de filtre (puces) ---------- */
+.puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.puces-defilantes { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+.puces-defilantes::-webkit-scrollbar { display: none; }
+.puce {
+    display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 36px; padding: 0 16px;
+    background: transparent; color: var(--texte-clair); border: 1px solid var(--filet); border-radius: 999px;
+    font-size: 15px; font-weight: 400; line-height: 1; cursor: pointer; white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.puce:hover { border-color: var(--filet-fort); color: var(--texte); }
+.puce.actif, .puce[aria-pressed="true"] { background: var(--relief); border-color: var(--relief); color: var(--accent-texte); font-weight: 500; }
+.puce .ico { font-size: 18px; }
 
 /* ---------- Avatars ---------- */
 .avatar-utilisateur-initiale, .avatar-utilisateur-photo {
-    background: var(--carte-2); color: var(--texte); border: 1px solid var(--bordure-forte);
+    background: var(--relief); color: var(--accent-texte); border: none;
+    font-family: var(--police-principale); font-weight: 500;
 }
+.avatar-grand.avatar-utilisateur-initiale { font-family: var(--police-serif); font-weight: 400; }
 
 /* ============================================================
    EN-TÊTE ET MENU
-   Téléphone : barre du haut (logo à gauche, cloche et thème à droite)
+   Téléphone : barre du haut de 52 px (logo, cloche, profil)
+               ou, sur une page secondaire : flèche retour + titre
    Ordinateur : barre latérale à gauche
    ============================================================ */
 #header,
@@ -187,95 +237,134 @@ body.dark #header {
     position: sticky; top: 0; z-index: 1000;
     background-color: var(--fond); color: var(--texte);
     box-shadow: none; border-bottom: 1px solid transparent;
+    padding-top: env(safe-area-inset-top);
 }
 .header-contenu {
-    max-width: none; margin: 0; padding: 12px 20px;
+    max-width: none; margin: 0; padding: 0 20px; min-height: var(--entete-hauteur);
     display: flex; flex-direction: row; flex-wrap: nowrap;
     justify-content: space-between; align-items: center; gap: 12px;
 }
 .logo {
-    display: flex; align-items: center; gap: 10px;
-    color: var(--texte); font-size: 19px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none;
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+    color: var(--texte); font-size: 16px; font-weight: 600; line-height: 1; text-decoration: none;
 }
 .logo:hover { opacity: 1; text-decoration: none; }
 .logo-marque {
-    display: grid; place-items: center; width: 36px; height: 36px; flex: none;
-    border-radius: 10px; border: 1px solid var(--bordure-forte);
-    background: var(--accent-doux); color: var(--accent); font-size: 18px;
+    display: grid; place-items: center; width: 28px; height: 28px; flex: none;
+    border-radius: 8px; border: 1px solid var(--accent); background: transparent;
+    color: var(--accent-texte); font-size: 16px;
 }
-.logo-texte b { color: var(--accent); font-weight: 600; }
+.logo-texte b { color: inherit; font-weight: inherit; }
+
+/* En-tête d'une page secondaire (flèche retour + titre) : construit par js/navigation.js */
+.entete-retour { display: none; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.entete-retour-btn {
+    display: grid; place-items: center; width: 40px; height: 40px; margin-left: -10px; flex: none;
+    background: none; border: none; border-radius: 50%; color: var(--texte); font-size: 22px; cursor: pointer;
+}
+.entete-retour-btn:hover { background: var(--relief); }
+.entete-titre { font-size: 16.7px; font-weight: 600; line-height: 24px; color: var(--texte); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body[data-entete="retour"] .logo { display: none; }
+body[data-entete="retour"] .entete-retour { display: flex; }
+/* Sur téléphone, une page secondaire n'affiche ni cloche ni profil (seulement ses propres actions) */
+@media (max-width: 768px) {
+    body[data-entete="retour"] .cloche-notifs, body[data-entete="retour"] .zone-compte { display: none; }
+}
 
 .nav-principale { display: none; }
 
-.header-outils { display: flex; align-items: center; gap: 8px; }
+.header-outils { display: flex; align-items: center; gap: 4px; flex: none; }
 .zone-compte { display: flex; align-items: center; gap: 8px; position: relative; }
 .btn-inscription-menu { display: none; }
-.compte-bouton { display: none; }
+.compte-bouton {
+    display: grid; place-items: center; width: 36px; height: 36px; padding: 0; margin-left: 2px;
+    background: none; border: none; border-radius: 50%; cursor: pointer;
+}
+.compte-avatar { display: block; line-height: 0; }
+.compte-avatar .avatar-petit { width: 32px; height: 32px; font-size: 14px; }
+.compte-nom, .compte-fleche { display: none; }
 
-.btn-theme, .cloche-btn {
+.btn-theme { display: none; }
+.cloche-btn {
     position: relative; display: grid; place-items: center;
     width: 40px; height: 40px; margin: 0; padding: 0;
     background: transparent; color: var(--texte-clair);
-    border: 1px solid transparent; border-radius: 50%;
-    font-size: 21px; cursor: pointer; transform: none;
+    border: none; border-radius: 50%;
+    font-size: 24px; cursor: pointer; transform: none;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
-.btn-theme:hover, .cloche-btn:hover { background-color: var(--carte-2); color: var(--texte); transform: none; }
+.cloche-btn:hover { background-color: var(--relief); color: var(--texte); transform: none; }
 .cloche-notifs { position: relative; display: block; margin: 0; }
+/* Point d'alerte sur la cloche (le nombre exact se lit dans le panneau) */
 .cloche-badge {
-    position: absolute; top: 4px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px;
-    border-radius: 8px; background: var(--accent); color: var(--sur-accent);
-    font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
+    position: absolute; top: 7px; right: 8px; width: 10px; height: 10px; min-width: 0; padding: 0;
+    border-radius: 50%; background: var(--accent); color: transparent; font-size: 0; line-height: 0;
     box-shadow: 0 0 0 2px var(--fond);
 }
 
+/* Icône d'action d'une page (ex. « nouveau sujet »), à droite de l'en-tête sur téléphone */
+.entete-action {
+    display: grid; place-items: center; width: 40px; height: 40px; margin: 0; padding: 0;
+    background: transparent; color: var(--accent-texte); border: none; border-radius: 50%;
+    font-size: 24px; cursor: pointer;
+}
+.entete-action:hover { background: var(--relief); }
+
 /* Petit menu du compte */
 .menu-user {
-    position: absolute; top: calc(100% + 8px); right: 0; min-width: 220px; z-index: 1101;
-    background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-moyen);
+    position: absolute; top: calc(100% + 8px); right: 0; min-width: 230px; z-index: 1101;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-groupe);
     box-shadow: var(--ombre-forte); padding: 6px; display: none;
 }
 .menu-user.ouvert { display: block; animation: menu-apparition 0.15s ease; }
 .menu-user a, .menu-user button {
-    display: flex; align-items: center; gap: 10px; width: 100%;
-    padding: 10px 12px; background: none; border: none; border-radius: 8px;
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding: 11px 12px; background: none; border: none; border-radius: 10px;
     color: var(--texte); font-size: 15px; text-align: left; text-decoration: none; cursor: pointer;
 }
-.menu-user a:hover, .menu-user button:hover { background: var(--carte-2); text-decoration: none; }
+.menu-user a:hover, .menu-user button:hover { background: var(--relief); text-decoration: none; }
 .menu-user button.menu-user-sortie:hover { background: var(--danger-doux); color: var(--danger); }
-.menu-user .ico { color: var(--texte-clair); font-size: 19px; }
+.menu-user .ico { color: var(--texte-clair); font-size: 20px; }
 .menu-user button.menu-user-sortie:hover .ico { color: var(--danger); }
+@keyframes menu-apparition { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 /* Pastille de messages non lus */
 .badge-notif {
     min-width: 20px; height: 20px; padding: 0 6px; margin-left: auto;
     border-radius: 10px; background: var(--accent); color: var(--sur-accent);
-    font-size: 11px; font-weight: 700; line-height: 20px; text-align: center;
+    font-size: 12px; font-weight: 600; line-height: 20px; text-align: center;
     box-shadow: none; position: static;
 }
 
 /* ---------- Téléphone : barre du bas ---------- */
 @media (max-width: 768px) {
-    body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-    .header-contenu { flex-direction: row; padding: 12px 20px; gap: 12px; }
+    body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     .app-nav-bas {
-        background-color: var(--fond); border-top: 1px solid var(--bordure);
-        box-shadow: none; padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+        background-color: var(--fond); border-top: 1px solid var(--filet);
+        box-shadow: none; padding: 8px 8px calc(6px + env(safe-area-inset-bottom));
     }
     .app-nav-item {
-        position: relative; gap: 4px; padding: 6px 0; font-size: 12px; font-weight: 400;
-        color: var(--texte-clair); border-radius: 0;
+        position: relative; gap: 3px; padding: 0; font-size: 11.5px; line-height: 14px; font-weight: 500;
+        color: var(--texte-discret); border-radius: 0; background: none;
     }
-    .app-nav-item .app-nav-icone { font-size: 26px; transform: none; }
-    .app-nav-item.actif { color: var(--accent); font-weight: 600; }
+    .app-nav-pastille {
+        position: relative; display: grid; place-items: center; width: 56px; height: 30px;
+        border-radius: 15px; transition: background-color 0.15s ease;
+    }
+    .app-nav-item .app-nav-icone { font-size: 24px; transform: none; }
+    .app-nav-item.actif { color: var(--accent-texte); font-weight: 600; }
+    .app-nav-item.actif .app-nav-pastille { background: var(--relief); }
     .app-nav-item.actif .app-nav-icone { transform: none; }
-    .app-nav-item.actif::before {
-        content: ""; position: absolute; top: -9px; left: 50%; width: 24px; height: 2px;
-        margin-left: -12px; border-radius: 2px; background: var(--accent);
+    .app-nav-badge {
+        position: absolute; top: -3px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px;
+        border-radius: 9px; background: var(--accent); color: var(--sur-accent);
+        font-size: 11px; font-weight: 600; line-height: 18px; box-shadow: 0 0 0 2px var(--fond);
     }
-    .app-nav-badge { background: var(--accent); color: var(--sur-accent); box-shadow: none; }
-    .btn-chatbot { display: none; }
-    /* La bulle d'aide est cachée sur téléphone : plus besoin de réserver de la place à droite */
+    /* En-tête : [action de la page] [cloche] [profil] */
+    .header-outils .entete-action { order: 0; }
+    .header-outils .cloche-notifs { order: 1; }
+    .header-outils .zone-compte { order: 2; }
+    /* La bulle d'aide n'existe plus : plus besoin de réserver de la place à droite */
     #zone-saisie, .form-envoi { padding-right: 0; }
     .chat-layout, .messages-layout { grid-template-columns: minmax(0, 1fr); }
     /* « Se connecter » reste visible en haut pour les visiteurs */
@@ -288,13 +377,15 @@ body.dark #header {
     #header, body.dark #header {
         position: fixed; top: 0; left: 0; bottom: 0; width: var(--menu-largeur);
         overflow-y: auto; overscroll-behavior: contain;
-        border-bottom: none; border-right: 1px solid var(--bordure);
+        border-bottom: none; border-right: 1px solid var(--filet); padding-top: 0;
     }
     .header-contenu {
         flex-direction: column; align-items: stretch; justify-content: flex-start;
-        height: 100%; min-height: min-content; padding: 20px 14px 16px; gap: 20px;
+        height: 100%; min-height: min-content; padding: 20px 14px 16px; gap: 18px;
     }
     .logo { padding: 0 8px; }
+    .entete-retour { display: none !important; }
+    body[data-entete="retour"] .logo { display: flex; }
 
     .nav-principale {
         display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap;
@@ -302,142 +393,107 @@ body.dark #header {
     }
     .nav-principale .nav-lien {
         display: flex; align-items: center; gap: 12px; position: relative;
-        padding: 7px 12px; border-radius: 10px;
+        padding: 7px 12px; border-radius: 12px;
         color: var(--texte-clair); font-size: 15px; font-weight: 400; text-decoration: none;
         transition: background-color 0.15s ease, color 0.15s ease;
     }
     .nav-principale .nav-lien .ico { font-size: 20px; }
-    .nav-principale .nav-lien:hover { background-color: var(--carte-2); color: var(--texte); text-decoration: none; }
-    .nav-principale .nav-lien.actif { background-color: var(--accent-doux); color: var(--accent); font-weight: 600; }
+    .nav-principale .nav-lien:hover { background-color: var(--relief); color: var(--texte); text-decoration: none; }
+    .nav-principale .nav-lien.actif { background-color: var(--relief); color: var(--accent-texte); font-weight: 600; }
     .nav-groupe {
-        margin: 16px 12px 4px; font-family: var(--police-mono); font-size: 11px; font-weight: 600;
-        letter-spacing: 0.12em; text-transform: uppercase; color: var(--texte-discret);
+        margin: 16px 12px 4px; font-size: 13px; line-height: 18px; font-weight: 500;
+        color: var(--texte-discret);
     }
 
     .header-outils {
         flex-wrap: wrap; align-items: center; gap: 8px;
         position: sticky; bottom: 0; z-index: 2;
         margin: 0 -14px -16px; padding: 14px 14px 16px;
-        background: var(--fond); border-top: 1px solid var(--bordure);
+        background: var(--fond); border-top: 1px solid var(--filet);
     }
     .zone-compte { flex: 1 1 100%; flex-direction: column; align-items: stretch; order: 1; }
-    .cloche-notifs { order: 2; }
-    .btn-theme { order: 3; margin-left: auto; }
+    .cloche-notifs { order: 2; margin-left: auto; }
     .btn-inscription-menu { display: inline-flex; }
-    .zone-compte .btn-mini { padding: 11px 14px; font-size: 15px; border-radius: var(--rayon-champ); }
+    .zone-compte .btn-mini { min-height: 44px; font-size: 15px; border-radius: 12px; }
+    .entete-action { display: none; }
+    .nav-principale .nav-aide { margin-top: auto; width: 100%; background: none; border: none; font-family: inherit; cursor: pointer; text-align: left; }
 
     .compte-bouton {
-        display: flex; align-items: center; gap: 10px; width: 100%;
+        display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; height: auto; margin: 0;
         padding: 8px 10px; background: var(--carte); color: var(--texte);
-        border: 1px solid var(--bordure); border-radius: var(--rayon-moyen);
-        font-size: 15px; font-weight: 600; cursor: pointer; text-align: left;
+        border: 1px solid var(--filet); border-radius: var(--rayon-moyen);
+        font-size: 15px; font-weight: 500; text-align: left;
     }
-    .compte-bouton:hover { background: var(--carte-2); }
-    .compte-avatar { flex: none; display: block; line-height: 0; }
-    .compte-nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .compte-fleche { color: var(--texte-discret); font-size: 18px; }
+    .compte-bouton:hover { background: var(--relief); }
+    .compte-avatar { flex: none; }
+    .compte-nom { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .compte-fleche { display: inline-block; color: var(--texte-discret); font-size: 18px; }
     .menu-user { top: auto; bottom: calc(100% + 8px); left: 0; right: 0; min-width: 0; }
 
     /* Le fil de la page n'est plus coincé sous un menu du haut */
     html { scroll-padding-top: 24px; }
     /* Les panneaux fixes se calent à droite du menu */
     .cloche-panneau { top: 24px; right: 24px; max-height: calc(100vh - 48px); }
-    .btn-chatbot { bottom: 24px; right: 24px; }
+    .conteneur { padding-top: 32px; padding-bottom: 56px; }
+    h1, .titre-page { margin-top: 0; }
 }
 
-/* ---------- Pied de page ---------- */
-#footer {
-    background: transparent; color: var(--texte-discret); margin-top: 40px; padding: 20px;
-    border-top: 1px solid var(--bordure);
-}
-.footer-contenu {
-    max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap;
-    align-items: center; justify-content: space-between; gap: 8px 24px;
-}
-#footer p, .footer-droits { margin: 0; font-size: 13px; color: var(--texte-discret); }
-.footer-liens { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.footer-liens a, #footer a { color: var(--texte-clair); font-size: 13px; padding: 4px 0; text-decoration: none; }
-.footer-liens a:hover, #footer a:hover { color: var(--texte); text-decoration: underline; }
-
-/* ---------- Bouton du chatbot d'aide (global) ---------- */
-.btn-chatbot {
-    width: 52px; height: 52px; font-size: 0; animation: none;
-    background: var(--carte); color: var(--accent);
-    border: 1px solid var(--bordure-forte); box-shadow: var(--ombre-moyenne);
-}
-.btn-chatbot:hover { transform: none; background: var(--accent-doux); box-shadow: var(--ombre-moyenne); }
-.btn-chatbot .ico { font-size: 24px; }
+/* ---------- Pas de pied de page ni de bulle flottante (mentions légales : Paramètres) ---------- */
+#footer { display: none; }
+.btn-chatbot { display: none; }
 
 /* ---------- Bandeaux globaux (invitation, notifications, installation) ---------- */
 .invitation-bandeau {
-    background: var(--carte); color: var(--texte); border: 1px solid var(--bordure);
+    background: var(--carte); color: var(--texte); border: 1px solid var(--filet);
     border-radius: var(--rayon-carte); box-shadow: none;
 }
 .invitation-btn, .invitation-bandeau .invitation-btn { background: var(--accent); color: var(--sur-accent); }
 .invitation-btn:hover { background: var(--accent-fort); }
 #banniere-notifs, #banniere-installation {
-    background: var(--carte); color: var(--texte); border: 1px solid var(--bordure-forte);
+    background: var(--carte); color: var(--texte); border: 1px solid var(--filet-fort);
     border-radius: var(--rayon-carte); box-shadow: var(--ombre-forte);
 }
 
 /* ---------- Cloche : panneau de notifications ---------- */
-.cloche-overlay { background: rgba(10, 14, 20, 0.5); }
-.cloche-panneau { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-carte); box-shadow: var(--ombre-forte); }
+.cloche-overlay { background: rgba(8, 12, 20, 0.55); }
+.cloche-panneau { background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte); box-shadow: var(--ombre-forte); }
 .cloche-entete, .cloche-entete h3 { background: transparent; color: var(--texte); }
-.cloche-entete { border-bottom: 1px solid var(--bordure); }
-.cloche-entete h3 { font-size: 17px; font-weight: 600; }
+.cloche-entete { border-bottom: 1px solid var(--filet); }
+.cloche-entete h3 { font-size: 18px; font-weight: 500; margin: 0; }
 .cloche-retour {
     display: grid; place-items: center; background: transparent; color: var(--texte);
-    border: 1px solid var(--bordure); width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer;
+    border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 22px; cursor: pointer;
 }
-.cloche-tout-lu { background: transparent; color: var(--accent); border: none; font-size: 14px; font-weight: 600; padding: 6px 8px; border-radius: 8px; }
-.cloche-tout-lu:hover { background: var(--accent-doux); }
-.cloche-groupe { font-family: var(--police-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--texte-discret); }
-.cloche-item { border-bottom: 1px solid var(--bordure); }
-.cloche-item:hover, body.dark .cloche-item:hover { background-color: var(--carte-2); }
-.cloche-item.non-lu, body.dark .cloche-item.non-lu { background-color: var(--accent-doux); border-left: none; box-shadow: inset 3px 0 0 var(--accent); }
+.cloche-retour:hover { background: var(--relief); }
+.cloche-tout-lu { background: transparent; color: var(--accent-texte); border: none; font-size: 15px; font-weight: 600; padding: 6px 8px; border-radius: 8px; }
+.cloche-tout-lu:hover { background: var(--relief); }
+.cloche-groupe { font-family: var(--police-principale); font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--texte-discret); }
+.cloche-item { border-bottom: 1px solid var(--filet); }
+.cloche-item:hover, body.dark .cloche-item:hover { background-color: var(--relief); }
+.cloche-item.non-lu, body.dark .cloche-item.non-lu { background-color: transparent; border-left: none; box-shadow: inset 3px 0 0 var(--accent); }
 .cloche-item-icone {
     display: grid; place-items: center; width: 36px; height: 36px; flex: none;
-    border-radius: 10px; background: var(--carte-2); color: var(--texte-clair); font-size: 20px;
+    border-radius: 10px; background: var(--relief); color: var(--accent-texte); font-size: 20px;
 }
-.cloche-item-titre { font-weight: 600; }
+.cloche-item-titre { font-weight: 500; }
 .cloche-item-date { font-style: normal; color: var(--texte-discret); }
 .cloche-vide-icone { color: var(--texte-discret); font-size: 32px; }
-.toast-notif { background: var(--carte); color: var(--texte); border: 1px solid var(--bordure-forte); box-shadow: var(--ombre-forte); }
+.toast-notif { background: var(--carte); color: var(--texte); border: 1px solid var(--filet-fort); box-shadow: var(--ombre-forte); }
 
-/* ---------- Listes en carte (page « Plus », réglages…) ---------- */
-.groupe-liste { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-carte); overflow: hidden; }
+/* ---------- Listes en carte (page « Plus », paramètres…) ---------- */
+.groupe-liste { background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-groupe); overflow: hidden; }
 .ligne-liste {
-    display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px;
-    background: none; border: none; border-bottom: 1px solid var(--bordure);
-    color: var(--texte); font-size: 17px; text-align: left; text-decoration: none; cursor: pointer;
+    display: flex; align-items: center; gap: 11.5px; width: 100%; min-height: 48px; padding: 0 18px;
+    background: none; border: none; border-bottom: 1px solid var(--filet);
+    color: var(--texte); font-size: 15px; line-height: 22px; text-align: left; text-decoration: none; cursor: pointer;
 }
 .ligne-liste:last-child { border-bottom: none; }
-.ligne-liste:hover { background: var(--carte-2); text-decoration: none; }
-.ligne-liste > .ico:first-child { font-size: 22px; color: var(--texte-clair); }
+.ligne-liste:hover { background: var(--relief); text-decoration: none; }
+.ligne-liste > .ico:first-child { font-size: 21px; flex: none; color: var(--texte-clair); }
 .ligne-texte { flex: 1; min-width: 0; }
-.ligne-meta { color: var(--texte-discret); font-size: 15px; }
-.ligne-fleche { color: var(--texte-discret); font-size: 20px; }
-
-/* ---------- Page « Plus » ---------- */
-.plus-page .titre-page { margin-top: 0; }
-.plus-profil {
-    display: flex; align-items: center; gap: 16px; padding: 18px;
-    background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-carte);
-    color: var(--texte); text-decoration: none;
-}
-.plus-profil:hover { background: var(--carte-2); text-decoration: none; }
-.plus-profil-avatar { flex: none; line-height: 0; }
-.plus-profil-avatar .avatar-grand { width: 56px; height: 56px; font-size: 24px; }
-.plus-profil-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.plus-profil-nom { font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.plus-profil-sous { font-size: 15px; color: var(--texte-clair); }
-.plus-visiteur { padding: 20px; background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon-carte); }
-.plus-visiteur-titre { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
-.plus-visiteur-texte { margin: 0 0 16px; color: var(--texte-clair); font-size: 15px; }
-.plus-visiteur-boutons { display: flex; flex-direction: column; gap: 10px; }
-.plus-groupe { margin-top: 28px; }
-.plus-groupe-titre { margin: 0 0 10px; padding: 0 2px; font-size: 12px; }
+.ligne-meta { color: var(--texte-clair); font-size: 15px; }
+.ligne-fleche { color: var(--texte-discret); font-size: 18px; }
+.ligne-liste.ligne-danger, .ligne-liste.ligne-danger > .ico:first-child { color: var(--danger); }
 
 /* ---------- Mouvement réduit ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -449,32 +505,29 @@ body.dark #header {
 
 /* ---------- Panneau d'aide (chatbot) ---------- */
 .chatbot-panneau, body.dark .chatbot-panneau {
-    background: var(--carte); border: 1px solid var(--bordure);
+    background: var(--carte); border: 1px solid var(--filet);
     border-radius: var(--rayon-carte); box-shadow: var(--ombre-forte); z-index: 1400;
 }
-.chatbot-entete {
-    background: var(--carte); color: var(--texte); border-bottom: 1px solid var(--bordure);
-}
-.chatbot-titre { font-size: 16px; font-weight: 600; }
+.chatbot-entete { background: var(--carte); color: var(--texte); border-bottom: 1px solid var(--filet); }
+.chatbot-titre { font-size: 16px; font-weight: 500; }
 .chatbot-fermer {
     display: inline-flex; align-items: center; justify-content: center;
     width: 36px; height: 36px; padding: 0; color: var(--texte-clair); font-size: 20px; border-radius: 50%;
 }
-.chatbot-fermer:hover { background: var(--carte-2); color: var(--texte); }
+.chatbot-fermer:hover { background: var(--relief); color: var(--texte); }
 .chatbot-messages, body.dark .chatbot-messages { background: var(--fond); }
 .chatbot-message.bot, body.dark .chatbot-message.bot {
-    background: var(--carte); color: var(--texte); border: 1px solid var(--bordure); box-shadow: none;
+    background: var(--carte); color: var(--texte); border: 1px solid var(--filet); box-shadow: none;
 }
 .chatbot-message.user { background: var(--accent); color: var(--sur-accent); }
-.chatbot-suggestions, body.dark .chatbot-suggestions { background: var(--fond); border-top: 1px solid var(--bordure); }
+.chatbot-suggestions, body.dark .chatbot-suggestions { background: var(--fond); border-top: 1px solid var(--filet); }
 .chatbot-suggestion, body.dark .chatbot-suggestion {
-    background: var(--carte); color: var(--texte-clair); border: 1px solid var(--bordure-forte);
-    font-weight: 500;
+    background: var(--carte); color: var(--texte-clair); border: 1px solid var(--filet-fort); font-weight: 400;
 }
-.chatbot-suggestion:hover { background: var(--accent-doux); color: var(--accent); border-color: var(--accent); }
-.chatbot-saisie, body.dark .chatbot-saisie { background: var(--carte); border-top: 1px solid var(--bordure); }
+.chatbot-suggestion:hover { background: var(--relief); color: var(--accent-texte); border-color: var(--accent); }
+.chatbot-saisie, body.dark .chatbot-saisie { background: var(--carte); border-top: 1px solid var(--filet); }
 #chatbot-input, body.dark #chatbot-input {
-    background: var(--fond); color: var(--texte); border: 1px solid var(--bordure-forte);
+    background: var(--fond); color: var(--texte); border: 1px solid var(--filet-fort);
     border-radius: var(--rayon-champ); min-width: 0;
 }
 #chatbot-input:focus, body.dark #chatbot-input:focus { border-color: var(--accent); outline: 2px solid var(--accent-doux); }
@@ -489,3 +542,18 @@ body.dark #header {
     }
     .chatbot-saisie { padding-right: 16px; }
 }
+
+/* ---------- Écran de chargement ---------- */
+#chargement-overlay {
+    position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center;
+    background: var(--fond); transition: opacity 0.35s ease;
+}
+#chargement-overlay.chargement-fin { opacity: 0; pointer-events: none; }
+body.dark #chargement-overlay { background: var(--fond); }
+.chargement-contenu { text-align: center; }
+.chargement-logo { margin-bottom: 16px; animation: none; }
+.chargement-logo .logo-marque { width: 56px; height: 56px; border-radius: 16px; font-size: 30px; margin: 0 auto; }
+.chargement-texte { font-size: 20px; font-weight: 500; letter-spacing: 0; color: var(--texte); }
+.chargement-barre { width: 120px; height: 3px; margin: 20px auto 0; border-radius: 2px; background: var(--piste); overflow: hidden; }
+.chargement-barre-remplie { height: 100%; width: 40%; border-radius: 2px; background: var(--accent); animation: chargement-glisse 1.1s ease-in-out infinite; }
+@keyframes chargement-glisse { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }

@@ -13,8 +13,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const btnTheme = document.getElementById("param-theme");
     if (btnTheme) {
         btnTheme.addEventListener("click", function () {
-            const btnHeader = document.getElementById("btn-theme");
-            if (btnHeader) btnHeader.click();
+            if (typeof window.definirTheme !== "function") return;
+            window.definirTheme(window.themeChoisi() === "clair" ? "sombre" : "clair");
         });
     }
 

@@ -5,15 +5,17 @@
     <meta charset="UTF-8">
     <title>Dictionnaire technique — Étudiants IT</title>
     <meta name="description" content="Dictionnaire technique pour les étudiants en informatique.">
-    <meta name="viewport" content=" width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/icones.css">
     <link rel="stylesheet" href="css/design.css">
+    <link rel="stylesheet" href="css/ecrans.css">
     <link rel="stylesheet" href="css/partage.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 
 <body>
+    <script>try{var t=localStorage.getItem("theme");if(t!=="clair"&&!(t==="auto"&&window.matchMedia("(prefers-color-scheme: light)").matches))document.body.classList.add("dark")}catch(e){document.body.classList.add("dark")}</script>
 
     <header id="header">
         <div class="header-contenu">
@@ -22,9 +24,7 @@
                 <span class="logo-texte">Étudiants <b>IT</b></span>
             </a>
             <nav class="nav-principale" aria-label="Navigation principale"></nav>
-            <div class="header-outils">
-                <button type="button" id="btn-theme" class="btn-theme" aria-label="Changer de thème"></button>
-            </div>
+            <div class="header-outils"></div>
         </div>
     </header>
 
@@ -66,16 +66,6 @@
 
     </main>
 
-  <footer id="footer">
-        <div class="footer-contenu">
-            <p class="footer-droits">© 2026 Étudiants IT</p>
-            <nav class="footer-liens" aria-label="Pied de page">
-                <a href="cours.html">Cours</a>
-                <a href="dictionnaire.html">Dictionnaire</a>
-                <a href="mentions.html">Mentions légales</a>
-            </nav>
-        </div>
-    </footer>
 <script src="js/avatar-utils.js"></script>
      <script src="js/config.js"></script>       <!-- ← NOUVEAU -->
     <script src="js/chargement.js"></script>
@@ -89,7 +79,6 @@
     <script src="js/chatbot.js"></script>
     <script src="js/push.js"></script>
 <script src="js/notif-banniere.js"></script>
-<script src="js/invitation.js"></script>
 <script src="js/installation.js"></script>
 </body>
 

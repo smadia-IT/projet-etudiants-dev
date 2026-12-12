@@ -1,2 +1,0 @@
-Police Inter (c) 2016-2023 The Inter Project Authors (https://github.com/rsms/inter).
-Licence : SIL Open Font License 1.1 (https://openfontlicense.org). Fichiers réduits aux caractères latins.

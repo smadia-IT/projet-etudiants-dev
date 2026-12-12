@@ -16,8 +16,14 @@
         lien.href = href;
         lien.className = "app-nav-item" + (actif ? " actif" : "");
         if (actif) lien.setAttribute("aria-current", "page");
-        lien.appendChild(N.creerIcone(icone, "app-nav-icone"));
+
+        const pastille = document.createElement("span");
+        pastille.className = "app-nav-pastille";
+        pastille.appendChild(N.creerIcone(icone, "app-nav-icone"));
+        lien.appendChild(pastille);
+
         const texte = document.createElement("span");
+        texte.className = "app-nav-texte";
         texte.textContent = label;
         lien.appendChild(texte);
         return lien;
@@ -31,7 +37,7 @@
         N.principal.forEach(function (o) {
             nav.appendChild(creerOnglet(o.href, o.icone, o.label, o.href === N.pageActive));
         });
-        nav.appendChild(creerOnglet("plus.html", "menu", "Plus", N.dansPlus));
+        nav.appendChild(creerOnglet("plus.html", "grille", "Plus", N.dansPlus));
 
         document.body.appendChild(nav);
     }
@@ -39,7 +45,7 @@
     // ----- Pastille de messages non lus sur l'onglet Messages -----
     async function majBadgeMessages() {
         const token = localStorage.getItem("token");
-        const onglet = document.querySelector('.app-nav-bas a[href="messages.html"]');
+        const onglet = document.querySelector('.app-nav-bas a[href="messages.html"] .app-nav-pastille');
         if (!token || !onglet || typeof API_URL === "undefined") return;
 
         try {

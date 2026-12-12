@@ -20,11 +20,32 @@
     try { user = JSON.parse(localStorage.getItem("user") || "null"); } catch (e) { user = null; }
     const connecte = !!(user && localStorage.getItem("token"));
 
+    function lireListe(cle) {
+        try {
+            const v = JSON.parse(localStorage.getItem(cle) || "[]");
+            return Array.isArray(v) ? v : [];
+        } catch (e) { return []; }
+    }
+
     function el(balise, classe, texte) {
         const e = document.createElement(balise);
         if (classe) e.className = classe;
         if (texte !== undefined) e.textContent = texte;
         return e;
+    }
+
+    // Petite information à droite d'une ligne (« 1 mot », « 0 sur 16 »)
+    function infoLigne(type) {
+        if (type === "revision") {
+            const n = lireListe("motsAReviser").length;
+            return n + " mot" + (n > 1 ? "s" : "");
+        }
+        if (type === "badges") {
+            const n = lireListe("badgesDebloques").length;
+            const total = (typeof BADGES !== "undefined" && BADGES.length) ? BADGES.length : null;
+            return total ? n + " sur " + total : String(n);
+        }
+        return "";
     }
 
     // ----- Carte du haut : profil ou invitation à se connecter -----
@@ -36,13 +57,13 @@
 
             const avatar = el("span", "plus-profil-avatar");
             if (typeof genererAvatarHTML === "function") {
-                avatar.innerHTML = genererAvatarHTML(user, "grand");
+                avatar.innerHTML = genererAvatarHTML(user, "moyen");
             } else {
                 avatar.textContent = nom.charAt(0).toUpperCase();
             }
             const texte = el("span", "plus-profil-texte");
             texte.appendChild(el("span", "plus-profil-nom", nom));
-            texte.appendChild(el("span", "plus-profil-sous", "Voir mon profil"));
+            texte.appendChild(el("span", "plus-profil-sous", user.email || "Voir mon profil"));
 
             carte.appendChild(avatar);
             carte.appendChild(texte);
@@ -70,6 +91,10 @@
         if (lien.partage) a.setAttribute("data-partage", "");
         a.appendChild(N.creerIcone(lien.icone));
         a.appendChild(el("span", "ligne-texte", lien.label));
+        if (lien.meta) {
+            const info = infoLigne(lien.meta);
+            if (info) a.appendChild(el("span", "ligne-meta", info));
+        }
         a.appendChild(N.creerIcone("droite", "ligne-fleche"));
         return a;
     }
@@ -78,11 +103,10 @@
 
     N.groupes.forEach(function (groupe) {
         const section = el("section", "plus-groupe");
-        section.appendChild(el("h2", "etiquette plus-groupe-titre", groupe.titre));
+        section.appendChild(el("h2", "titre-section", groupe.titre));
         const liste = el("div", "groupe-liste");
         groupe.liens.forEach(function (lien) {
-            // « Mon profil » est déjà dans la carte du haut (et un visiteur n'a pas de profil)
-            if (lien.href === "profil.html") return;
+            if (lien.pcSeulement) return;
             liste.appendChild(ligne(lien));
         });
         if (liste.children.length) {
@@ -91,7 +115,7 @@
         }
     });
 
-    // Aide : ouvre le petit assistant d'aide (sur téléphone, sa bulle flottante est cachée)
+    // Aide : ouvre le petit assistant d'aide (sa bulle flottante n'existe plus)
     const sectionAide = el("section", "plus-groupe");
     const listeAide = el("div", "groupe-liste");
     const boutonAide = el("button", "ligne-liste");

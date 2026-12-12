@@ -1,4 +1,4 @@
-const CACHE_PAGES = "etudiants-it-v15";
+const CACHE_PAGES = "etudiants-it-v16";
 const CACHE_API = "etudiants-it-api-v1";
 
 const API_ORIGINE = "https://projet-etudiants-it-backend.onrender.com";
@@ -10,13 +10,13 @@ const FICHIERS_ESSENTIELS = [
     "/", "/index.html", "/dictionnaire.html", "/revision.html", "/quiz.html",
     "/documents.html", "/messages.html", "/amis.html", "/chat.html",
     "/forum.html", "/profil.html", "/offline.html","/maintenance.html",
-    "/css/style.css", "/css/icones.css", "/css/design.css", "/fonts/Inter-Regular.woff", "/fonts/Inter-SemiBold.woff", "/fonts/Inter-Bold.woff", "/img/favicon.svg", "/plus.html", "/js/plus.js", "/js/navigation.js", "/css/signalement.css", "/js/signalement.js",
+    "/css/style.css", "/css/icones.css", "/css/design.css", "/css/ecrans.css", "/fonts/InstrumentSans.woff", "/fonts/Newsreader-Regular.woff", "/fonts/Newsreader-Italic.woff", "/img/favicon.svg", "/plus.html", "/js/plus.js", "/js/navigation.js", "/css/signalement.css", "/js/signalement.js",
     "/css/partage.css", "/js/partage.js", "/img/qr-etudiants-it.svg",
     "/cours.html", "/css/cours.css", "/js/cours.js", "/data/cours/index.json", "/data/cours/bases.json", "/data/cours/systemes.json", "/data/cours/algorithmique.json",
     "/data/cours/programmation.json", "/data/cours/reseau.json", "/data/cours/bases-de-donnees.json", "/data/cours/web.json", "/data/cours/cybersecurite.json", "/data/cours/ia.json",
-    "/js/config.js","/js/installation.js","/js/invitation.js","/js/app-nav.js", "/js/chargement.js", "/js/theme.js",
+    "/js/config.js","/js/installation.js","/js/app-nav.js", "/js/chargement.js", "/js/theme.js",
     "/js/header-auth.js", "/js/avatar-utils.js", "/js/push.js", "/js/chatbot.js",
-    "/js/accueil.js", "/js/accueil-dynamique.js", "/js/badges.js", "/js/badges-data.js",
+    "/js/accueil.js", "/js/badges.js", "/js/badges-data.js",
     "/js/revision-data.js", "/js/revision.js", "/js/dictionnaire.js", "/js/quiz.js",
     "/js/sons.js", "/js/documents.js","/parametres.html", "/js/parametres.js", "/js/chat.js", "/js/hors-ligne.js",
     "/js/messages.js", "/js/messages-mobile.js", "/js/notif-sonore.js",
