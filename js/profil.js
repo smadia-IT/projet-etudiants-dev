@@ -6,6 +6,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const token = localStorage.getItem("token");
     const user = JSON.parse(localStorage.getItem("user") || "null");
 
+    // Visiteur : on ne montre pas un profil vide
+    if (!token || !user) {
+        const contenu = document.getElementById("profil-contenu");
+        const visiteur = document.getElementById("profil-visiteur");
+        if (contenu) contenu.classList.add("cache");
+        if (visiteur) visiteur.classList.remove("cache");
+    }
+
+    const statut = document.getElementById("profil-statut");
+    function afficherStatut(texte, erreur) {
+        if (!statut) return;
+        statut.textContent = texte;
+        statut.classList.toggle("erreur", !!erreur);
+    }
+
     const profilAvatar = document.getElementById("profil-avatar");
     const profilNom = document.getElementById("profil-nom");
     const profilEmail = document.getElementById("profil-email");
@@ -48,12 +63,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function afficherAvatar(avatarUrl, fallbackText) {
         if (!profilAvatar) return;
+        profilAvatar.textContent = "";
 
-        if (avatarUrl) {
-            profilAvatar.innerHTML = `<img src="${avatarUrl}" alt="Photo de profil">`;
+        const adresse = avatarUrl && typeof urlAvatarSure === "function" ? urlAvatarSure(avatarUrl) : avatarUrl;
+        if (adresse) {
+            const image = document.createElement("img");
+            image.src = adresse;
+            image.alt = "Photo de profil";
+            profilAvatar.appendChild(image);
         } else {
-            const initiale = (fallbackText || "?").charAt(0).toUpperCase();
-            profilAvatar.innerHTML = `<span>${initiale}</span>`;
+            const initiale = document.createElement("span");
+            initiale.textContent = (fallbackText || "?").charAt(0).toUpperCase();
+            profilAvatar.appendChild(initiale);
         }
     }
 
@@ -76,17 +97,22 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!inputAvatar.files[0]) return;
 
             if (inputAvatar.files[0].size > 5 * 1024 * 1024) {
-                alert("❌ L'image est trop lourde (5 Mo maximum)");
+                afficherStatut("L'image est trop lourde (5 Mo maximum).", true);
                 return;
             }
 
             // Aperçu immédiat
             const reader = new FileReader();
             reader.onload = function (event) {
-                profilAvatar.innerHTML = `<img src="${event.target.result}" alt="Aperçu">`;
+                profilAvatar.textContent = "";
+                const apercu = document.createElement("img");
+                apercu.src = event.target.result;
+                apercu.alt = "Aperçu";
+                profilAvatar.appendChild(apercu);
             };
             reader.readAsDataURL(inputAvatar.files[0]);
 
+            afficherStatut("Envoi de la photo…", false);
             const formData = new FormData();
             formData.append("avatar", inputAvatar.files[0]);
 
@@ -105,10 +131,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 localStorage.setItem("user", JSON.stringify(userMaj));
 
                 afficherAvatar(data.avatar_url, userMaj.prenom || userMaj.username);
-                alert("✅ Photo mise à jour !");
+                afficherStatut("Photo mise à jour.", false);
 
             } catch (erreur) {
-                alert("❌ " + erreur.message);
+                afficherStatut(erreur.message || "La photo n'a pas pu être envoyée.", true);
                 const userActuel = JSON.parse(localStorage.getItem("user") || "null");
                 if (userActuel) {
                     afficherAvatar(userActuel.avatar_url, userActuel.prenom || userActuel.username);
@@ -144,7 +170,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // STATS BADGES
     // ============================================
     const badgesDebloques = JSON.parse(localStorage.getItem("badgesDebloques") || "[]");
-    const totalBadges = (typeof BADGES !== "undefined") ? BADGES.length : 12;
+    const totalBadges = (typeof BADGES !== "undefined") ? BADGES.length : 16;
 
     document.getElementById("stat-badges").textContent = badgesDebloques.length;
     document.getElementById("stat-badges-total").textContent = totalBadges;
@@ -153,41 +179,5 @@ document.addEventListener("DOMContentLoaded", function () {
         ? (badgesDebloques.length / totalBadges) * 100
         : 0;
     document.getElementById("barre-badges").style.width = pourcentage + "%";
-
-    // ============================================
-    // RÉINITIALISATION DES DONNÉES
-    // ============================================
-    const btnReset = document.getElementById("btn-reset");
-
-    btnReset.addEventListener("click", function () {
-        const confirmation1 = confirm(
-            "⚠️ ATTENTION ⚠️\n\n" +
-            "Tu vas effacer TOUTES tes données :\n" +
-            "- Scores et parties jouées\n" +
-            "- Badges débloqués\n" +
-            "- Favoris\n" +
-            "- Mots en révision\n\n" +
-            "Cette action est IRRÉVERSIBLE.\n\n" +
-            "Es-tu sûr ?"
-        );
-        if (!confirmation1) return;
-
-        const confirmation2 = confirm(
-            "🔴 DERNIÈRE CONFIRMATION 🔴\n\n" +
-            "Toutes tes données seront perdues.\n" +
-            "Confirmer la suppression ?"
-        );
-        if (!confirmation2) return;
-
-        localStorage.removeItem("partiesJouees");
-        localStorage.removeItem("meilleurScore");
-        localStorage.removeItem("meilleurStreak");
-        localStorage.removeItem("motsFavoris");
-        localStorage.removeItem("motsAReviser");
-        localStorage.removeItem("badgesDebloques");
-
-        alert("✅ Tes données ont été réinitialisées.");
-        location.reload();
-    });
 
 });

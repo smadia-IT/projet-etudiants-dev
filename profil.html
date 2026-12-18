@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/icones.css">
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/ecrans.css">
+    <link rel="stylesheet" href="css/profil.css">
     <link rel="stylesheet" href="css/partage.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
        <link rel="manifest" href="/manifest.json">
@@ -34,98 +35,87 @@
         </div>
     </header>
 
-    <main class="conteneur">
+    <main class="conteneur profil-page">
 
-        <!-- ===== EN-TÊTE PROFIL (avatar + nom) ===== -->
-        <section class="profil-entete">
-            <div class="profil-avatar-container">
-                <div id="profil-avatar" class="profil-avatar">
-                    <!-- Initiale affichée par JS, ou image si avatar_url existe -->
-                </div>
-                <label for="avatar-input" class="btn-changer-avatar" title="Changer ma photo">
-                    📷
-                </label>
-                <form id="form-avatar" enctype="multipart/form-data" style="display:none;">
-                <input type="file" id="avatar-input" name="avatar" accept="image/*">
-                </form>
-            </div>
-            <h1 class="profil-nom" id="profil-nom">Mon profil</h1>
-            <p class="profil-email" id="profil-email"></p>
+        <h1 class="titre-page titre-page-pc">Profil</h1>
+
+        <!-- Visiteur non connecté -->
+        <section id="profil-visiteur" class="etat-vide cache">
+            <div class="etat-vide-icone"><i class="ico ico-utilisateur" aria-hidden="true"></i></div>
+            <h2 class="etat-vide-titre">Connecte-toi pour voir ton profil</h2>
+            <p class="etat-vide-texte">Tes statistiques, tes badges et ta photo sont liés à ton compte.</p>
+            <a href="auth.html" class="btn-primaire">Se connecter</a>
+            <a href="auth.html?inscription=1" class="btn-secondaire profil-visiteur-lien">Créer mon compte</a>
         </section>
 
-        <h1 class="titre-page">👤 Mon profil</h1>
-        <p class="sous-titre-page">
-            Retrouve toutes tes statistiques sur Étudiants IT.
-        </p>
+        <div id="profil-contenu">
 
-        <!-- SECTION QUIZ -->
-        <section class="section-profil">
-            <h2 class="titre-section-profil">🎮 Quiz</h2>
-            <div class="grille-stats">
-                <div class="carte-stat">
-                    <div class="stat-icone">🎯</div>
-                    <div class="stat-valeur" id="stat-parties">0</div>
-                    <div class="stat-label">Parties jouées</div>
+            <!-- Avatar, nom, e-mail -->
+            <section class="profil-entete">
+                <div class="profil-avatar-container">
+                    <div id="profil-avatar" class="profil-avatar"></div>
+                    <label for="avatar-input" class="btn-changer-avatar" title="Changer ma photo">
+                        <i class="ico ico-camera" aria-hidden="true"></i>
+                        <span class="sr-only">Changer ma photo</span>
+                    </label>
+                    <form id="form-avatar" enctype="multipart/form-data" hidden>
+                        <input type="file" id="avatar-input" name="avatar" accept="image/*">
+                    </form>
                 </div>
-                <div class="carte-stat">
-                    <div class="stat-icone">🏆</div>
-                    <div class="stat-valeur" id="stat-meilleur-score">0</div>
-                    <div class="stat-label">Meilleur score</div>
-                </div>
-                <div class="carte-stat">
-                    <div class="stat-icone">🔥</div>
-                    <div class="stat-valeur" id="stat-meilleur-streak">0</div>
-                    <div class="stat-label">Meilleure série</div>
-                </div>
-            </div>
-        </section>
+                <h2 class="profil-nom" id="profil-nom">Mon profil</h2>
+                <p class="profil-email" id="profil-email"></p>
+                <p class="profil-statut" id="profil-statut" role="status" aria-live="polite"></p>
+            </section>
 
-        <!-- SECTION DICTIONNAIRE -->
-        <section class="section-profil">
-            <h2 class="titre-section-profil">📖 Dictionnaire</h2>
-            <div class="grille-stats">
-                <div class="carte-stat">
-                    <div class="stat-icone">⭐</div>
-                    <div class="stat-valeur" id="stat-favoris">0</div>
-                    <div class="stat-label">Favoris</div>
+            <!-- Statistiques -->
+            <section class="profil-stats" aria-label="Mes statistiques">
+                <div class="profil-bloc">
+                    <h2 class="profil-bloc-titre">Quiz</h2>
+                    <div class="profil-trio">
+                        <div>
+                            <p class="chiffre-grand" id="stat-parties">0</p>
+                            <p class="chiffre-legende">Parties jouées</p>
+                        </div>
+                        <div>
+                            <p class="chiffre-grand" id="stat-meilleur-score">0</p>
+                            <p class="chiffre-legende">Meilleur score</p>
+                        </div>
+                        <div>
+                            <p class="chiffre-grand" id="stat-meilleur-streak">0</p>
+                            <p class="chiffre-legende">Meilleure série</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="carte-stat">
-                    <div class="stat-icone">📚</div>
-                    <div class="stat-valeur" id="stat-revision">0</div>
-                    <div class="stat-label">Mots en révision</div>
+                <div class="profil-bloc">
+                    <h2 class="profil-bloc-titre">Dictionnaire</h2>
+                    <div class="profil-trio">
+                        <div>
+                            <p class="chiffre-grand" id="stat-favoris">0</p>
+                            <p class="chiffre-legende">Favoris</p>
+                        </div>
+                        <div>
+                            <p class="chiffre-grand" id="stat-revision">0</p>
+                            <p class="chiffre-legende">En révision</p>
+                        </div>
+                        <div>
+                            <p class="chiffre-grand" id="stat-maitrises">0</p>
+                            <p class="chiffre-legende">Maîtrisés</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="carte-stat">
-                    <div class="stat-icone">✅</div>
-                    <div class="stat-valeur" id="stat-maitrises">0</div>
-                    <div class="stat-label">Mots maîtrisés</div>
-                </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- SECTION BADGES -->
-        <section class="section-profil">
-            <h2 class="titre-section-profil">🏆 Badges</h2>
-            <div class="carte-badges-profil">
-                <div class="badges-valeur">
-                    <span id="stat-badges">0</span> / <span id="stat-badges-total">12</span>
+            <!-- Badges -->
+            <section class="profil-badges" aria-label="Mes badges">
+                <div class="profil-badges-ligne">
+                    <h2 class="profil-badges-titre">Badges</h2>
+                    <p class="profil-badges-valeur"><span id="stat-badges">0</span> sur <span id="stat-badges-total">16</span></p>
                 </div>
-                <div class="badges-barre">
-                    <div class="badges-barre-remplie" id="barre-badges"></div>
-                </div>
-                <a href="badges.html" class="btn-secondaire">Voir tous les badges →</a>
-            </div>
-        </section>
-             
+                <div class="barre-fine"><span id="barre-badges"></span></div>
+                <a href="badges.html" class="profil-badges-lien">Voir tous les badges</a>
+            </section>
 
-        <!-- SECTION DANGER -->
-              <section class="section-profil section-danger" id="zone-danger">
-            <h2 class="titre-section-profil">⚠️ Zone de danger</h2>
-            <p class="texte-danger">
-                Réinitialiser tes données effacera <strong>toutes</strong> tes statistiques :
-                scores, badges, favoris, mots en révision...
-            </p>
-            <button id="btn-reset" class="btn-danger">🗑️ Réinitialiser mes données</button>
-        </section>
+        </div>
 
     </main>
 

@@ -1,29 +1,29 @@
 // ============================================
 // PAGE SUJET (détail du forum)
+// Le texte venant du serveur est inséré avec textContent (jamais en HTML).
 // ============================================
 
+document.addEventListener("DOMContentLoaded", function () {
 
-
-document.addEventListener("DOMContentLoaded", function() {
-    
     const token = localStorage.getItem("token");
-    const user = JSON.parse(localStorage.getItem("user") || "null");
-    
+    let user = null;
+    try { user = JSON.parse(localStorage.getItem("user") || "null"); } catch (e) { user = null; }
+
     // ===== RÉCUPÉRER L'ID DU SUJET =====
     const params = new URLSearchParams(window.location.search);
-    const postId = parseInt(params.get("id"));
-    
+    const postId = parseInt(params.get("id"), 10);
+
     if (!postId) {
         window.location.href = "forum.html";
         return;
     }
-    
+
     // ===== RÉFÉRENCES DOM =====
     const ecranChargement = document.getElementById("ecran-chargement");
     const ecranErreur = document.getElementById("ecran-erreur");
     const ecranSujet = document.getElementById("ecran-sujet");
     const erreurMessage = document.getElementById("erreur-message");
-    
+
     const sujetDomaine = document.getElementById("sujet-domaine");
     const sujetTitre = document.getElementById("sujet-titre");
     const sujetAvatar = document.getElementById("sujet-avatar");
@@ -31,238 +31,263 @@ document.addEventListener("DOMContentLoaded", function() {
     const sujetAuteur = document.getElementById("sujet-auteur");
     const sujetDate = document.getElementById("sujet-date");
     const sujetContenu = document.getElementById("sujet-contenu");
-    const btnSupprimerSujet = document.getElementById("btn-supprimer-sujet");
-    
+    const menuZoneSujet = document.getElementById("sujet-menu-zone");
+    const menuSujet = document.getElementById("sujet-menu");
+    const declencheurSujet = document.getElementById("sujet-menu-declencheur");
+
     const nbCommentaires = document.getElementById("nb-commentaires");
+    const libelleReponses = document.getElementById("libelle-reponses");
     const listeCommentaires = document.getElementById("liste-commentaires");
     const formCommentaire = document.getElementById("form-commentaire");
     const commentaireContenu = document.getElementById("commentaire-contenu");
+    const commentaireStatut = document.getElementById("commentaire-statut");
     const messageNonConnecte = document.getElementById("message-non-connecte");
-    
+
+    // ===== OUTILS =====
+    function el(balise, classe, texte) {
+        const e = document.createElement(balise);
+        if (classe) e.className = classe;
+        if (texte !== undefined && texte !== null) e.textContent = texte;
+        return e;
+    }
+
+    function icone(nom) {
+        const i = document.createElement("i");
+        i.className = "ico ico-" + nom;
+        i.setAttribute("aria-hidden", "true");
+        return i;
+    }
+
+    // L'avatar vient d'avatar-utils.js, qui protège déjà le texte
+    function avatar(u, taille) {
+        const modele = document.createElement("template");
+        modele.innerHTML = genererAvatarHTML(u, taille);
+        return modele.content.firstElementChild;
+    }
+
+    function dateLongue(texte, avecHeure) {
+        const options = { day: "numeric", month: avecHeure ? "short" : "long", year: "numeric" };
+        if (avecHeure) { options.hour = "2-digit"; options.minute = "2-digit"; }
+        return new Date(texte).toLocaleDateString("fr-FR", options);
+    }
+
+    function direCommentaire(texte, erreur) {
+        commentaireStatut.textContent = texte || "";
+        commentaireStatut.classList.toggle("erreur", !!erreur);
+    }
+
+    // ===== MENUS « ⋮ » =====
+    let menuOuvert = null;
+    function fermerMenu() {
+        if (!menuOuvert) return;
+        menuOuvert.menu.hidden = true;
+        menuOuvert.declencheur.setAttribute("aria-expanded", "false");
+        menuOuvert = null;
+    }
+    function basculerMenu(declencheur, menu) {
+        const etaitOuvert = menuOuvert && menuOuvert.menu === menu;
+        fermerMenu();
+        if (!etaitOuvert) {
+            menu.hidden = false;
+            declencheur.setAttribute("aria-expanded", "true");
+            menuOuvert = { menu: menu, declencheur: declencheur };
+        }
+    }
+    document.addEventListener("click", function (e) {
+        if (menuOuvert && !e.target.closest(".menu-zone")) fermerMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") fermerMenu();
+    });
+
+    function ligneMenu(nomIcone, libelle, danger, auClic) {
+        const b = el("button", "menu-pop-ligne" + (danger ? " danger" : ""));
+        b.type = "button";
+        b.setAttribute("role", "menuitem");
+        b.appendChild(icone(nomIcone));
+        b.appendChild(document.createTextNode(libelle));
+        b.addEventListener("click", function () { fermerMenu(); auClic(); });
+        return b;
+    }
+
     // ===== CHARGER LE SUJET =====
     async function chargerSujet() {
         try {
-            const reponse = await fetch(`${API_URL}/forum/posts/${postId}`);
+            const reponse = await fetch(API_URL + "/forum/posts/" + postId);
             const data = await reponse.json();
-            
             if (!data.success) throw new Error(data.error);
-            
             afficherSujet(data.data.post, data.data.commentaires);
         } catch (erreur) {
             ecranChargement.classList.add("cache");
             ecranErreur.classList.remove("cache");
-            erreurMessage.textContent = erreur.message;
+            if (erreur && erreur.message) erreurMessage.textContent = erreur.message;
         }
     }
-    
+
     // ===== AFFICHER LE SUJET =====
     function afficherSujet(post, commentaires) {
-        // Titre et domaine
-        sujetDomaine.textContent = post.domaine;
+        sujetDomaine.textContent = post.domaine || "";
+        sujetDomaine.hidden = !post.domaine;
         sujetTitre.textContent = post.titre;
-        
-        // Auteur
-        sujetAvatar.outerHTML = genererAvatarHTML(post, "grand");
+        document.title = post.titre + " – Étudiants IT";
+
+        sujetAvatar.replaceChildren(avatar(post, "moyen"));
         sujetAuteur.textContent = getNomComplet(post);
-        sujetAuteurLien.href = `profil-public.html?id=${post.user_id}`;
-        
-        // Date
-        const date = new Date(post.date);
-        sujetDate.textContent = date.toLocaleDateString("fr-FR", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-        });
-        
-        // Contenu
+        sujetAuteurLien.href = "profil-public.html?id=" + (parseInt(post.user_id, 10) || 0);
+        sujetDate.textContent = dateLongue(post.date, true);
         sujetContenu.textContent = post.contenu;
-        
-        // Bouton supprimer (si je suis l'auteur)
-        // Bouton supprimer (si je suis l'auteur) — écouteur ajouté une seule fois
+
+        // Menu du sujet : supprimer (auteur) ou signaler (autres, connectés)
+        menuSujet.replaceChildren();
         if (user && post.user_id === user.id) {
-            btnSupprimerSujet.classList.remove("cache");
-            if (!btnSupprimerSujet.dataset.ecoute) {
-                btnSupprimerSujet.addEventListener("click", supprimerSujet);
-                btnSupprimerSujet.dataset.ecoute = "1";
-            }
+            menuSujet.appendChild(ligneMenu("corbeille", "Supprimer le sujet", true, supprimerSujet));
+        } else if (user) {
+            menuSujet.appendChild(ligneMenu("drapeau", "Signaler ce sujet", false, function () { ouvrirSignalement("sujet", post.id); }));
         }
-        
-        // Bouton signaler (connecté, et pas l'auteur du sujet)
-        if (user && post.user_id !== user.id && !document.getElementById("btn-signaler-sujet")) {
-            const btnSignaler = document.createElement("button");
-            btnSignaler.id = "btn-signaler-sujet";
-            btnSignaler.className = "btn-signaler";
-            btnSignaler.textContent = "🚩 Signaler";
-            btnSignaler.addEventListener("click", () => ouvrirSignalement("sujet", post.id));
-            btnSupprimerSujet.insertAdjacentElement("afterend", btnSignaler);
+        menuZoneSujet.hidden = menuSujet.children.length === 0;
+        if (!declencheurSujet.dataset.ecoute) {
+            declencheurSujet.addEventListener("click", function (e) {
+                e.stopPropagation();
+                basculerMenu(declencheurSujet, menuSujet);
+            });
+            declencheurSujet.dataset.ecoute = "1";
         }
-        
-        // Commentaires
+
         afficherCommentaires(commentaires);
-        
-        // Formulaire de commentaire (si connecté)
+
         if (token && user) {
             formCommentaire.classList.remove("cache");
+            messageNonConnecte.classList.add("cache");
         } else {
             messageNonConnecte.classList.remove("cache");
+            formCommentaire.classList.add("cache");
         }
-        
-        // Afficher l'écran
+
         ecranChargement.classList.add("cache");
         ecranSujet.classList.remove("cache");
     }
-    
-    // ===== AFFICHER LES COMMENTAIRES =====
+
+    // ===== COMMENTAIRES =====
     function afficherCommentaires(commentaires) {
         nbCommentaires.textContent = commentaires.length;
-        
+        libelleReponses.textContent = commentaires.length === 1 ? "réponse" : "réponses";
+        listeCommentaires.replaceChildren();
+
         if (commentaires.length === 0) {
-            listeCommentaires.innerHTML = `
-                <div class="aucun-commentaire">
-                    Aucune réponse pour l'instant. Sois le premier à aider ! 💬
-                </div>
-            `;
+            listeCommentaires.appendChild(el("p", "com-vide", "Aucune réponse pour l’instant. Sois le premier à aider."));
             return;
         }
-        
-        listeCommentaires.innerHTML = "";
-        commentaires.forEach(com => {
-            listeCommentaires.appendChild(creerCarteCommentaire(com));
-        });
+        commentaires.forEach(function (com) { listeCommentaires.appendChild(creerLigneCommentaire(com)); });
     }
-    
-    // ===== CRÉER UNE CARTE DE COMMENTAIRE =====
-    function creerCarteCommentaire(com) {
-        const carte = document.createElement("div");
-        carte.className = "carte-commentaire";
-        
-        const initiale = com.username.charAt(0).toUpperCase();
-        const date = new Date(com.date);
-        const dateStr = date.toLocaleDateString("fr-FR", {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit"
-        });
-        
+
+    function creerLigneCommentaire(com) {
+        const ligne = el("article", "com-ligne");
+        const entete = el("div", "com-entete");
+
+        const auteur = el("a", "com-auteur");
+        auteur.href = "profil-public.html?id=" + (parseInt(com.user_id, 10) || 0);
+        auteur.appendChild(avatar(com, "petit"));
+        const texteAuteur = el("span", "com-auteur-texte");
+        texteAuteur.appendChild(el("span", "com-nom", getNomComplet(com)));
+        texteAuteur.appendChild(el("span", "com-date", dateLongue(com.date, true)));
+        auteur.appendChild(texteAuteur);
+        entete.appendChild(auteur);
+
         const peutSupprimer = user && com.user_id === user.id;
         const peutSignaler = user && com.user_id !== user.id;
-        
-        carte.innerHTML = `
-            <div class="commentaire-entete">
-                <a href="profil-public.html?id=${com.user_id}" class="commentaire-auteur">
-                    ${genererAvatarHTML(com, "petit")}
-                    <div>
-                        <div class="commentaire-auteur-nom">${escapeHtml(getNomComplet(com))}</div>
-                        <div class="commentaire-date">${dateStr}</div>
-                    </div>
-                </a>
-                ${peutSupprimer ? `<button class="btn-supprimer" data-id="${com.id}">🗑️</button>` : ""}
-                ${peutSignaler ? `<button class="btn-signaler btn-signaler-petit" title="Signaler ce commentaire" aria-label="Signaler ce commentaire">🚩</button>` : ""}
-            </div>
-            <div class="commentaire-contenu">${escapeHtml(com.contenu)}</div>
-        `;
-        
-        // Écouteur signaler
-        const btnSignalerCom = carte.querySelector(".btn-signaler");
-        if (btnSignalerCom) {
-            btnSignalerCom.addEventListener("click", () => ouvrirSignalement("commentaire", com.id));
+        if (peutSupprimer || peutSignaler) {
+            const zone = el("div", "menu-zone");
+            const declencheur = el("button", "btn-icone");
+            declencheur.type = "button";
+            declencheur.setAttribute("aria-label", "Plus d’actions sur cette réponse");
+            declencheur.setAttribute("aria-haspopup", "menu");
+            declencheur.setAttribute("aria-expanded", "false");
+            declencheur.appendChild(icone("points-verticaux"));
+            const menu = el("div", "menu-pop");
+            menu.setAttribute("role", "menu");
+            menu.hidden = true;
+            if (peutSupprimer) menu.appendChild(ligneMenu("corbeille", "Supprimer la réponse", true, function () { supprimerCommentaire(com.id); }));
+            if (peutSignaler) menu.appendChild(ligneMenu("drapeau", "Signaler cette réponse", false, function () { ouvrirSignalement("commentaire", com.id); }));
+            declencheur.addEventListener("click", function (e) {
+                e.stopPropagation();
+                basculerMenu(declencheur, menu);
+            });
+            zone.appendChild(declencheur);
+            zone.appendChild(menu);
+            entete.appendChild(zone);
         }
 
-        // Écouteur supprimer
-        const btnSuppr = carte.querySelector(".btn-supprimer");
-        if (btnSuppr) {
-            btnSuppr.addEventListener("click", () => supprimerCommentaire(com.id));
-        }
-        
-        return carte;
+        ligne.appendChild(entete);
+        ligne.appendChild(el("p", "com-texte", com.contenu));
+        return ligne;
     }
-    
+
     // ===== AJOUTER UN COMMENTAIRE =====
-    formCommentaire.addEventListener("submit", async function(e) {
+    formCommentaire.addEventListener("submit", async function (e) {
         e.preventDefault();
-        
+
         const contenu = commentaireContenu.value.trim();
-        if (!contenu) return;
-        
+        if (contenu.length < 2) { direCommentaire("Écris au moins 2 caractères.", true); return; }
+
         const btnSubmit = formCommentaire.querySelector('button[type="submit"]');
         btnSubmit.disabled = true;
-        btnSubmit.textContent = "⏳ Publication...";
-        
+        btnSubmit.textContent = "Publication…";
+        direCommentaire("", false);
+
         try {
-            const reponse = await fetch(`${API_URL}/forum/posts/${postId}/commentaires`, {
+            const reponse = await fetch(API_URL + "/forum/posts/" + postId + "/commentaires", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
+                    "Authorization": "Bearer " + token
                 },
-                body: JSON.stringify({ contenu })
+                body: JSON.stringify({ contenu: contenu })
             });
-            
             const data = await reponse.json();
             if (!data.success) throw new Error(data.error);
-            
-            // Vider le formulaire
+
             commentaireContenu.value = "";
-            
-            // Recharger les commentaires
             chargerSujet();
-            
         } catch (erreur) {
-            alert("Erreur : " + erreur.message);
+            direCommentaire("Impossible de publier : " + erreur.message, true);
         } finally {
             btnSubmit.disabled = false;
-            btnSubmit.textContent = "💬 Publier";
+            btnSubmit.textContent = "Répondre";
         }
     });
-    
+
     // ===== SUPPRIMER LE SUJET =====
     async function supprimerSujet() {
-        if (!confirm("Supprimer ce sujet et TOUS ses commentaires ?")) return;
-        
+        if (!confirm("Supprimer ce sujet et toutes ses réponses ?")) return;
         try {
-            const reponse = await fetch(`${API_URL}/forum/posts/${postId}`, {
+            const reponse = await fetch(API_URL + "/forum/posts/" + postId, {
                 method: "DELETE",
-                headers: { "Authorization": `Bearer ${token}` }
+                headers: { "Authorization": "Bearer " + token }
             });
             const data = await reponse.json();
             if (!data.success) throw new Error(data.error);
-            
-            alert("✅ Sujet supprimé");
             window.location.href = "forum.html";
         } catch (erreur) {
-            alert("Erreur : " + erreur.message);
+            direCommentaire("Impossible de supprimer le sujet : " + erreur.message, true);
         }
     }
-    
+
     // ===== SUPPRIMER UN COMMENTAIRE =====
     async function supprimerCommentaire(commentaireId) {
-        if (!confirm("Supprimer ce commentaire ?")) return;
-        
+        if (!confirm("Supprimer cette réponse ?")) return;
         try {
-            const reponse = await fetch(`${API_URL}/forum/commentaires/${commentaireId}`, {
+            const reponse = await fetch(API_URL + "/forum/commentaires/" + commentaireId, {
                 method: "DELETE",
-                headers: { "Authorization": `Bearer ${token}` }
+                headers: { "Authorization": "Bearer " + token }
             });
             const data = await reponse.json();
             if (!data.success) throw new Error(data.error);
-            
             chargerSujet();
         } catch (erreur) {
-            alert("Erreur : " + erreur.message);
+            direCommentaire("Impossible de supprimer la réponse : " + erreur.message, true);
         }
     }
-    
-    // ===== UTILITAIRE : ESCAPER HTML =====
-    function escapeHtml(text) {
-        const div = document.createElement("div");
-        div.textContent = text;
-        return div.innerHTML;
-    }
-    
+
     // ===== LANCEMENT =====
     chargerSujet();
 });

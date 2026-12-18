@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/ecrans.css">
     <link rel="stylesheet" href="css/partage.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/parametres.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
        <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/icon-192.png">
@@ -34,100 +36,82 @@
         </div>
     </header>
 
-    <main class="conteneur">
+    <main class="conteneur param-page">
 
-        <h1 class="titre-page">⚙️ Paramètres</h1>
-        <p class="sous-titre-page">Gère ton compte, tes notifications et l'application.</p>
+        <h1 class="titre-page-pc">Paramètres</h1>
 
-        <!-- COMPTE -->
-        <section class="section-profil">
-            <h2 class="titre-section-profil">👤 Mon compte</h2>
-            <div class="carte-notif-profil">
-                <p id="param-nom" class="texte-notif"></p>
-                <a href="profil.html" class="btn-secondaire">Voir mon profil</a>
-            </div>
-        </section>
+        <!-- Ligne profil (remplie par le script) -->
+        <div id="param-compte"></div>
+
+        <p id="param-statut" class="etat-message param-statut" role="status" aria-live="polite"></p>
 
         <!-- APPARENCE -->
-        <section class="section-profil">
-            <h2 class="titre-section-profil">🎨 Apparence</h2>
-            <div class="carte-notif-profil">
-                <p class="texte-notif">Choisis le thème clair ou sombre.</p>
-                <button id="param-theme" class="btn-primaire">🌙 Basculer le thème</button>
+        <h2 class="titre-section" id="titre-apparence">Apparence</h2>
+        <div class="param-segments" role="radiogroup" aria-labelledby="titre-apparence">
+            <button type="button" class="param-segment" role="radio" data-theme="sombre" aria-checked="false">
+                <i class="ico ico-lune" aria-hidden="true"></i>Sombre
+            </button>
+            <button type="button" class="param-segment" role="radio" data-theme="clair" aria-checked="false">
+                <i class="ico ico-soleil" aria-hidden="true"></i>Clair
+            </button>
+            <button type="button" class="param-segment" role="radio" data-theme="auto" aria-checked="false">
+                <i class="ico ico-appareil" aria-hidden="true"></i>Auto
+            </button>
+        </div>
+
+        <!-- NOTIFICATIONS (connecté seulement) -->
+        <div id="param-bloc-notifs" class="cache">
+            <h2 class="titre-section" id="notifications">Notifications</h2>
+            <div class="groupe-liste">
+                <div class="ligne-liste param-ligne-fixe">
+                    <i class="ico ico-cloche" aria-hidden="true"></i>
+                    <span class="ligne-texte param-deux-lignes">
+                        <span class="param-titre-ligne" id="notifs-titre">Sur ce téléphone</span>
+                        <span class="param-sous-ligne" id="notifs-sous">Désactivées</span>
+                    </span>
+                    <button type="button" id="btn-notifs-action" class="param-lien-action cache">Activer</button>
+                </div>
             </div>
-        </section>
+        </div>
 
-                <!-- NOTIFICATIONS -->
-        <section class="section-profil" id="notifications">
-            <h2 class="titre-section-profil">🔔 Notifications</h2>
-            <div class="carte-notif-profil">
-                <p class="texte-notif">
-                    Reçois une notification sur ton téléphone ou ton ordinateur
-                    quand quelqu'un t'envoie un message, une demande d'ami ou répond à un sujet.
-                </p>
-                <button id="btn-activer-notifs" class="btn-primaire">
-                    🔔 Activer les notifications
-                </button>
-                <button id="btn-desactiver-notifs" class="btn-secondaire cache">
-                    🔕 Désactiver les notifications
-                </button>
-                <p id="statut-notifs" class="statut-notifs"></p>
-            </div>
-        </section>
+        <!-- APPLICATION -->
+        <h2 class="titre-section" id="application">Application</h2>
+        <div class="groupe-liste">
+            <button type="button" id="param-installer" class="ligne-liste cache">
+                <i class="ico ico-appareil" aria-hidden="true"></i>
+                <span class="ligne-texte">Installer l’application</span>
+                <i class="ico ico-droite ligne-fleche" aria-hidden="true"></i>
+            </button>
+            <a href="mentions.html" class="ligne-liste">
+                <i class="ico ico-parchemin" aria-hidden="true"></i>
+                <span class="ligne-texte">Mentions légales</span>
+                <i class="ico ico-droite ligne-fleche" aria-hidden="true"></i>
+            </a>
+            <button type="button" id="param-aide" class="ligne-liste">
+                <i class="ico ico-aide" aria-hidden="true"></i>
+                <span class="ligne-texte">Aide et questions</span>
+                <i class="ico ico-droite ligne-fleche" aria-hidden="true"></i>
+            </button>
+        </div>
 
-        <!-- CONFIDENTIALITÉ -->
-        <section class="section-profil">
-            <h2 class="titre-section-profil">🔒 Confidentialité</h2>
-            <div class="carte-notif-profil">
-                <p class="texte-notif">
-                    Tes données restent sur ton appareil et dans ton compte. Tu peux les effacer à tout moment.
-                </p>
-                <a href="profil.html#zone-danger" class="btn-secondaire">Réinitialiser mes données</a>
-                <a href="mentions.html" class="btn-secondaire">📜 Lire les mentions légales</a>
-            </div>
-        </section>
-<!-- APPLICATION -->
-<section class="section-profil" id="application">
-    <h2 class="titre-section-profil">📲 Application</h2>
-    <div class="carte-notif-profil">
-        <p id="param-install-texte" class="texte-notif">
-            Étudiants IT s'utilise comme une vraie appli, en plein écran.
-        </p>
-        <button id="param-installer" class="btn-primaire cache">📲 Installer l'application</button>
-        <p id="param-install-aide" class="texte-notif cache"></p>
-
-        <a id="btn-android" href="telechargements/etudiants-it.apk" class="btn-primaire" download>🤖 Télécharger l'appli Android</a>
-
-        <details id="guide-iphone" style="margin-top:16px;">
-            <summary><strong>🍎 Sur iPhone</strong></summary>
-            <ol>
-                <li>Ouvre ce site dans <strong>Safari</strong> (pas Chrome).</li>
-                <li>Touche le bouton Partager ⬆️ en bas de l'écran.</li>
-                <li>Fais défiler et touche <strong>« Sur l'écran d'accueil »</strong>.</li>
-                <li>Touche <strong>« Ajouter »</strong> en haut à droite.</li>
-            </ol>
-        </details>
-    </div>
-</section>
-<script>
-    // Le fichier .apk ne fonctionne que sur Android
-    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
-        document.getElementById("btn-android").style.display = "none";
-    }
-</script>
-
-        <!-- DÉCONNEXION -->
-                <section class="section-profil section-danger">
-            <h2 class="titre-section-profil">🚪 Session</h2>
-            <button id="param-deconnexion" class="btn-danger">Se déconnecter</button>
-            <p class="texte-notif" style="margin-top:16px;">
-                Tu peux aussi supprimer définitivement ton compte et toutes tes données.
-            </p>
-            <button id="param-supprimer-compte" class="btn-secondaire">🗑️ Supprimer mon compte</button>
-        </section>
+        <!-- DONNÉES ET SESSION -->
+        <h2 class="titre-section">Données et session</h2>
+        <div class="groupe-liste">
+            <button type="button" id="param-deconnexion" class="ligne-liste cache">
+                <i class="ico ico-sortir" aria-hidden="true"></i>
+                <span class="ligne-texte">Se déconnecter</span>
+            </button>
+            <button type="button" id="param-reinitialiser" class="ligne-liste ligne-danger">
+                <i class="ico ico-rotation" aria-hidden="true"></i>
+                <span class="ligne-texte">Réinitialiser mes données</span>
+            </button>
+            <button type="button" id="param-supprimer-compte" class="ligne-liste ligne-danger cache">
+                <i class="ico ico-corbeille" aria-hidden="true"></i>
+                <span class="ligne-texte">Supprimer mon compte</span>
+            </button>
+        </div>
 
     </main>
-
 
     <script src="js/push.js"></script>
     <script src="js/avatar-utils.js"></script>

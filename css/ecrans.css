@@ -127,3 +127,163 @@
 .plus-visiteur-boutons { display: flex; flex-direction: column; gap: 10px; }
 .plus-groupe { margin-top: 22px; }
 .plus-groupe .titre-section { padding: 0 2px; }
+
+/* ============================================================
+   COMPOSANTS COMMUNS À PLUSIEURS ÉCRANS
+   (mêmes mesures que les maquettes : on les réutilise, on ne les recopie pas)
+   ============================================================ */
+
+/* Texte d'introduction sous le titre d'une page */
+.page-intro { margin: 0 0 22px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.page-intro-grande { font-size: 16px; line-height: 24px; }
+.page-chiffres { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 20px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+
+/* Titre de page visible seulement sur ordinateur (sur téléphone, il est dans l'en-tête) */
+.titre-page-pc { display: none; }
+@media (min-width: 769px) {
+    .titre-page-pc { display: block; margin: 0 0 8px; }
+    .entete-info { display: none; }
+}
+.entete-action.neutre { color: var(--texte-clair); }
+.entete-info { margin-right: 4px; font-size: 14px; line-height: 20px; color: var(--texte-discret); white-space: nowrap; }
+
+/* Pastilles de filtre : mesures des maquettes */
+.puces { gap: 8px; }
+.puce { min-height: 35px; padding: 0 13px; gap: 8px; font-size: 14.5px; font-weight: 400; }
+.puce .ico { font-size: 18px; }
+/* Une seule ligne de pastilles qui défile (la dernière peut dépasser du bord, comme sur les maquettes) */
+.puces-ligne { flex-wrap: nowrap; margin-left: -20px; margin-right: -20px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
+.puces-ligne::-webkit-scrollbar { display: none; }
+.puces-ligne > .puce { flex: none; }
+@media (min-width: 769px) { .puces-ligne { flex-wrap: wrap; margin-left: 0; margin-right: 0; padding: 0; overflow: visible; } }
+.puce .puce-compte { color: var(--texte-discret); }
+.puce.actif, .puce[aria-pressed="true"] { font-weight: 600; }
+
+/* Champ de recherche */
+.champ-recherche {
+    display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0 0 14px; padding: 0 14px;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-champ);
+    transition: border-color 0.15s ease;
+}
+.champ-recherche:focus-within { border-color: var(--accent); }
+.champ-recherche > .ico { flex: none; font-size: 22px; color: var(--texte-discret); }
+.champ-recherche input {
+    flex: 1; min-width: 0; height: 46px; margin: 0; padding: 0; border: none; border-radius: 0;
+    background: transparent; box-shadow: none; outline: none; color: var(--texte); font-size: 15px;
+}
+.champ-recherche input:focus { border: none; box-shadow: none; outline: none; }
+.champ-recherche input::-webkit-search-cancel-button { display: none; }
+.champ-recherche .champ-action {
+    display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin: 0 -6px 0 0; padding: 0;
+    background: transparent; border: none; border-radius: 50%; color: var(--texte-clair); font-size: 22px; cursor: pointer;
+}
+.champ-recherche .champ-action:hover { background: var(--relief); color: var(--texte); }
+
+/* Page vide : cercle, titre en serif, phrase, bouton */
+.etat-vide { display: flex; flex-direction: column; align-items: center; padding: 56px 0 24px; text-align: center; font-style: normal; color: var(--texte); }
+.etat-vide-icone {
+    display: grid; place-items: center; width: 64px; height: 64px; margin: 0 0 22px;
+    border-radius: 50%; background: var(--relief); color: var(--accent-texte); font-size: 28px;
+}
+.etat-vide-titre { margin: 0 0 8px; font-family: var(--police-serif); font-size: 24px; line-height: 30px; font-weight: 400; color: var(--texte); text-align: center; }
+.etat-vide-texte { max-width: 280px; margin: 0 0 24px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.etat-vide .btn-primaire { width: auto; min-width: 158px; }
+
+/* Onglets soulignés (Amis, Messages…) : le filet va d'un bord à l'autre de l'écran */
+.onglets {
+    display: flex; gap: 28px; margin: 0 -20px 20px; padding: 0 20px; border-bottom: 1px solid var(--filet);
+    overflow-x: auto; scrollbar-width: none;
+}
+.onglets::-webkit-scrollbar { display: none; }
+.onglet {
+    display: inline-flex; align-items: center; gap: 8px; flex: none; margin: 0 0 -1px; padding: 12px 0 11px;
+    background: none; border: none; border-bottom: 2px solid transparent; border-radius: 0;
+    color: var(--texte-clair); font-size: 15px; line-height: 22px; font-weight: 400; cursor: pointer; text-decoration: none;
+}
+.onglet:hover { color: var(--texte); }
+.onglet.actif, .onglet[aria-selected="true"] { color: var(--texte); font-weight: 600; border-bottom-color: var(--accent); }
+.onglet-compte {
+    display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px;
+    border-radius: 12px; background: var(--relief); color: var(--texte-clair); font-size: 13px; line-height: 1; font-weight: 600;
+}
+.onglet.actif .onglet-compte, .onglet[aria-selected="true"] .onglet-compte { color: var(--accent-texte); }
+@media (min-width: 769px) { .onglets { margin-left: 0; margin-right: 0; padding: 0; } }
+
+/* Listes à lignes fines (pas de cadre autour des éléments) */
+.liste-lignes { margin: 0; padding: 0; list-style: none; }
+.liste-lignes > * { border-bottom: 1px solid var(--filet); }
+.liste-lignes > *:last-child { border-bottom: none; }
+.filet-haut { border-top: 1px solid var(--filet); }
+.filet-bas { border-bottom: 1px solid var(--filet); }
+
+/* Petite étiquette (type de document, sujet…) et point « Nouveau » */
+.tag {
+    display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 8px;
+    background: var(--relief); color: var(--texte-clair); font-size: 13px; line-height: 1; font-weight: 500; white-space: nowrap;
+}
+.nouveau { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-texte); font-size: 13px; line-height: 18px; font-weight: 500; }
+.nouveau::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+/* Niveau : point de couleur + mot (vert / doré / rose, rien d'autre) */
+.niveau { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--texte-clair); }
+.niveau::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--texte-discret); }
+.niveau-debutant::before { background: var(--debutant); }
+.niveau-intermediaire::before { background: var(--intermediaire); }
+.niveau-avance::before { background: var(--avance); }
+
+/* Mot en italique serif (domaine) et lettre d'alphabet */
+.domaine-ital { font-family: var(--police-serif); font-style: italic; font-weight: 400; font-size: 16px; line-height: 22px; color: var(--texte-clair); }
+
+/* Bouton rond avec icône seule (étoile, signet, plus d'actions…) */
+.btn-icone {
+    display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; margin: 0; padding: 0;
+    background: transparent; border: none; border-radius: 50%; color: var(--texte-clair); font-size: 24px; cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-icone:hover { background: var(--relief); color: var(--texte); }
+.btn-icone.actif { color: var(--or); }
+.btn-icone.accent { color: var(--accent-texte); }
+
+/* Bouton secondaire avec icône (Partager le lien, Message…) */
+.btn-contour {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-height: 36px; padding: 0 14px;
+    background: transparent; color: var(--texte); border: 1px solid var(--filet); border-radius: 12px;
+    font-size: 14.5px; font-weight: 600; line-height: 1; cursor: pointer; text-decoration: none;
+}
+.btn-contour:hover { background: var(--relief); text-decoration: none; }
+.btn-contour .ico { font-size: 20px; }
+.btn-contour-moyen { min-height: 40px; padding: 0 16px; }
+
+/* Carte d'invitation (Messages et Amis) : « Invite tes camarades » */
+.carte-invitation {
+    display: flex; align-items: flex-start; gap: 16px; margin: 24px 0 0; padding: 18px;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte);
+}
+.carte-invitation-icone {
+    display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px;
+    background: var(--relief); color: var(--accent-texte); font-size: 24px;
+}
+.carte-invitation-corps { flex: 1; min-width: 0; }
+.carte-invitation-titre { margin: 0 0 2px; font-family: var(--police-principale); font-size: 17px; line-height: 24px; font-weight: 600; color: var(--texte); }
+.carte-invitation-texte { margin: 0 0 14px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+
+/* Ligne de personne (avatar, nom, action) */
+.ligne-personne { display: flex; align-items: center; gap: 16px; padding: 14px 0; }
+.ligne-personne .avatar-moyen, .ligne-personne .avatar-grand { width: 48px; height: 48px; font-size: 20px; }
+.ligne-personne-nom { flex: 1; min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--texte); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Cartes d'information en grille (Badges…) et chiffres (Profil, Quiz) */
+.chiffre-grand { margin: 0; font-family: var(--police-serif); font-size: 32px; line-height: 38px; font-weight: 400; color: var(--texte); }
+.chiffre-legende { margin: 0; font-size: 14px; line-height: 20px; color: var(--texte-clair); }
+
+/* Barre de progression fine */
+.barre-fine { height: 4px; border-radius: 4px; background: var(--piste); overflow: hidden; }
+.barre-fine > span { display: block; width: 0; height: 100%; border-radius: 4px; background: var(--accent); transition: width 0.4s ease; }
+
+/* Bandeau d'actions collé en bas de l'écran (Révision : Précédent / Passer au quiz) */
+.barre-bas {
+    position: sticky; bottom: 0; z-index: 5; display: flex; gap: 12px; margin: 24px -20px 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: var(--fond);
+}
+.barre-bas > * { flex: 1; }
+.barre-bas > .btn-secondaire { flex: 0 0 38%; }

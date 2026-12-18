@@ -18,6 +18,11 @@ function normaliserReponse(texte) {
         .replace(/[\u0300-\u036f]/g, "");
 }
 
+// Apostrophes et guillemets typographiques dans les textes affichés
+function typoQuiz(t) {
+    return String(t == null ? "" : t).replace(/'/g, "\u2019");
+}
+
 function melangerTableau(tableau) {
     return [...tableau].sort(() => Math.random() - 0.5);
 }
@@ -38,8 +43,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const btnRejouerGo = document.getElementById("btn-rejouer-go");
     const btnAccueilGo = document.getElementById("btn-accueil-go");
     const btnPause = document.getElementById("btn-quitter-partie");
-    const boutonsDomaine = document.querySelectorAll(".btn-domaine");
-    const boutonsDifficulte = document.querySelectorAll(".btn-difficulte");
+    const boutonsDomaine = document.querySelectorAll("[data-domaine]");
+    const boutonsDifficulte = document.querySelectorAll("[data-difficulte]");
 
     const compteurQuestion = document.getElementById("compteur-question");
     const scoreActuel = document.getElementById("score-actuel");
@@ -117,28 +122,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
     boutonsDomaine.forEach(function (bouton) {
         bouton.addEventListener("click", function () {
-            boutonsDomaine.forEach(b => b.classList.remove("actif"));
+            boutonsDomaine.forEach(b => { b.classList.remove("actif"); b.setAttribute("aria-pressed", "false"); });
             bouton.classList.add("actif");
+            bouton.setAttribute("aria-pressed", "true");
             domaineChoisi = bouton.dataset.domaine;
         });
     });
 
     boutonsDifficulte.forEach(function (bouton) {
         bouton.addEventListener("click", function () {
-            boutonsDifficulte.forEach(b => b.classList.remove("actif"));
+            boutonsDifficulte.forEach(b => { b.classList.remove("actif"); b.setAttribute("aria-checked", "false"); });
             bouton.classList.add("actif");
+            bouton.setAttribute("aria-checked", "true");
             difficulteChoisie = bouton.dataset.difficulte;
             localStorage.setItem("difficulteQuiz", difficulteChoisie);
         });
     });
 
     boutonsDifficulte.forEach(function (bouton) {
-        bouton.classList.toggle("actif", bouton.dataset.difficulte === difficulteChoisie);
+        const actif = bouton.dataset.difficulte === difficulteChoisie;
+        bouton.classList.toggle("actif", actif);
+        bouton.setAttribute("aria-checked", actif ? "true" : "false");
     });
 
     // Le bouton de la partie devient « Pause »
     if (btnPause) {
-        btnPause.textContent = "⏸ Pause";
+        btnPause.textContent = "Pause";
         btnPause.title = "Mettre la partie en pause";
         btnPause.addEventListener("click", mettreEnPause);
     }
@@ -149,11 +158,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     btnAccueilGo.addEventListener("click", function () {
+        sortirDuJeu();
         ecranGameOver.classList.add("cache");
         ecranJeu.classList.add("cache");
         ecranAccueil.classList.remove("cache");
         afficherStatsAccueil();
     });
+
+    function sortirDuJeu() {
+        document.body.classList.remove("quiz-en-jeu");
+    }
 
     // ============================================
     // PAUSE
@@ -164,12 +178,11 @@ document.addEventListener("DOMContentLoaded", function () {
         overlay.className = "modale-overlay cache";
         overlay.innerHTML = `
             <div class="modale modale-pause">
-                <div class="pause-icone">⏸️</div>
                 <h2>Partie en pause</h2>
-                <p>Ta partie est gardée. Prends ton temps, elle t'attend !</p>
+                <p>Ta partie est gardée. Prends ton temps.</p>
                 <div class="pause-actions">
-                    <button id="btn-reprendre" class="btn-primaire">▶ Reprendre</button>
-                    <button id="btn-abandonner" class="btn-secondaire">🏠 Retour à l'accueil</button>
+                    <button id="btn-reprendre" class="btn-primaire btn-large">Reprendre</button>
+                    <button id="btn-abandonner" class="btn-secondaire btn-large">Abandonner la partie</button>
                 </div>
             </div>
         `;
@@ -201,6 +214,7 @@ document.addEventListener("DOMContentLoaded", function () {
         partieEnCours = false;
         enPause = false;
         if (ecranPauseEl) ecranPauseEl.classList.add("cache");
+        sortirDuJeu();
         ecranJeu.classList.add("cache");
         ecranAccueil.classList.remove("cache");
         afficherStatsAccueil();
@@ -228,14 +242,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function afficherStatsAccueil() {
-        if (partiesJouees > 0) {
-            statsAccueil.classList.remove("cache");
-            recordAccueil.textContent = meilleurScore;
-            partiesAccueil.textContent = partiesJouees;
-            streakRecordAccueil.textContent = meilleurStreak;
-        } else {
-            statsAccueil.classList.add("cache");
-        }
+        if (statsAccueil) statsAccueil.classList.remove("cache");
+        if (recordAccueil) recordAccueil.textContent = meilleurScore;
+        if (partiesAccueil) partiesAccueil.textContent = partiesJouees;
+        if (streakRecordAccueil) streakRecordAccueil.textContent = meilleurStreak;
     }
 
     // ============================================
@@ -275,6 +285,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ecranAccueil.classList.add("cache");
         ecranGameOver.classList.add("cache");
         ecranJeu.classList.remove("cache");
+        document.body.classList.add("quiz-en-jeu");
 
         majVies();
         majStreak();
@@ -282,7 +293,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function majStreak() {
-        streakElement.textContent = `🔥 ${streakTotal}`;
+        streakElement.innerHTML = `<i class="ico ico-flamme" aria-hidden="true"></i><span>${Number(streakTotal)}</span>`;
+        streakElement.setAttribute("aria-label", `Série de ${Number(streakTotal)} bonnes réponses`);
         streakElement.classList.remove("actif", "complet");
 
         if (streakTotal > 0 && streakTotal < STREAK_POUR_BONUS) {
@@ -293,11 +305,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function majVies() {
-        let texte = "";
+        let html = "";
         for (let i = 0; i < VIES_MAX; i++) {
-            texte += i < vies ? "❤️" : "🖤";
+            html += `<i class="ico ico-coeur ${i < vies ? "vie-pleine" : "vie-perdue"}" aria-hidden="true"></i>`;
         }
-        viesElement.textContent = texte;
+        viesElement.innerHTML = html;
+        viesElement.setAttribute("aria-label", `${Math.max(vies, 0)} vie${vies > 1 ? "s" : ""} restante${vies > 1 ? "s" : ""}`);
     }
 
     // ============================================
@@ -332,7 +345,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return {
             type: "definition",
             mot,
-            question: `Que signifie "${mot.mot}" ?`,
+            question: `Que signifie « ${mot.mot} » ?`,
             options: melangerTableau([mot.definition, ...mauvaises]),
             bonneReponse: mot.definition
         };
@@ -344,7 +357,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return {
             type: "mot",
             mot,
-            question: `Quel mot correspond à cette définition ?\n"${mot.definition}"`,
+            question: `Quel mot correspond à cette définition ?\n« ${mot.definition} »`,
             options: melangerTableau([mot.mot, ...mauvais]),
             bonneReponse: mot.mot
         };
@@ -368,7 +381,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return {
             type: "vraifaux",
             mot,
-            question: `Vrai ou Faux ?\n"${mot.mot}" signifie : "${definitionAffichee}"`,
+            question: `Vrai ou faux ?\n« ${mot.mot} » signifie : « ${definitionAffichee} »`,
             options: ["Vrai", "Faux"],
             bonneReponse,
             definitionAffichee
@@ -384,7 +397,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return {
             type: "complete",
             mot,
-            question: `Complète la définition :\n"${definitionAvecTrou(mot)}"`,
+            question: `Complète la définition :\n« ${definitionAvecTrou(mot)} »`,
             options: melangerTableau([mot.mot, ...mauvais]),
             bonneReponse: mot.mot
         };
@@ -400,7 +413,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return {
             type: "domaine",
             mot,
-            question: `Dans quel domaine se trouve le mot "${mot.mot}" ?`,
+            question: `Dans quel domaine se trouve le mot « ${mot.mot} » ?`,
             options: melangerTableau([mot.domaine, ...mauvais]),
             bonneReponse: mot.domaine
         };
@@ -414,7 +427,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return {
             type: "saisie",
             mot,
-            question: `Écris le mot défini ici :\n"${definitionAvecTrou(mot)}"`,
+            question: `Écris le mot défini ici :\n« ${definitionAvecTrou(mot)} »`,
             options: [],
             bonneReponse: mot.mot
         };
@@ -442,14 +455,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const question = questions[questionActuelle];
         repondu = false;
 
-        const nomDomaine = domaineChoisi === "tous" ? "🎲 Mixte" : `📚 ${domaineChoisi}`;
-        const iconeDifficulte = difficulteChoisie === "difficile" ? "🔥" : "";
-        compteurQuestion.textContent = `${iconeDifficulte} Question ${questionActuelle + 1} — ${nomDomaine}`;
+        const nomDomaine = domaineChoisi === "tous" ? "Mixte" : domaineChoisi;
+        const nomDifficulte = difficulteChoisie === "difficile" ? " · Difficile" : "";
+        compteurQuestion.textContent = `Question ${questionActuelle + 1} · ${nomDomaine}${nomDifficulte}`;
         compteurQuestion.classList.add("anim");
         setTimeout(() => compteurQuestion.classList.remove("anim"), 300);
 
         scoreActuel.textContent = `Score : ${score}`;
-        texteQuestion.innerText = question.question;
+        texteQuestion.textContent = typoQuiz(question.question);
 
         optionsReponse.innerHTML = "";
         feedback.classList.add("cache");
@@ -461,7 +474,8 @@ document.addEventListener("DOMContentLoaded", function () {
             question.options.forEach(option => {
                 const btn = document.createElement("button");
                 btn.className = "option";
-                btn.textContent = option;
+                btn.dataset.valeur = option;
+                btn.textContent = typoQuiz(option);
                 btn.addEventListener("click", () => {
                     sonClic();
                     verifierReponse(btn, option, question);
@@ -478,9 +492,9 @@ document.addEventListener("DOMContentLoaded", function () {
         optionsReponse.innerHTML = `
             <div class="saisie-bloc">
                 <input type="text" id="champ-saisie" class="champ-saisie"
-                       placeholder="Tape ta réponse..." autocomplete="off"
+                       placeholder="Tape ta réponse…" autocomplete="off"
                        autocapitalize="off" spellcheck="false">
-                <button id="btn-valider-saisie" class="btn-primaire btn-valider">✅ Valider</button>
+                <button id="btn-valider-saisie" class="btn-primaire btn-valider">Valider</button>
             </div>
         `;
 
@@ -534,24 +548,25 @@ document.addEventListener("DOMContentLoaded", function () {
     // ============================================
     function feedbackMauvaise(question) {
         const mot = question.mot;
+        const titre = `<span class="fb-titre">Pas tout à fait</span>`;
 
         if (question.type === "definition") {
-            return `❌ Mauvaise réponse. "${echapperQuiz(mot.mot)}" signifie : ${echapperQuiz(question.bonneReponse)}`;
+            return `${titre}<span class="fb-detail">« ${echapperQuiz(typoQuiz(mot.mot))} » signifie : ${echapperQuiz(typoQuiz(question.bonneReponse))}</span>`;
         }
         if (question.type === "mot" || question.type === "complete" || question.type === "saisie") {
-            return `❌ Mauvaise réponse. Le mot était : <strong>${echapperQuiz(mot.mot)}</strong>
-                    <br><span style="font-size:14px;">${echapperQuiz(mot.definition)}</span>`;
+            return `${titre}<span class="fb-detail">Le mot était : <strong>${echapperQuiz(mot.mot)}</strong></span>
+                    <span class="fb-detail fb-clair">${echapperQuiz(typoQuiz(mot.definition))}</span>`;
         }
         if (question.type === "domaine") {
-            return `❌ Mauvaise réponse. "${echapperQuiz(mot.mot)}" se trouve dans : <strong>${echapperQuiz(mot.domaine)}</strong>`;
+            return `${titre}<span class="fb-detail">« ${echapperQuiz(mot.mot)} » se trouve dans : <strong>${echapperQuiz(mot.domaine)}</strong></span>`;
         }
         // Vrai ou faux
         if (question.bonneReponse === "Faux") {
-            return `❌ Mauvaise réponse.<br>La bonne réponse était : <strong>Faux</strong>.<br>
-                    <span style="font-size:14px;">En réalité, "${echapperQuiz(mot.mot)}" signifie : "${echapperQuiz(mot.definition)}"</span>`;
+            return `${titre}<span class="fb-detail">La bonne réponse était : <strong>Faux</strong>.</span>
+                    <span class="fb-detail fb-clair">En réalité, « ${echapperQuiz(mot.mot)} » signifie : « ${echapperQuiz(typoQuiz(mot.definition))} »</span>`;
         }
-        return `❌ Mauvaise réponse.<br>La bonne réponse était : <strong>Vrai</strong>.<br>
-                <span style="font-size:14px;">"${echapperQuiz(mot.mot)}" signifie bien : "${echapperQuiz(mot.definition)}"</span>`;
+        return `${titre}<span class="fb-detail">La bonne réponse était : <strong>Vrai</strong>.</span>
+                <span class="fb-detail fb-clair">« ${echapperQuiz(mot.mot)} » signifie bien : « ${echapperQuiz(typoQuiz(mot.definition))} »</span>`;
     }
 
     function verifierReponse(btnClique, optionChoisie, question) {
@@ -566,7 +581,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Verrouiller toutes les réponses (boutons et champ de saisie)
         optionsReponse.querySelectorAll("input, button").forEach(el => { el.disabled = true; });
         optionsReponse.querySelectorAll(".option").forEach(opt => {
-            if (opt.textContent === question.bonneReponse) opt.classList.add("bonne");
+            if (opt.dataset.valeur === question.bonneReponse) opt.classList.add("bonne");
         });
 
         const champ = optionsReponse.querySelector("input");
@@ -604,7 +619,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     viesElement.classList.add("gain-vie");
                     setTimeout(() => viesElement.classList.remove("gain-vie"), 500);
                     setTimeout(() => {
-                        feedback.innerHTML += `<br><span style="color:#28a745;font-weight:bold;">❤️ +1 vie gagnée !</span>`;
+                        feedback.innerHTML += `<span class="fb-detail fb-gain">+1 vie gagnée</span>`;
                     }, 200);
                 }
                 streak = 0;
@@ -618,7 +633,7 @@ document.addEventListener("DOMContentLoaded", function () {
         feedback.classList.remove("cache", "succes", "erreur");
         if (estBonne) {
             feedback.classList.add("succes");
-            feedback.innerHTML = `✅ Bonne réponse ! <strong>+${calculerPoints()} point(s)</strong>`;
+            feedback.innerHTML = `<span class="fb-titre">Bonne réponse</span><span class="fb-detail">+${Number(calculerPoints())} point${calculerPoints() > 1 ? "s" : ""}</span>`;
         } else {
             feedback.classList.add("erreur");
             feedback.innerHTML = feedbackMauvaise(question);
@@ -630,7 +645,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         btnSuivant.classList.remove("cache");
-        btnSuivant.textContent = "Question suivante →";
+        btnSuivant.textContent = "Question suivante";
     }
 
     // ============================================
@@ -665,7 +680,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function majTimer() {
         const pourcentage = (tempsRestant / TEMPS_PAR_QUESTION) * 100;
         timerBarre.style.width = pourcentage + "%";
-        timerTexte.textContent = `⏱️ ${tempsRestant}s`;
+        timerTexte.textContent = `${tempsRestant} s`;
 
         timerBarre.classList.remove("warning", "danger");
         timerTexte.classList.remove("danger");
@@ -686,7 +701,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const question = questions[questionActuelle];
         optionsReponse.querySelectorAll("input, button").forEach(el => { el.disabled = true; });
         optionsReponse.querySelectorAll(".option").forEach(opt => {
-            if (opt.textContent === question.bonneReponse) opt.classList.add("bonne");
+            if (opt.dataset.valeur === question.bonneReponse) opt.classList.add("bonne");
         });
 
         vies--;
@@ -701,7 +716,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         feedback.classList.remove("cache", "succes", "erreur");
         feedback.classList.add("erreur");
-        feedback.innerHTML = `⏰ Temps écoulé !<br>La bonne réponse était : <strong>${echapperQuiz(question.bonneReponse)}</strong>`;
+        feedback.innerHTML = `<span class="fb-titre">Temps écoulé</span><span class="fb-detail">La bonne réponse était : <strong>${echapperQuiz(typoQuiz(question.bonneReponse))}</strong></span>`;
 
         if (vies <= 0) {
             setTimeout(afficherGameOver, 1500);
@@ -709,7 +724,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         btnSuivant.classList.remove("cache");
-        btnSuivant.textContent = "Question suivante →";
+        btnSuivant.textContent = "Question suivante";
     }
         
 
@@ -731,7 +746,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function majPointsHeader(valeur) {
         const badge = document.getElementById("points-header");
-        if (badge) badge.textContent = `⭐ ${valeur}`;
+        if (badge) badge.textContent = `${valeur} points`;
     }
 
     async function acheterVie() {
@@ -769,15 +784,15 @@ document.addEventListener("DOMContentLoaded", function () {
         const peutAcheter = !erreurSolde && solde >= cout;
 
         feedback.innerHTML = `
-            💔 Plus de vies !<br>
-            ${erreurSolde
+            <span class="fb-titre">Plus de vies</span>
+            <span class="fb-detail">${erreurSolde
                 ? "Connecte-toi pour pouvoir acheter une vie."
-                : `Tu as <strong>${solde} points</strong>. Une vie coûte <strong>${cout} points</strong>.`}
+                : `Tu as <strong>${solde} points</strong>. Une vie coûte <strong>${cout} points</strong>.`}</span>
             <div class="achat-vie-actions">
-                <button id="btn-acheter-vie" class="btn-primaire" ${peutAcheter ? "" : "disabled"}>
-                    ❤️ Acheter une vie (${cout} pts)
+                <button id="btn-acheter-vie" class="btn-primaire btn-large" ${peutAcheter ? "" : "disabled"}>
+                    Acheter une vie (${cout} pts)
                 </button>
-                <button id="btn-fin-partie" class="btn-secondaire">Terminer la partie</button>
+                <button id="btn-fin-partie" class="btn-secondaire btn-large">Terminer la partie</button>
             </div>
         `;
 
@@ -805,6 +820,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (ecranPauseEl) ecranPauseEl.classList.add("cache");
 
         sonGameOver();
+        sortirDuJeu();
         ecranJeu.classList.add("cache");
         ecranGameOver.classList.remove("cache");
 
@@ -829,12 +845,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Score de la partie (celui qui vient d'être joué)
         gameoverScore.innerHTML = `
-            Score de cette partie : <strong>${score} point(s)</strong><br>
-            <span style="font-size: 14px;">Questions répondues : ${questionsRepondues}</span>
+            <span class="fin-chiffre">${Number(score)}</span>
+            <span class="fin-legende">point${score > 1 ? "s" : ""} · ${Number(questionsRepondues)} question${questionsRepondues > 1 ? "s" : ""}</span>
         `;
 
         if (gameoverRecord) {
-            gameoverRecord.textContent = `🏆 Meilleur score : ${meilleurScore} points`;
+            gameoverRecord.textContent = `Meilleur score : ${meilleurScore} point${meilleurScore > 1 ? "s" : ""}`;
         }
         gameoverNouveauRecord.classList.toggle("cache", !nouveauRecord);
     }

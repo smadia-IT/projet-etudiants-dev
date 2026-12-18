@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/ecrans.css">
     <link rel="stylesheet" href="css/partage.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/forum.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 
@@ -28,111 +30,85 @@
         </div>
     </header>
 
-    <main class="conteneur">
+    <main class="conteneur forum-page">
 
-        <h1 class="titre-page">📝 Forum d'entraide</h1>
-        <p class="sous-titre-page">
-            Pose tes questions, aide les autres, partage tes connaissances.
-        </p>
+        <h1 class="titre-page-pc">Forum</h1>
 
-        <!-- STATS DU FORUM -->
-        <div class="forum-stats">
-            <div class="stat-forum">
-                <div class="stat-forum-icone">📝</div>
-                <div class="stat-forum-valeur" id="stat-posts">0</div>
-                <div class="stat-forum-label">Sujets</div>
-            </div>
-            <div class="stat-forum">
-                <div class="stat-forum-icone">💬</div>
-                <div class="stat-forum-valeur" id="stat-commentaires">0</div>
-                <div class="stat-forum-label">Réponses</div>
-            </div>
-            <div class="stat-forum">
-                <div class="stat-forum-icone">👥</div>
-                <div class="stat-forum-valeur" id="stat-membres">0</div>
-                <div class="stat-forum-label">Membres</div>
-            </div>
-        </div>
-
-        <!-- BARRE D'ACTIONS -->
-        <div class="forum-actions">
-            <input 
-                type="text" 
-                id="recherche-forum" 
-                placeholder="🔍 Rechercher un sujet..."
-                class="input-recherche-forum"
-            >
-            <button id="btn-nouveau-sujet" class="btn-primaire btn-large cache">
-                ➕ Nouveau sujet
+        <!-- Chiffres du forum + bouton « Nouveau sujet » (ordinateur) -->
+        <div class="forum-entete">
+            <p class="forum-stats" aria-label="Chiffres du forum">
+                <span id="stat-posts">0 sujets</span>
+                <span id="stat-commentaires">0 réponses</span>
+                <span id="stat-membres">0 membres</span>
+            </p>
+            <button type="button" id="btn-nouveau-sujet" class="btn-primaire btn-mini forum-nouveau-pc cache">
+                <i class="ico ico-crayon-carre" aria-hidden="true"></i>Nouveau sujet
             </button>
         </div>
 
-        <!-- FILTRES PAR DOMAINE -->
-        <div class="forum-filtres">
-            <button class="btn-filtre-forum actif" data-domaine="tous">Tous</button>
-            <button class="btn-filtre-forum" data-domaine="Programmation">💻 Programmation</button>
-            <button class="btn-filtre-forum" data-domaine="Réseau">🌐 Réseau</button>
-            <button class="btn-filtre-forum" data-domaine="Cybersécurité">🔒 Cybersécurité</button>
-            <button class="btn-filtre-forum" data-domaine="Base de données">🗄️ Base de données</button>
-            <button class="btn-filtre-forum" data-domaine="Autre">💬 Autre</button>
+        <div class="champ-recherche">
+            <i class="ico ico-chercher" aria-hidden="true"></i>
+            <input type="search" id="recherche-forum" placeholder="Rechercher un sujet…" aria-label="Rechercher un sujet" autocomplete="off" enterkeyhint="search">
         </div>
 
-        <!-- LISTE DES SUJETS -->
-        <div id="liste-sujets" class="liste-sujets">
-            <!-- Rempli par JS -->
+        <!-- Filtres par domaine -->
+        <div id="forum-filtres" class="puces puces-ligne" role="group" aria-label="Domaine">
+            <button type="button" class="puce actif" data-domaine="tous" aria-pressed="true">Tous</button>
+            <button type="button" class="puce" data-domaine="Programmation" aria-pressed="false">Programmation</button>
+            <button type="button" class="puce" data-domaine="Réseau" aria-pressed="false">Réseau</button>
+            <button type="button" class="puce" data-domaine="Cybersécurité" aria-pressed="false">Cybersécurité</button>
+            <button type="button" class="puce" data-domaine="Base de données" aria-pressed="false">Base de données</button>
+            <button type="button" class="puce" data-domaine="Autre" aria-pressed="false">Autre</button>
         </div>
+
+        <!-- Liste des sujets -->
+        <div id="liste-sujets" class="liste-lignes forum-liste" aria-live="polite"></div>
 
     </main>
 
-    <!-- MODALE : Nouveau sujet -->
-    <div id="modale-nouveau-sujet" class="modale-overlay cache">
-        <div class="modale">
-            <div class="modale-entete">
-                <h3>➕ Nouveau sujet</h3>
-                <button id="btn-fermer-modale-sujet" class="btn-fermer-modale">✕</button>
+    <!-- Feuille : nouveau sujet -->
+    <div id="modale-nouveau-sujet" class="feuille-fond cache">
+        <div class="feuille" role="dialog" aria-modal="true" aria-labelledby="titre-nouveau-sujet">
+            <div class="feuille-entete">
+                <h2 id="titre-nouveau-sujet">Nouveau sujet</h2>
+                <button type="button" id="btn-fermer-modale-sujet" class="btn-icone" aria-label="Fermer"><i class="ico ico-fermer" aria-hidden="true"></i></button>
             </div>
-            
-            <form id="form-nouveau-sujet" class="form-sujet">
-                <label for="sujet-titre">Titre du sujet *</label>
-                <input 
-                    type="text" 
-                    id="sujet-titre" 
-                    placeholder="Ex: Comment créer une API REST ?" 
-                    required
-                    minlength="5"
-                    maxlength="200"
-                >
-                
-                <label for="sujet-domaine">Domaine *</label>
-                <select id="sujet-domaine" required>
-                    <option value="">-- Choisir un domaine --</option>
-                    <option value="Programmation">💻 Programmation</option>
-                    <option value="Réseau">🌐 Réseau</option>
-                    <option value="Cybersécurité">🔒 Cybersécurité</option>
-                    <option value="Base de données">🗄️ Base de données</option>
-                    <option value="Autre">💬 Autre</option>
-                </select>
-                
-                <label for="sujet-contenu">Contenu *</label>
-                <textarea 
-                    id="sujet-contenu" 
-                    placeholder="Décris ta question en détail..." 
-                    required
-                    minlength="10"
-                    maxlength="5000"
-                    rows="6"
-                ></textarea>
-                
-                <div class="modale-actions">
+
+            <form id="form-nouveau-sujet" novalidate>
+                <div class="champ-bloc">
+                    <label class="champ-etiquette" for="sujet-titre">Titre</label>
+                    <input type="text" id="sujet-titre" placeholder="Ex : comment créer une API REST ?" minlength="5" maxlength="200" autocomplete="off">
+                </div>
+
+                <div class="champ-bloc">
+                    <span class="champ-etiquette" id="etiquette-domaine">Domaine</span>
+                    <div id="sujet-domaines" class="puces" role="group" aria-labelledby="etiquette-domaine">
+                        <button type="button" class="puce" data-valeur="Programmation" aria-pressed="false">Programmation</button>
+                        <button type="button" class="puce" data-valeur="Réseau" aria-pressed="false">Réseau</button>
+                        <button type="button" class="puce" data-valeur="Cybersécurité" aria-pressed="false">Cybersécurité</button>
+                        <button type="button" class="puce" data-valeur="Base de données" aria-pressed="false">Base de données</button>
+                        <button type="button" class="puce" data-valeur="Autre" aria-pressed="false">Autre</button>
+                    </div>
+                    <input type="hidden" id="sujet-domaine" value="">
+                </div>
+
+                <div class="champ-bloc">
+                    <label class="champ-etiquette" for="sujet-contenu">Ta question</label>
+                    <textarea id="sujet-contenu" placeholder="Explique ta question avec tes mots." minlength="10" maxlength="5000" rows="6"></textarea>
+                </div>
+
+                <p id="sujet-statut" class="etat-message" role="status" aria-live="polite"></p>
+
+                <div class="forum-feuille-actions">
                     <button type="button" id="btn-annuler-sujet" class="btn-secondaire">Annuler</button>
-                    <button type="submit" class="btn-primaire">📝 Publier</button>
+                    <button type="submit" class="btn-primaire">Publier</button>
                 </div>
             </form>
         </div>
     </div>
 
 <script src="js/avatar-utils.js"></script>
-     <script src="js/config.js"></script>       <!-- ← NOUVEAU -->
+    <script src="js/config.js"></script>
     <script src="js/chargement.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/navigation.js"></script>
@@ -141,7 +117,6 @@
     <script src="js/header-auth.js"></script>
     <script src="js/forum.js"></script>
     <script src="js/chatbot.js"></script>
-    <script src="js/hors-ligne.js"></script>
     <script src="js/push.js"></script>
 <script src="js/notif-banniere.js"></script>
 <script src="js/installation.js"></script>

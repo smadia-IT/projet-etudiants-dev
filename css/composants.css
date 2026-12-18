@@ -1,0 +1,62 @@
+/* ============================================================
+   COMPOSANTS PARTAGÉS (menus « ⋮ », feuilles, champs, messages d'état)
+   Même langage que les maquettes : pas de cadre coloré, un seul accent.
+   Les couleurs viennent de design.css.
+   ============================================================ */
+
+/* ---------- Petit menu qui s'ouvre sous un bouton « ⋮ » ---------- */
+.menu-zone { position: relative; flex: none; }
+.menu-pop {
+    position: absolute; right: 0; top: 44px; z-index: 30; min-width: 224px; padding: 6px;
+    background: var(--carte); border: 1px solid var(--filet-fort); border-radius: 14px;
+}
+.menu-pop[hidden] { display: none; }
+.menu-pop-ligne {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin: 0; padding: 0 12px;
+    background: transparent; border: none; border-radius: 10px; color: var(--texte);
+    font-family: var(--police-principale); font-size: 15px; font-weight: 400; text-align: left; text-decoration: none; cursor: pointer;
+}
+.menu-pop-ligne:hover { background: var(--relief); text-decoration: none; }
+.menu-pop-ligne .ico { font-size: 20px; color: var(--texte-clair); }
+.menu-pop-ligne.danger, .menu-pop-ligne.danger .ico { color: var(--danger); }
+
+/* ---------- Feuille du bas (téléphone) / fenêtre centrée (ordinateur) ---------- */
+.feuille-fond {
+    position: fixed; inset: 0; z-index: 3100; display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(8, 12, 20, 0.6);
+}
+.feuille {
+    width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; box-sizing: border-box;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+    background: var(--carte); border: 1px solid var(--filet); border-bottom: none; border-radius: 20px 20px 0 0;
+}
+.feuille-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+.feuille-entete h2 { margin: 0; padding: 0; border: none; font-family: var(--police-serif); font-size: 24px; line-height: 30px; font-weight: 400; color: var(--texte); }
+.feuille-entete .btn-icone { margin-right: -8px; }
+@media (min-width: 769px) {
+    .feuille-fond { align-items: center; }
+    .feuille { border-bottom: 1px solid var(--filet); border-radius: 20px; }
+}
+
+/* ---------- Champs de formulaire (étiquette au-dessus, champ 48 px) ---------- */
+.champ-bloc { display: block; margin: 0 0 18px; }
+.champ-bloc > .champ-etiquette { display: block; margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--texte-clair); }
+.champ-bloc input[type="text"], .champ-bloc input[type="email"], .champ-bloc input[type="password"],
+.champ-bloc input[type="tel"], .champ-bloc input[type="search"], .champ-bloc select, .champ-bloc textarea {
+    display: block; width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-champ);
+    color: var(--texte); font-size: 16px; line-height: 22px;
+}
+.champ-bloc textarea { min-height: 120px; resize: vertical; }
+.champ-aide { margin: 6px 0 0; font-size: 13.5px; line-height: 19px; color: var(--texte-discret); }
+
+/* ---------- Message d'état (succès / erreur) sans cadre ni emoji ---------- */
+.etat-message { margin: 0 0 14px; font-size: 14.5px; line-height: 21px; color: var(--texte-clair); }
+.etat-message:empty { display: none; }
+.etat-message.erreur { color: var(--danger); }
+.etat-message.ok { color: var(--accent-texte); }
+
+/* ---------- Divers ---------- */
+.texte-discret { color: var(--texte-discret); }
+.sr-seulement { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.champ-bloc input:focus, .champ-bloc select:focus, .champ-bloc textarea:focus { outline: none; border-color: var(--accent); }

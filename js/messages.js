@@ -61,50 +61,71 @@ document.addEventListener("DOMContentLoaded", function() {
         try {
             const reponse = await fetch(`${API_URL}/messages/conversations`, { headers });
             const data = await reponse.json();
-            
+
             if (!data.success) throw new Error(data.error);
-            
+
+            listeConversations.textContent = "";
+
             if (data.count === 0) {
-                listeConversations.innerHTML = `
-                    <div class="conversations-vide">
-                        Aucune conversation.<br>
-                        Va sur <a href="amis.html" style="color: var(--couleur-principale);">Mes amis</a> pour commencer !
-                    </div>
-                `;
+                listeConversations.appendChild(creerListeVide("Aucune conversation pour l'instant.", true));
                 return;
             }
-            
-            listeConversations.innerHTML = "";
+
             data.data.forEach(conv => {
                 listeConversations.appendChild(creerItemConversation(conv));
             });
+            filtrerConversations();
         } catch (erreur) {
             console.error("Erreur chargement conversations:", erreur);
-            listeConversations.innerHTML = `<div class="conversations-vide">Erreur de chargement</div>`;
+            listeConversations.textContent = "";
+            listeConversations.appendChild(creerListeVide("Impossible de charger les conversations.", false));
         }
     }
-    
+
+    function creerListeVide(texte, avecLien) {
+        const bloc = document.createElement("div");
+        bloc.className = "msg-liste-vide";
+        const p = document.createElement("p");
+        p.textContent = texte;
+        bloc.appendChild(p);
+        if (avecLien) {
+            const lien = document.createElement("a");
+            lien.href = "amis.html";
+            lien.textContent = "Voir mes amis";
+            bloc.appendChild(lien);
+        }
+        return bloc;
+    }
+
+    // Recherche dans la liste (par nom)
+    function filtrerConversations() {
+        const champ = document.getElementById("recherche-conversation");
+        const mot = champ ? champ.value.trim().toLowerCase() : "";
+        listeConversations.querySelectorAll(".conv-item").forEach(item => {
+            const nom = (item.querySelector(".conv-username") || {}).textContent || "";
+            item.classList.toggle("cache", mot !== "" && !nom.toLowerCase().includes(mot));
+        });
+    }
+    const champRecherche = document.getElementById("recherche-conversation");
+    if (champRecherche) champRecherche.addEventListener("input", filtrerConversations);
+
     // ============================================
     // CRÉER UN ITEM DE CONVERSATION
     // ============================================
-        function creerItemConversation(conv) {
+    function creerItemConversation(conv) {
         const item = document.createElement("div");
         item.className = "conv-item";
+        item.tabIndex = 0;
+        item.setAttribute("role", "button");
         if (conv.user_id === conversationActuelleId) {
             item.classList.add("actif");
         }
-                const nomSur = escapeHtml(conv.username);
-        const initiale = escapeHtml(conv.username.charAt(0).toUpperCase());
-        const apercuBrut = conv.dernier_message.length > 30
-            ? conv.dernier_message.substring(0, 30) + "..."
-            : conv.dernier_message;
-        const apercuSur = escapeHtml(apercuBrut);
+
         const prefixe = conv.dernier_expediteur === user.id ? "Toi : " : "";
+        const apercu = String(conv.dernier_message || "");
 
         const date = new Date(conv.date_dernier);
-        const maintenant = new Date();
-        const diffHeures = (maintenant - date) / (1000 * 60 * 60);
-
+        const diffHeures = (new Date() - date) / (1000 * 60 * 60);
         let dateAffichage;
         if (diffHeures < 24) {
             dateAffichage = date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
@@ -113,99 +134,165 @@ document.addEventListener("DOMContentLoaded", function() {
         } else {
             dateAffichage = date.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
         }
-        item.innerHTML = `
-            <div class="conv-avatar">${initiale}</div>
-            <div class="conv-info">
-                <div class="conv-username">${nomSur}</div>
-                <div class="conv-apercu">${prefixe}${apercuSur}</div>
-            </div>
-            <div class="conv-meta">
-                <span class="conv-date">${dateAffichage}</span>
-                ${conv.nb_non_lus > 0 ? `<span class="conv-badge">${conv.nb_non_lus}</span>` : ""}
-                <button class="conv-supprimer" title="Masquer la conversation" data-user-id="${parseInt(conv.user_id, 10) || 0}">🗑️</button>
-            </div>
-        `;
-        // Clic sur l'item → ouvrir
-        item.addEventListener("click", (e) => {
-            if (e.target.closest(".conv-supprimer")) return; // ne pas ouvrir si on clique sur supprimer
-            ouvrirConversation(conv.user_id, conv.username);
+
+        const avatar = document.createElement("span");
+        avatar.className = "msg-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = String(conv.username || "?").charAt(0).toUpperCase();
+
+        const info = document.createElement("div");
+        info.className = "conv-info";
+
+        const haut = document.createElement("div");
+        haut.className = "conv-ligne";
+        const nom = document.createElement("span");
+        nom.className = "conv-username";
+        nom.textContent = conv.username;
+        const heure = document.createElement("span");
+        heure.className = "conv-date";
+        heure.textContent = dateAffichage;
+        haut.append(nom, heure);
+
+        const bas = document.createElement("div");
+        bas.className = "conv-ligne";
+        const texte = document.createElement("span");
+        texte.className = "conv-apercu";
+        texte.textContent = prefixe + apercu;
+        bas.appendChild(texte);
+        if (conv.nb_non_lus > 0) {
+            const pastille = document.createElement("span");
+            pastille.className = "conv-badge";
+            pastille.textContent = conv.nb_non_lus;
+            pastille.setAttribute("aria-label", conv.nb_non_lus + " messages non lus");
+            bas.appendChild(pastille);
+        }
+
+        info.append(haut, bas);
+        item.append(avatar, info);
+
+        const ouvrir = () => ouvrirConversation(conv.user_id, conv.username);
+        item.addEventListener("click", ouvrir);
+        item.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                ouvrir();
+            }
         });
-        
-        // Clic sur le bouton supprimer
-        const btnSupprimer = item.querySelector(".conv-supprimer");
-        btnSupprimer.addEventListener("click", async (e) => {
-            e.stopPropagation();
-            await masquerConversation(conv.user_id, conv.username);
-        });
-        
+
         return item;
     }
-    
+
     // ===== MASQUER UNE CONVERSATION =====
     async function masquerConversation(userId, username) {
         if (!confirm(`Masquer la conversation avec ${username} ?\n\nElle réapparaîtra si ${username} t'envoie un nouveau message.`)) {
             return;
         }
-        
+
         try {
             const reponse = await fetch(`${API_URL}/messages/conversations/${userId}`, {
                 method: "DELETE",
                 headers
             });
             const data = await reponse.json();
-            
+
             if (!data.success) throw new Error(data.error);
-            
-            // Si la conv était ouverte, on la ferme
+
+            // Si la conversation était ouverte, on la ferme
             if (conversationActuelleId === userId) {
-                conversationActuelleId = null;
-                conversationActuelleUser = null;
-                messagesVide.classList.remove("cache");
-                conversationActive.classList.add("cache");
+                fermerConversation(true);
             }
-            
-            // Rafraîchir la liste
+
             chargerConversations();
         } catch (erreur) {
             alert("Erreur : " + erreur.message);
         }
     }
+
+    // ============================================
+    // ÉCRAN DE CONVERSATION (téléphone : plein écran, retour = liste)
+    // ============================================
+    const ecranEtroit = window.matchMedia("(max-width: 768px)");
+
+    function afficherEcranConversation() {
+        document.body.classList.add("conv-ouverte");
+        // Le bouton « retour » du téléphone ramène à la liste
+        if (ecranEtroit.matches && !(history.state && history.state.conv)) {
+            try { history.pushState({ conv: true }, ""); } catch (e) { /* sans importance */ }
+        }
+    }
+
+    function fermerConversation(depuisBouton) {
+        arreterAutoRefresh();
+        conversationActuelleId = null;
+        conversationActuelleUser = null;
+        document.body.classList.remove("conv-ouverte");
+        conversationActive.classList.add("cache");
+        messagesVide.classList.remove("cache");
+        fermerMenuConversation();
+        if (depuisBouton && history.state && history.state.conv) {
+            try { history.back(); } catch (e) { /* sans importance */ }
+        }
+        chargerConversations();
+    }
+
+    window.addEventListener("popstate", function () {
+        if (document.body.classList.contains("conv-ouverte")) fermerConversation(false);
+    });
+
+    const btnRetourListe = document.getElementById("btn-retour-liste");
+    if (btnRetourListe) btnRetourListe.addEventListener("click", () => fermerConversation(true));
+
+    // Menu « plus d'actions » de la conversation
+    const btnMenuConversation = document.getElementById("btn-menu-conversation");
+    const menuConversation = document.getElementById("menu-conversation");
+    function fermerMenuConversation() {
+        if (!menuConversation) return;
+        menuConversation.classList.add("cache");
+        if (btnMenuConversation) btnMenuConversation.setAttribute("aria-expanded", "false");
+    }
+    if (btnMenuConversation && menuConversation) {
+        btnMenuConversation.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const ouvert = menuConversation.classList.toggle("cache") === false;
+            btnMenuConversation.setAttribute("aria-expanded", ouvert ? "true" : "false");
+        });
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".msg-menu-zone")) fermerMenuConversation();
+        });
+        const btnMasquer = document.getElementById("btn-masquer-conversation");
+        if (btnMasquer) btnMasquer.addEventListener("click", () => {
+            fermerMenuConversation();
+            if (conversationActuelleId) masquerConversation(conversationActuelleId, conversationActuelleUser);
+        });
+    }
+
     // ============================================
     // OUVRIR UNE CONVERSATION
     // ============================================
     async function ouvrirConversation(userId, username) {
         conversationActuelleId = userId;
         conversationActuelleUser = username;
-        
-        // Mettre à jour l'UI
+
         messagesVide.classList.add("cache");
         conversationActive.classList.remove("cache");
-                // En-tête de la conversation
+        afficherEcranConversation();
+
+        // En-tête de la conversation
         const nomAffiche = username || "Ami";
         usernameConversation.textContent = nomAffiche;
         avatarConversation.textContent = nomAffiche.charAt(0).toUpperCase();
-        
-             
-        
-        // Marquer les items actifs
-        document.querySelectorAll(".conv-item").forEach(item => {
-            item.classList.remove("actif");
-        });
-        chargerConversations();  // Recharger pour mettre à jour les actifs
-        
-        // Charger les messages
+
+        // Recharger la liste pour mettre à jour la conversation active
+        chargerConversations();
+
         await chargerMessages(userId);
-        
-        // Marquer comme lu
         await marquerCommeLu(userId);
-        
-        // Démarrer l'auto-refresh
         demarrerAutoRefresh();
-        
-        // Focus sur l'input
-        inputMessage.focus();
+
+        // Sur téléphone, on ne force pas le clavier à s'ouvrir
+        if (!ecranEtroit.matches) inputMessage.focus();
     }
-    
+
     // ============================================
     // CHARGER LES MESSAGES (avec pagination)
     // ============================================
@@ -216,19 +303,22 @@ document.addEventListener("DOMContentLoaded", function() {
             
             if (!data.success) throw new Error(data.error);
             
-            historiqueMessages.innerHTML = "";
-            
+            historiqueMessages.querySelectorAll(":scope > :not(#charger-plus-container)").forEach(el => el.remove());
+
             // Reset des flags de pagination
             aPlusDeMessages = data.has_more;
             plusAncienMessageId = data.plus_ancien_id;
             dernierMessageId = data.data.length > 0 ? data.data[data.data.length - 1].id : 0;
             
             if (data.count === 0) {
-                historiqueMessages.innerHTML = `
-                    <div class="messages-vide" style="flex: 1;">
-                        <p>Aucun message pour l'instant.<br>Envoie le premier ! 👋</p>
-                    </div>
-                `;
+                const vide = document.createElement("div");
+                vide.className = "msg-historique-vide";
+                const ligne1 = document.createElement("p");
+                ligne1.textContent = "Aucun message pour l'instant.";
+                const ligne2 = document.createElement("p");
+                ligne2.textContent = "Envoie le premier.";
+                vide.append(ligne1, ligne2);
+                historiqueMessages.appendChild(vide);
                 if (chargerPlusContainer) chargerPlusContainer.classList.add("cache");
                 return;
             }
@@ -260,7 +350,7 @@ document.addEventListener("DOMContentLoaded", function() {
         
         if (btnChargerPlus) {
             btnChargerPlus.disabled = true;
-            btnChargerPlus.textContent = "⏳ Chargement...";
+            btnChargerPlus.textContent = "Chargement…";
         }
         
         try {
@@ -294,7 +384,7 @@ document.addEventListener("DOMContentLoaded", function() {
         } finally {
             if (btnChargerPlus) {
                 btnChargerPlus.disabled = false;
-                btnChargerPlus.textContent = "⬆️ Charger les messages plus anciens";
+                btnChargerPlus.textContent = "Charger les messages plus anciens";
             }
         }
     }
@@ -306,14 +396,14 @@ document.addEventListener("DOMContentLoaded", function() {
         if (!messages.length) return;
 
         // Le texte « Aucun message pour l'instant » disparaît dès qu'un message arrive
-        historiqueMessages.querySelectorAll(":scope > .messages-vide").forEach(el => el.remove());
+        historiqueMessages.querySelectorAll(":scope > .msg-historique-vide").forEach(el => el.remove());
 
         const fragment = document.createDocumentFragment();
         let derniereDateAffichee = null;
         
         // Récupérer la dernière date affichée si on insère en bas
         if (!enHaut) {
-            const derniersSeps = historiqueMessages.querySelectorAll(".separateur-date span");
+            const derniersSeps = historiqueMessages.querySelectorAll(".msg-date span");
             if (derniersSeps.length > 0) {
                 derniereDateAffichee = derniersSeps[derniersSeps.length - 1].textContent;
             }
@@ -345,8 +435,10 @@ document.addEventListener("DOMContentLoaded", function() {
     // ============================================
     function creerSeparateurDate(dateStr) {
         const sep = document.createElement("div");
-        sep.className = "separateur-date";
-        sep.innerHTML = `<span>${dateStr}</span>`;
+        sep.className = "msg-date";
+        const mot = document.createElement("span");
+        mot.textContent = dateStr;
+        sep.appendChild(mot);
         return sep;
     }
     
@@ -377,116 +469,170 @@ document.addEventListener("DOMContentLoaded", function() {
     // ============================================
     // CRÉER UN MESSAGE AVEC AVATAR
     // ============================================
-       function creerMessageAvecAvatar(msg) {
-    const ligne = document.createElement("div");
-    const estMoi = msg.expediteur_id === user.id;
-    ligne.className = "message-ligne " + (estMoi ? "moi" : "lui");
-    
-    const initiale = msg.expediteur_username 
-        ? msg.expediteur_username.charAt(0).toUpperCase() 
-        : "?";
-    
-    const date = new Date(msg.date);
-    const heureStr = date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-    
-    // Contenu : audio (custom) ou texte
-    let contenuHTML;
-    if (msg.audio_url) {
-        contenuHTML = `
-            <div class="audio-player" data-src="${escapeHtml(msg.audio_url)}">
-                <button class="audio-btn-play" title="Lire">
-                    <span class="audio-play-icon">▶</span>
-                </button>
-                <div class="audio-progress">
-                    <div class="audio-progress-bar"></div>
-                </div>
-                <span class="audio-time">0:00</span>
-            </div>
-        `;
-    } else {
-        contenuHTML = escapeHtml(msg.contenu);
+function creerIconeMsg(nom, classeSup) {
+        const i = document.createElement("i");
+        i.className = "ico ico-" + nom + (classeSup ? " " + classeSup : "");
+        i.setAttribute("aria-hidden", "true");
+        return i;
     }
-    
-    ligne.innerHTML = `
-        <div class="message-avatar">${initiale}</div>
-        <div class="message-contenu">
-            <div class="message-bulle ${estMoi ? "moi" : "lui"}">
-                ${contenuHTML}
-            </div>
-                        <div class="message-statut">
-                <span>${heureStr}</span>
-                ${estMoi ? `<span class="coche ${msg.lu ? "lu" : ""}" data-id="${Number(msg.id) || 0}" title="${msg.lu ? "Lu" : "Envoyé"}">${msg.lu ? "✓✓" : "✓"}</span>` : ""}
-            </div>
-        </div>
-    `;
-    // Réactions sous la bulle
-    const conteneurReactions = document.createElement("div");
-    conteneurReactions.className = "reactions-message";
-    const emojis = ["👍", "❤️", "😂"];
-    const reactions = msg.reactions || [];
-    const maReaction = reactions.find(r => r.user_id === user.id);
 
-    emojis.forEach(emoji => {
-        const nb = reactions.filter(r => r.emoji === emoji).length;
-        const btn = document.createElement("button");
-        btn.className = "btn-reaction" + (maReaction && maReaction.emoji === emoji ? " active" : "");
-        btn.dataset.messageId = msg.id;
-        btn.dataset.emoji = emoji;
-        btn.textContent = nb > 0 ? `${emoji} ${nb}` : emoji;
-        conteneurReactions.appendChild(btn);
+    // Accusé de réception : une coche discrète, ou « Lu » quand l'autre a ouvert le message
+    function majCoche(coche, lu) {
+        coche.textContent = "";
+        coche.classList.toggle("lu", !!lu);
+        coche.title = lu ? "Lu" : "Envoyé";
+        if (lu) {
+            coche.textContent = "Lu";
+        } else {
+            coche.appendChild(creerIconeMsg("valider"));
+        }
+    }
+
+    // Réactions proposées (le serveur n'accepte que ces trois valeurs)
+    const REACTIONS = [
+        { emoji: "\u2764\uFE0F", icone: "coeur", libelle: "J'aime", propose: true },
+        { emoji: "\uD83D\uDC4D", icone: "pouce", libelle: "D'accord", propose: true },
+        { emoji: "\uD83D\uDE02", icone: "rire", libelle: "Drôle", propose: false }
+    ];
+
+    function creerMessageAvecAvatar(msg) {
+        const ligne = document.createElement("div");
+        const estMoi = msg.expediteur_id === user.id;
+        ligne.className = "msg-ligne " + (estMoi ? "moi" : "lui");
+
+        const contenu = document.createElement("div");
+        contenu.className = "msg-contenu";
+
+        // Bulle : vocal ou texte
+        const bulle = document.createElement("div");
+        bulle.className = "msg-bulle " + (estMoi ? "moi" : "lui");
+        let audioPlayer = null;
+        if (msg.audio_url) {
+            audioPlayer = document.createElement("div");
+            audioPlayer.className = "msg-audio";
+            audioPlayer.dataset.src = msg.audio_url;
+            const btnPlay = document.createElement("button");
+            btnPlay.type = "button";
+            btnPlay.className = "msg-audio-play";
+            btnPlay.title = "Lire";
+            btnPlay.setAttribute("aria-label", "Lire le message vocal");
+            btnPlay.appendChild(creerIconeMsg("lecture", "audio-play-icon"));
+            const piste = document.createElement("div");
+            piste.className = "msg-audio-piste";
+            const barre = document.createElement("div");
+            barre.className = "msg-audio-barre";
+            piste.appendChild(barre);
+            const duree = document.createElement("span");
+            duree.className = "msg-audio-temps";
+            duree.textContent = "0:00";
+            audioPlayer.append(btnPlay, piste, duree);
+            bulle.appendChild(audioPlayer);
+        } else {
+            bulle.textContent = msg.contenu;
+        }
+
+        // Heure, accusé de lecture, actions
+        const statut = document.createElement("div");
+        statut.className = "msg-statut";
+        const heure = document.createElement("span");
+        heure.className = "msg-heure";
+        heure.textContent = new Date(msg.date).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+        statut.appendChild(heure);
+
+        if (estMoi) {
+            const coche = document.createElement("span");
+            coche.className = "coche";
+            coche.dataset.id = Number(msg.id) || 0;
+            majCoche(coche, msg.lu);
+            statut.appendChild(coche);
+        }
+
+        if (estMoi && msg.id) {
+            const btnSupprimer = document.createElement("button");
+            btnSupprimer.type = "button";
+            btnSupprimer.className = "btn-supprimer-message msg-action";
+            btnSupprimer.dataset.id = msg.id;
+            btnSupprimer.title = "Supprimer ce message";
+            btnSupprimer.setAttribute("aria-label", "Supprimer ce message");
+            btnSupprimer.appendChild(creerIconeMsg("corbeille"));
+            statut.appendChild(btnSupprimer);
+        }
+
+        if (!estMoi && msg.id) {
+            const btnSignaler = document.createElement("button");
+            btnSignaler.type = "button";
+            btnSignaler.className = "btn-signaler-message msg-action";
+            btnSignaler.dataset.id = msg.id;
+            btnSignaler.title = "Signaler ce message";
+            btnSignaler.setAttribute("aria-label", "Signaler ce message");
+            btnSignaler.appendChild(creerIconeMsg("drapeau"));
+            statut.appendChild(btnSignaler);
+        }
+
+        // Réactions
+        const conteneurReactions = document.createElement("div");
+        conteneurReactions.className = "msg-reactions";
+        const reactions = msg.reactions || [];
+        const maReaction = reactions.find(r => r.user_id === user.id);
+        REACTIONS.forEach(r => {
+            const nb = reactions.filter(x => x.emoji === r.emoji).length;
+            if (!r.propose && nb === 0) return;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn-reaction"
+                + (maReaction && maReaction.emoji === r.emoji ? " active" : "")
+                + (nb > 0 ? " a-compte" : "");
+            btn.dataset.messageId = msg.id;
+            btn.dataset.emoji = r.emoji;
+            btn.title = r.libelle;
+            btn.setAttribute("aria-label", r.libelle + (nb > 0 ? " (" + nb + ")" : ""));
+            btn.appendChild(creerIconeMsg(r.icone));
+            if (nb > 0) {
+                const compte = document.createElement("span");
+                compte.textContent = nb;
+                btn.appendChild(compte);
+            }
+            conteneurReactions.appendChild(btn);
+        });
+
+        contenu.append(bulle, conteneurReactions, statut);
+        ligne.appendChild(contenu);
+
+        if (audioPlayer) initialiserAudioPlayer(audioPlayer);
+
+        return ligne;
+    }
+
+    // Un appui sur un message montre ses actions (réagir, supprimer, signaler)
+    historiqueMessages.addEventListener("click", function (e) {
+        if (e.target.closest("button, a, .msg-audio-piste")) return;
+        const ligne = e.target.closest(".msg-ligne");
+        const deja = ligne && ligne.classList.contains("ouvert");
+        historiqueMessages.querySelectorAll(".msg-ligne.ouvert").forEach(el => el.classList.remove("ouvert"));
+        if (ligne && !deja) ligne.classList.add("ouvert");
     });
 
-    ligne.querySelector(".message-contenu").appendChild(conteneurReactions);
-        // Bouton supprimer : uniquement sur mes propres messages
-    if (estMoi && msg.id) {
-        const statut = ligne.querySelector(".message-statut");
-        const btnSupprimer = document.createElement("button");
-        btnSupprimer.className = "btn-supprimer-message";
-        btnSupprimer.dataset.id = msg.id;
-        btnSupprimer.title = "Supprimer ce message";
-        btnSupprimer.textContent = "🗑️";
-        statut.appendChild(btnSupprimer);
-    }
-
-    // Bouton signaler : uniquement sur les messages des autres
-    if (!estMoi && msg.id) {
-        const statutAutre = ligne.querySelector(".message-statut");
-        const btnSignaler = document.createElement("button");
-        btnSignaler.className = "btn-signaler-message";
-        btnSignaler.dataset.id = msg.id;
-        btnSignaler.title = "Signaler ce message";
-        btnSignaler.setAttribute("aria-label", "Signaler ce message");
-        btnSignaler.textContent = "🚩";
-        statutAutre.appendChild(btnSignaler);
-    }
-    
-    // Initialiser le lecteur audio custom si présent
-    const audioPlayer = ligne.querySelector(".audio-player");
-    if (audioPlayer) {
-        initialiserAudioPlayer(audioPlayer);
-    }
-    
-    return ligne;
-}
-    
 // ============================================
 // LECTEUR AUDIO CUSTOM
 // ============================================
 function initialiserAudioPlayer(container) {
-    const btnPlay = container.querySelector(".audio-btn-play");
+    const btnPlay = container.querySelector(".msg-audio-play");
     const iconPlay = container.querySelector(".audio-play-icon");
-    const progressBar = container.querySelector(".audio-progress-bar");
-    const timeDisplay = container.querySelector(".audio-time");
+    const progressBar = container.querySelector(".msg-audio-barre");
+    const timeDisplay = container.querySelector(".msg-audio-temps");
     const src = container.dataset.src;
-    
+
+    function montrerIcone(nom) {
+        iconPlay.className = "ico ico-" + nom + " audio-play-icon";
+    }
+
     // Audio caché
     const audio = new Audio(src);
     audio.preload = "metadata";
-    
+
     let isPlaying = false;
-    
-    // Charger la durée
-       // Durée : parfois inconnue au départ (WebM), on la calcule en lisant
+
+    // Durée : parfois inconnue au départ (WebM), on la calcule en lisant
     audio.addEventListener("loadedmetadata", () => {
         if (isFinite(audio.duration)) {
             timeDisplay.textContent = formaterDuree(audio.duration);
@@ -498,46 +644,46 @@ function initialiserAudioPlayer(container) {
             timeDisplay.textContent = formaterDuree(audio.duration);
         }
     });
-    
+
     // Play / Pause
     btnPlay.addEventListener("click", () => {
         if (isPlaying) {
             audio.pause();
         } else {
             // Arrêter les autres lecteurs
-            document.querySelectorAll(".audio-player audio").forEach(a => a.pause());
+            document.querySelectorAll(".msg-audio audio").forEach(a => a.pause());
             audio.play();
         }
     });
-    
+
     audio.addEventListener("play", () => {
         isPlaying = true;
-        iconPlay.textContent = "⏸";
+        montrerIcone("pause");
     });
-    
+
     audio.addEventListener("pause", () => {
         isPlaying = false;
-        iconPlay.textContent = "▶";
+        montrerIcone("lecture");
     });
-    
+
     audio.addEventListener("ended", () => {
         isPlaying = false;
-        iconPlay.textContent = "▶";
+        montrerIcone("lecture");
         progressBar.style.width = "0%";
         timeDisplay.textContent = formaterDuree(audio.duration);
     });
-    
+
     // Progression
-        audio.addEventListener("timeupdate", () => {
+    audio.addEventListener("timeupdate", () => {
         if (isFinite(audio.duration) && audio.duration > 0) {
             const progression = (audio.currentTime / audio.duration) * 100;
             progressBar.style.width = progression + "%";
         }
         timeDisplay.textContent = formaterDuree(audio.currentTime);
     });
-    
-    // Clic sur la barre → seek
-    container.querySelector(".audio-progress").addEventListener("click", (e) => {
+
+    // Clic sur la barre : aller à cet endroit
+    container.querySelector(".msg-audio-piste").addEventListener("click", (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         const pourcentage = (e.clientX - rect.left) / rect.width;
         if (audio.duration) {
@@ -562,7 +708,7 @@ function formaterDuree(secondes) {
 
         if (!confirm("Supprimer ce message ?")) return;
 
-        const ligne = btn.closest(".message-ligne");
+        const ligne = btn.closest(".msg-ligne");
         btn.disabled = true;
 
         try {
@@ -729,14 +875,12 @@ function formaterDuree(secondes) {
         cycleRefresh();
     });
 
-    // Passe les coches de ✓ à ✓✓ pour les messages que l'autre a lus
+    // Passe les coches à « Lu » pour les messages que l'autre a lus
     function appliquerAccusesLecture(ids) {
         ids.forEach(id => {
             const coche = historiqueMessages.querySelector(`.coche[data-id="${Number(id)}"]`);
             if (coche && !coche.classList.contains("lu")) {
-                coche.classList.add("lu");
-                coche.textContent = "✓✓";
-                coche.title = "Lu";
+                majCoche(coche, true);
             }
         });
     }
@@ -804,14 +948,15 @@ function formaterDuree(secondes) {
     
     // Fermer avec Échap
     document.addEventListener("keydown", function(e) {
-        if (e.key === "Escape" && !modaleNouveauMessage.classList.contains("cache")) {
-            fermerModale();
+        if (e.key === "Escape") {
+            fermerMenuConversation();
+            if (!modaleNouveauMessage.classList.contains("cache")) fermerModale();
         }
     });
     
     async function ouvrirModale() {
         modaleNouveauMessage.classList.remove("cache");
-        listeAmisModale.innerHTML = `<p style="text-align: center; padding: 20px; color: var(--couleur-texte-clair);">Chargement...</p>`;
+        listeAmisModale.innerHTML = '<p class="msg-feuille-etat">Chargement…</p>';
         
         try {
             const reponse = await fetch(`${API_URL}/amis`, { headers });
@@ -820,12 +965,7 @@ function formaterDuree(secondes) {
             if (!data.success) throw new Error(data.error);
             
             if (data.count === 0) {
-                listeAmisModale.innerHTML = `
-                    <div class="amis-modale-vide">
-                        Tu n'as pas encore d'amis.<br>
-                        Va sur <a href="amis.html">Mes amis</a> pour en ajouter !
-                    </div>
-                `;
+                listeAmisModale.innerHTML = '<p class="msg-feuille-etat">Tu n\'as pas encore d\'amis. <a href="amis.html">Ajouter des amis</a></p>';
                 return;
             }
             
@@ -834,32 +974,41 @@ function formaterDuree(secondes) {
                 listeAmisModale.appendChild(creerAmiModale(ami));
             });
         } catch (erreur) {
-            listeAmisModale.innerHTML = `<div class="amis-modale-vide">Erreur de chargement</div>`;
+            listeAmisModale.innerHTML = '<p class="msg-feuille-etat">Impossible de charger tes amis.</p>';
         }
     }
     
     function creerAmiModale(ami) {
-        const item = document.createElement("div");
-        item.className = "ami-modale";
-        
-        const initiale = ami.username.charAt(0).toUpperCase();
-        
-            item.innerHTML = `
-            <div class="conv-avatar">${escapeHtml(ami.username.charAt(0).toUpperCase())}</div>
-            <div class="ami-modale-info">
-                <div class="ami-modale-nom">${escapeHtml(ami.username)}</div>
-                <div class="ami-modale-email">${escapeHtml(ami.email)}</div>
-            </div>
-        `;
-        
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "ami-modale msg-feuille-ligne";
+
+        const avatar = document.createElement("span");
+        avatar.className = "msg-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = String(ami.username || "?").charAt(0).toUpperCase();
+
+        const texte = document.createElement("span");
+        texte.className = "msg-feuille-texte";
+        const nom = document.createElement("span");
+        nom.className = "ami-modale-nom";
+        nom.textContent = ami.username;
+        texte.appendChild(nom);
+        if (ami.email) {
+            const email = document.createElement("span");
+            email.className = "ami-modale-email";
+            email.textContent = ami.email;
+            texte.appendChild(email);
+        }
+
+        item.append(avatar, texte);
         item.addEventListener("click", () => {
             fermerModale();
             ouvrirConversation(ami.id, ami.username);
         });
-        
         return item;
     }
-    
+
     function fermerModale() {
         modaleNouveauMessage.classList.add("cache");
     }
@@ -914,7 +1063,6 @@ function formaterDuree(secondes) {
         lireParametresURL();
     });
     
-    console.log("✅ Page messages initialisée pour", user.username);
         // ============================================
     // MESSAGES VOCAUX
     // ============================================
@@ -988,7 +1136,7 @@ function formaterDuree(secondes) {
                 
             } catch (erreur) {
                 console.error("Erreur micro:", erreur);
-                alert("❌ Impossible d'accéder au micro. Vérifie tes permissions.");
+                alert("Impossible d'accéder au micro. Vérifie les autorisations de ton navigateur.");
             }
         });
     }
@@ -1023,7 +1171,6 @@ function formaterDuree(secondes) {
             if (!conversationActuelleId) return;
             
             btnEnvoyerAudio.disabled = true;
-            btnEnvoyerAudio.textContent = "⏳";
             
             // Si l'enregistrement est encore en cours, l'arrêter et attendre
             if (mediaRecorder && mediaRecorder.state !== "inactive") {
@@ -1046,9 +1193,8 @@ function formaterDuree(secondes) {
             
             // Maintenant, audioBlob devrait être rempli
             if (!audioBlob) {
-                alert("❌ Aucun enregistrement à envoyer");
+                alert("Aucun enregistrement à envoyer.");
                 btnEnvoyerAudio.disabled = false;
-                btnEnvoyerAudio.textContent = "✅";
                 return;
             }
             
@@ -1090,10 +1236,9 @@ function formaterDuree(secondes) {
                 chargerConversations();
                 
             } catch (erreur) {
-                alert("❌ " + erreur.message);
+                alert("Erreur : " + erreur.message);
             } finally {
                 btnEnvoyerAudio.disabled = false;
-                btnEnvoyerAudio.textContent = "✅";
             }
         });
     }

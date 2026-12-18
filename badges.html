@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/icones.css">
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/ecrans.css">
+    <link rel="stylesheet" href="css/badges.css">
     <link rel="stylesheet" href="css/partage.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
@@ -28,15 +29,20 @@
         </div>
     </header>
 
-    <main class="conteneur">
+    <main class="conteneur badges-page">
 
-        <h1 class="titre-page">🏆 Badges</h1>
-        <p class="sous-titre-page">
-            Débloque des badges en jouant au quiz et en battant tes records.
-        </p>
+        <h1 class="titre-page titre-page-pc">Badges</h1>
 
-        <div id="resume-badges" class="resume-badges">
-            <p id="compteur-badges">Chargement...</p>
+        <div id="resume-badges" class="badges-resume">
+            <p id="compteur-badges" class="badges-compteur"><span class="chiffre-grand">0</span><span class="badges-sur">sur 16</span></p>
+            <p class="badges-sous">badges débloqués</p>
+            <div class="barre-fine"><span id="barre-badges"></span></div>
+        </div>
+
+        <div id="filtres-badges" class="puces" role="group" aria-label="Filtrer les badges">
+            <button type="button" class="puce actif" data-filtre="tous" aria-pressed="true">Tous</button>
+            <button type="button" class="puce" data-filtre="debloques" aria-pressed="false">Débloqués</button>
+            <button type="button" class="puce" data-filtre="verrouilles" aria-pressed="false">Verrouillés</button>
         </div>
 
         <div id="liste-badges" class="liste-badges"></div>
@@ -44,7 +50,7 @@
     </main>
 
 <script src="js/avatar-utils.js"></script>
-     <script src="js/config.js"></script>       <!-- ← NOUVEAU -->
+     <script src="js/config.js"></script>       
     <script src="js/chargement.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/navigation.js"></script>

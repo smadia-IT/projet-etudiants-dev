@@ -1,0 +1,56 @@
+/* ============================================================
+   SUJET DU FORUM
+   Même langage que le Forum : texte sur fond, filets fins, un seul accent.
+   ============================================================ */
+
+.sujet-page { max-width: 760px; }
+
+.sujet-chargement { margin: 40px 0; text-align: center; font-size: 15px; color: var(--texte-clair); }
+
+/* Lien « Forum » : seulement sur grand écran (sur téléphone, la flèche de l'en-tête suffit) */
+.sujet-retour-pc { display: none; align-items: center; gap: 6px; margin: 0 0 18px; font-size: 15px; font-weight: 500; color: var(--texte-clair); text-decoration: none; }
+.sujet-retour-pc:hover { color: var(--accent-texte); text-decoration: none; }
+.sujet-retour-pc .ico { font-size: 20px; }
+@media (min-width: 769px) { .sujet-retour-pc { display: inline-flex; } }
+
+/* Sujet principal */
+.fil-sujet { padding: 4px 0 24px; border-bottom: 1px solid var(--filet); }
+.fil-sujet .tag { height: 24px; margin: 0 0 10px; }
+.sujet-titre-page { margin: 0 0 18px; padding: 0; border: none; font-family: var(--police-serif); font-size: 30px; line-height: 36px; font-weight: 400; color: var(--texte); overflow-wrap: anywhere; }
+
+.fil-auteur { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 20px; }
+.fil-auteur-lien { display: flex; align-items: center; gap: 12px; min-width: 0; color: inherit; text-decoration: none; }
+.fil-auteur-lien:hover { text-decoration: none; }
+.sujet-avatar-zone { flex: none; display: block; }
+.sujet-avatar-zone .avatar-utilisateur-initiale, .sujet-avatar-zone .avatar-utilisateur-photo { width: 44px; height: 44px; font-size: 18px; }
+.fil-auteur-texte { display: flex; flex-direction: column; min-width: 0; }
+.fil-auteur-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--texte); }
+.fil-auteur-lien:hover .fil-auteur-nom { color: var(--accent-texte); }
+.fil-auteur-date { font-size: 13.5px; line-height: 19px; color: var(--texte-discret); }
+
+.fil-contenu { font-size: 16.5px; line-height: 27px; color: var(--texte); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Réponses */
+.fil-reponses { padding: 22px 0 8px; }
+.fil-reponses .titre-section { margin: 0 0 4px; }
+
+.com-ligne { padding: 16px 0; }
+.com-entete { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+.com-auteur { display: flex; align-items: center; gap: 10px; min-width: 0; color: inherit; text-decoration: none; }
+.com-auteur:hover { text-decoration: none; }
+.com-auteur .avatar-utilisateur-initiale, .com-auteur .avatar-utilisateur-photo { width: 36px; height: 36px; font-size: 15px; flex: none; }
+.com-auteur-texte { display: flex; flex-direction: column; min-width: 0; }
+.com-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--texte); }
+.com-date { font-size: 13px; line-height: 18px; color: var(--texte-discret); }
+.com-texte { margin: 0; padding-left: 46px; font-size: 15.5px; line-height: 24px; color: var(--texte); white-space: pre-wrap; overflow-wrap: anywhere; }
+.com-vide { margin: 0; padding: 22px 0 10px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+
+#form-commentaire { margin-top: 22px; }
+#form-commentaire .btn-primaire, .sujet-connexion .btn-primaire { width: auto; padding: 0 28px; }
+.sujet-connexion { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--filet); }
+.sujet-connexion p { margin: 0 0 14px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+
+@media (max-width: 480px) {
+    .com-texte { padding-left: 0; }
+}
+.fil-sujet .tag[hidden] { display: none; }

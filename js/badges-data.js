@@ -5,111 +5,110 @@ const BADGES = [
     {
         id: "premier-pas",
         nom: "Premier pas",
-        icone: "🥇",
+        icone: "medaille",
         description: "Jouer ta première partie",
         condition: (stats) => stats.partiesJouees >= 1
     },
     {
         id: "en-feu",
         nom: "En feu",
-        icone: "🔥",
-        description: "Réaliser une série de 5 bonnes réponses",
+        icone: "flamme",
+        description: "Série de 5 bonnes réponses",
         condition: (stats) => stats.meilleurStreak >= 5
     },
-        {
+    {
+        id: "sur-une-lancee",
+        nom: "Sur une lancée",
+        icone: "fusee",
+        description: "Série de 10 bonnes réponses",
+        condition: (stats) => stats.meilleurStreak >= 10
+    },
+    {
         id: "precis",
         nom: "Précis",
-        icone: "🎯",
-        description: "Répondre à 20 questions dans une partie avec 1 vie perdue maximum",
+        icone: "viseur",
+        description: "20 questions avec 1 vie perdue maximum",
         condition: (stats) => stats.questionsRepondues >= 20 && stats.viesPerdues <= 1
     },
     {
         id: "apprenti",
         nom: "Apprenti",
-        icone: "🎓",
+        icone: "diplome",
         description: "Jouer 10 parties",
         condition: (stats) => stats.partiesJouees >= 10
     },
     {
         id: "cent-points",
         nom: "Cent points",
-        icone: "💯",
+        icone: "diamant",
         description: "Atteindre 100 points en une partie",
         condition: (stats) => stats.meilleurScore >= 100
     },
     {
-        id: "sur-une-lancee",
-        nom: "Sur une lancée",
-        icone: "🚀",
-        description: "Réaliser une série de 10 bonnes réponses",
-        condition: (stats) => stats.meilleurStreak >= 10
-    },
-    {
         id: "accro",
         nom: "Accro",
-        icone: "🎮",
+        icone: "manette",
         description: "Jouer 25 parties",
         condition: (stats) => stats.partiesJouees >= 25
     },
     {
         id: "savant",
         nom: "Savant",
-        icone: "🧠",
+        icone: "cerveau",
         description: "Atteindre 500 points en une partie",
         condition: (stats) => stats.meilleurScore >= 500
     },
-        {
+    {
         id: "invincible",
         nom: "Invincible",
-        icone: "🛡️",
-        description: "Répondre à 20 questions dans une partie sans perdre une seule vie",
+        icone: "bouclier",
+        description: "20 questions sans perdre une vie",
         condition: (stats) => stats.questionsRepondues >= 20 && stats.viesPerdues === 0
     },
     {
         id: "legende",
         nom: "Légende",
-        icone: "💎",
+        icone: "badge",
         description: "Atteindre 1000 points en une partie",
         condition: (stats) => stats.meilleurScore >= 1000
     },
     {
         id: "marathonien",
         nom: "Marathonien",
-        icone: "🏃",
+        icone: "horloge",
         description: "Jouer 50 parties",
         condition: (stats) => stats.partiesJouees >= 50
     },
     {
         id: "maitre",
         nom: "Maître",
-        icone: "👑",
+        icone: "trophee",
         description: "Atteindre 2000 points en une partie",
         condition: (stats) => stats.meilleurScore >= 2000
     },
-
-        {
+    {
         id: "coffre-regulier",
         nom: "Coffre Régulier",
-        description: "Tu as ouvert ton coffre 2 jours d'affilée !",
-        icone: "🥉"
+        description: "Ouvrir le coffre 2 jours de suite",
+        icone: "cadeau"
     },
     {
         id: "coffre-assidu",
         nom: "Coffre Assidu",
-        description: "Tu as ouvert ton coffre 5 jours d'affilée !",
-        icone: "🥈"
+        description: "Ouvrir le coffre 5 jours de suite",
+        icone: "cadeau"
     },
     {
         id: "coffre-legende",
         nom: "Légende des Coffres",
-        description: "Tu as ouvert ton coffre 7 jours d'affilée ! Incroyable !",
-        icone: "🥇"
+        description: "Ouvrir le coffre 7 jours de suite",
+        icone: "cadeau"
     },
-        {
+    {
         id: "curieux",
         nom: "Curieux",
-        description: "Tu as utilisé le chatbot d'aide !",
-        icone: "🧐"
+        description: "Utiliser l’assistant d’aide",
+        icone: "aide"
     }
 ];
 
@@ -160,13 +159,25 @@ function afficherNotificationBadge(badge) {
     
     const notif = document.createElement("div");
     notif.className = "notification-badge";
-    notif.innerHTML = `
-        <span class="notif-icone">${badge.icone}</span>
-        <div class="notif-texte">
-            <span class="notif-titre">🎉 Badge débloqué !</span>
-            <span class="notif-nom">${badge.nom}</span>
-        </div>
-    `;
+    notif.setAttribute("role", "status");
+    const icone = document.createElement("span");
+    icone.className = "notif-icone";
+    const pictogramme = document.createElement("i");
+    pictogramme.className = "ico ico-" + (badge.icone || "medaille");
+    pictogramme.setAttribute("aria-hidden", "true");
+    icone.appendChild(pictogramme);
+    const texte = document.createElement("div");
+    texte.className = "notif-texte";
+    const titre = document.createElement("span");
+    titre.className = "notif-titre";
+    titre.textContent = "Badge débloqué";
+    const nom = document.createElement("span");
+    nom.className = "notif-nom";
+    nom.textContent = badge.nom;
+    texte.appendChild(titre);
+    texte.appendChild(nom);
+    notif.appendChild(icone);
+    notif.appendChild(texte);
     document.body.appendChild(notif);
     
     setTimeout(() => {

@@ -1,0 +1,61 @@
+/* ============================================================
+   PARAMÈTRES (d'après la maquette 14)
+   Groupes de lignes sans cadre coloré, un seul accent, rouge seulement pour les actions destructrices.
+   ============================================================ */
+
+.param-page { max-width: 640px; }
+.param-page .titre-section { margin: 28px 0 10px; }
+.param-page .titre-section:first-of-type { margin-top: 20px; }
+.param-statut { margin: 12px 0 0; }
+
+/* Ligne profil */
+.param-profil {
+    display: flex; align-items: center; gap: 16px; min-height: 70px; padding: 0 16px; box-sizing: border-box;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte); color: var(--texte); text-decoration: none;
+}
+.param-profil:hover { background: var(--relief); text-decoration: none; }
+.param-profil-avatar { flex: none; line-height: 0; }
+.param-profil-avatar .avatar-utilisateur-initiale, .param-profil-avatar .avatar-utilisateur-photo { width: 32px; height: 32px; font-size: 14px; }
+.param-profil-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.param-profil-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; line-height: 24px; font-weight: 600; }
+.param-profil-sous { font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.param-visiteur { padding: 18px 16px; background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte); }
+.param-visiteur p { margin: 0 0 14px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.param-visiteur-boutons { display: flex; flex-wrap: wrap; gap: 10px; }
+.param-visiteur .btn-primaire, .param-visiteur .btn-contour { width: auto; padding: 0 22px; }
+
+/* Contrôle segmenté Sombre / Clair / Auto */
+.param-segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 3px; box-sizing: border-box; min-height: 50px; background: var(--carte); border: 1px solid var(--filet); border-radius: 16px; }
+.param-segment {
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; margin: 0; padding: 0 8px;
+    background: none; border: none; border-radius: 12px; color: var(--texte-clair); font-family: var(--police-principale); font-size: 16px; font-weight: 400; cursor: pointer;
+}
+.param-segment .ico { font-size: 21px; }
+.param-segment[aria-checked="true"] { background: var(--relief); color: var(--texte); font-weight: 600; }
+.param-segment:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Lignes à deux textes */
+.param-page .ligne-liste { min-height: 49px; font-size: 16.5px; }
+.param-ligne-fixe { min-height: 62px !important; cursor: default; }
+.param-ligne-fixe:hover { background: none; }
+.param-deux-lignes { display: flex; flex-direction: column; }
+.param-titre-ligne { font-size: 16.5px; line-height: 24px; color: var(--texte); }
+.param-sous-ligne { font-size: 15px; line-height: 21px; color: var(--texte-clair); }
+.param-lien-action {
+    flex: none; margin: 0; padding: 8px 0 8px 12px; background: none; border: none; color: var(--accent-texte);
+    font-family: var(--police-principale); font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.param-lien-action:disabled { opacity: 0.5; cursor: default; }
+.param-lien-action.cache { display: none; }
+
+/* Feuille de confirmation / d'aide */
+.param-feuille-texte { margin: 0 0 14px; font-size: 15.5px; line-height: 23px; color: var(--texte-clair); }
+.param-feuille-liste { margin: 0 0 16px; padding-left: 22px; font-size: 15.5px; line-height: 24px; color: var(--texte-clair); }
+.param-feuille-liste li + li { margin-top: 6px; }
+.param-feuille-titre-groupe { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--texte); }
+.param-feuille-actions { display: flex; gap: 12px; margin-top: 6px; }
+body .param-feuille-actions .btn-primaire, body .param-feuille-actions .btn-secondaire, body .param-feuille-actions .btn-contour { width: auto; flex: 1; padding: 0 16px; }
+body .param-feuille-actions .btn-danger-plein { background: var(--danger); color: var(--sur-accent); border: none; }
+.param-feuille-lien { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--accent-texte); font-weight: 600; text-decoration: none; }
+.param-feuille-lien:hover { text-decoration: underline; }
+body .param-visiteur .btn-primaire, body .param-visiteur .btn-contour { min-height: 50px; border-radius: 16px; font-size: 15.5px; }

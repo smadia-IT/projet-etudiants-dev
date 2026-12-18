@@ -1,0 +1,109 @@
+/* ============================================================
+   CONNEXION / INSCRIPTION
+   Page autonome : pas de barre du bas, pas de menu.
+   Téléphone : une colonne. Ordinateur : colonne de présentation
+   à gauche, formulaire à droite.
+   Classes en « cx- » pour ne pas croiser les anciennes règles.
+   ============================================================ */
+
+body.page-auth { padding-bottom: 0; padding-left: 0; min-height: 100vh; }
+
+.cx-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+
+/* ---------- Logo ---------- */
+body .cx-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--texte); font-size: 16px; font-weight: 600; line-height: 1; text-decoration: none; }
+body .cx-logo:hover { text-decoration: none; opacity: 1; }
+.cx-logo-mobile { margin: 0 0 40px; }
+
+/* ---------- Colonne de présentation (ordinateur) ---------- */
+.cx-marque { display: none; }
+
+/* ---------- Colonne du formulaire ---------- */
+.cx-colonne { flex: 1; display: flex; justify-content: center; padding: calc(28px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom)); }
+.cx-contenu { width: 100%; max-width: 420px; }
+
+body .cx-titre { margin: 0 0 8px; font-family: var(--police-serif); font-size: 32px; line-height: 38px; font-weight: 400; color: var(--texte); text-align: left; }
+.cx-sous-titre { margin: 0 0 28px; font-size: 16px; line-height: 24px; color: var(--texte-clair); }
+.cx-sous-titre strong { color: var(--texte); font-weight: 600; }
+.cx-sous-titre-feuille { margin-bottom: 20px; font-size: 15px; line-height: 22px; }
+
+.cx-form { margin: 0; }
+.cx-form .champ-bloc { margin-bottom: 20px; }
+.cx-form .champ-bloc input, .cx-form .champ-bloc select { box-shadow: none; }
+.cx-form .champ-bloc input:focus, .cx-form .champ-bloc select:focus { box-shadow: none; border-color: var(--accent); }
+.cx-form .champ-bloc [aria-invalid="true"], .cx-form .champ-bloc [aria-invalid="true"]:focus { border-color: var(--danger); }
+
+/* Boutons : pleine largeur dans le formulaire (bat les anciennes règles) */
+body .cx-form .btn-primaire, body .cx-actions .btn-primaire, body .cx-actions-colonne .btn-primaire { width: 100%; min-height: 50px; margin: 8px 0 0; }
+body .cx-actions .btn-contour, body .cx-actions-colonne .btn-contour { min-height: 50px; padding: 0 22px; border-radius: 16px; font-size: 15.5px; }
+
+/* ---------- Mot de passe avec œil ---------- */
+.cx-mdp { position: relative; }
+.cx-mdp input { padding-right: 52px; }
+body .cx-oeil {
+    position: absolute; top: 0; right: 0; width: 48px; height: 48px; padding: 0; margin: 0; display: grid; place-items: center;
+    background: transparent; border: none; border-radius: 0 14px 14px 0; color: var(--texte-discret); font-size: 22px; cursor: pointer;
+}
+body .cx-oeil:hover { color: var(--texte); background: transparent; }
+
+/* Force du mot de passe */
+.cx-force { margin: 10px 0 0; height: 4px; }
+.cx-force > span { width: 0; background: var(--danger); }
+.cx-force.moyen > span { background: var(--or); }
+.cx-force.fort > span { background: var(--debutant); }
+.cx-regle[hidden] { display: none; }
+.cx-regle { margin: 8px 0 0; font-size: 13.5px; line-height: 19px; color: var(--texte-discret); }
+
+/* Erreurs sous un champ et message général */
+.cx-erreur { margin: 6px 0 0; font-size: 13.5px; line-height: 19px; color: var(--danger); }
+.cx-erreur:empty { display: none; }
+.cx-message { margin: 0 0 8px; font-size: 14.5px; line-height: 21px; color: var(--danger); }
+.cx-message.ok { color: var(--accent-texte); }
+.cx-message.cache { display: none; }
+
+/* ---------- Étapes ---------- */
+.cx-etape { margin: 0 0 10px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--texte-clair); }
+.cx-etape-barre { margin: 0 0 28px; }
+.cx-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.cx-actions { display: flex; gap: 12px; align-items: stretch; margin: 8px 0 0; }
+body .cx-actions .btn-primaire { flex: 1; width: auto; margin: 0; }
+body .cx-actions .btn-contour { flex: none; }
+.cx-actions-colonne { flex-direction: column; }
+body .cx-actions-colonne .btn-primaire, body .cx-actions-colonne .btn-contour { width: 100%; margin: 0; }
+
+/* ---------- Téléphone avec indicatif ---------- */
+.cx-tel { display: flex; align-items: stretch; background: var(--carte); border: 1px solid var(--filet); border-radius: 14px; }
+.cx-tel:focus-within { border-color: var(--accent); }
+.cx-tel.invalide, .cx-tel.invalide:focus-within { border-color: var(--danger); }
+.cx-tel-indicatif { display: flex; align-items: center; padding: 0 14px; border-right: 1px solid var(--filet); color: var(--texte-clair); font-size: 16px; font-weight: 600; }
+.cx-form .cx-tel input { flex: 1; min-width: 0; border: none; border-radius: 0 14px 14px 0; background: transparent; }
+.cx-form .cx-tel input:focus { border: none; }
+
+/* ---------- Bas de formulaire ---------- */
+.cx-pied { margin: 28px 0 0; font-size: 15px; line-height: 22px; color: var(--texte-clair); text-align: center; }
+body .cx-lien { display: inline; width: auto; min-height: 0; margin: 0; padding: 0; background: none; border: none; color: var(--accent-texte); font: inherit; font-weight: 600; cursor: pointer; }
+body .cx-lien:hover { text-decoration: underline; background: none; }
+.cx-conditions { margin: 16px 0 0; font-size: 13.5px; line-height: 19px; color: var(--texte-discret); text-align: center; }
+.cx-conditions a { color: var(--accent-texte); text-decoration: underline; }
+
+/* ---------- Ordinateur : deux colonnes ---------- */
+@media (min-width: 900px) {
+    .cx-page { flex-direction: row; }
+    .cx-marque {
+        display: flex; flex-direction: column; flex: 0 0 44%; max-width: 640px;
+        box-sizing: border-box; padding: 40px 56px 56px; background: var(--carte); border-right: 1px solid var(--filet);
+    }
+    body .cx-logo-mobile { display: none; }
+    .cx-colonne { align-items: center; padding: 40px 48px; }
+    .cx-marque-texte { margin: auto 0; }
+    .cx-marque-titre { margin: 0 0 28px; font-family: var(--police-serif); font-size: 40px; line-height: 46px; font-weight: 400; color: var(--texte); max-width: 440px; }
+    .cx-marque-liste { margin: 0; padding: 0; list-style: none; max-width: 420px; }
+    .cx-marque-liste li { margin: 0; padding: 16px 0; border-top: 1px solid var(--filet); font-size: 16px; line-height: 24px; color: var(--texte-clair); }
+    .cx-marque-liste li:first-child { border-top: none; padding-top: 0; }
+}
+
+/* Petits écrans : prénom et nom l'un sous l'autre */
+@media (max-width: 360px) {
+    .cx-duo { grid-template-columns: 1fr; gap: 0; }
+}

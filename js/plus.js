@@ -114,20 +114,4 @@
             racine.appendChild(section);
         }
     });
-
-    // Aide : ouvre le petit assistant d'aide (sa bulle flottante n'existe plus)
-    const sectionAide = el("section", "plus-groupe");
-    const listeAide = el("div", "groupe-liste");
-    const boutonAide = el("button", "ligne-liste");
-    boutonAide.type = "button";
-    boutonAide.appendChild(N.creerIcone("aide"));
-    boutonAide.appendChild(el("span", "ligne-texte", "Aide et questions"));
-    boutonAide.appendChild(N.creerIcone("droite", "ligne-fleche"));
-    boutonAide.addEventListener("click", function () {
-        const bulle = document.getElementById("btn-chatbot");
-        if (bulle) bulle.click();
-    });
-    listeAide.appendChild(boutonAide);
-    sectionAide.appendChild(listeAide);
-    racine.appendChild(sectionAide);
 })();

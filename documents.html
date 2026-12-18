@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/ecrans.css">
     <link rel="stylesheet" href="css/partage.css">
+    <link rel="stylesheet" href="css/documents.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 
@@ -28,69 +29,47 @@
         </div>
     </header>
 
-    <main class="conteneur">
+    <main class="conteneur doc-page">
 
-        <h1 class="titre-page">📄 Documents téléchargeables</h1>
-        <p class="sous-titre-page">
-            Fiches de révision, résumés et supports de cours, classés par domaine.
-        </p>
-
-        <p class="note-sources">
+        <h1 class="titre-page-pc">Documents</h1>
+        <p class="page-intro doc-note-pc">
             Ces documents sont publiés par leurs auteurs sur leurs propres sites.
             Étudiants IT t'envoie vers la source officielle et ne les copie pas.
         </p>
 
-        <!-- BARRE DE RECHERCHE -->
-        <input type="text" id="recherche-doc" placeholder="🔍 Rechercher un document...">
+        <div id="doc-outils">
+            <div class="champ-recherche">
+                <i class="ico ico-chercher" aria-hidden="true"></i>
+                <input type="search" id="doc-recherche" placeholder="Rechercher un document…" aria-label="Rechercher un document" autocomplete="off" enterkeyhint="search">
+            </div>
 
-        <!-- FILTRES PAR TYPE -->
-        <div id="filtres-type">
-            <button class="btn-filtre-type actif" data-type="tous">Tous types</button>
-            <button class="btn-filtre-type" data-type="Cours">🎓 Cours</button>
-            <button class="btn-filtre-type" data-type="Fiche">📝 Fiches</button>
-            <button class="btn-filtre-type" data-type="Résumé">📋 Résumés</button>
-            <button class="btn-filtre-type" data-type="Exercice">✏️ Exercices</button>
-            <button class="btn-filtre-type" data-type="Annale">📚 Annales</button>
+            <div id="doc-types" class="puces puces-ligne" role="group" aria-label="Type de document"></div>
+
+            <div class="doc-barre">
+                <p id="doc-compteur" class="doc-compteur" aria-live="polite"></p>
+                <label class="doc-tri">
+                    <span class="sr-only">Trier les documents</span>
+                    <select id="tri-doc">
+                        <option value="nom">Trier par nom</option>
+                        <option value="date">Trier par date</option>
+                        <option value="popularite">Trier par popularité</option>
+                    </select>
+                    <i class="ico ico-bas" aria-hidden="true"></i>
+                </label>
+            </div>
         </div>
 
-        <!-- FILTRES PAR DOMAINE -->
-        <div id="filtres-docs">
-            <button class="btn-filtre-doc actif" data-domaine="tous">Tous domaines</button>
-            <button class="btn-filtre-doc" data-domaine="Programmation">Programmation</button>
-            <button class="btn-filtre-doc" data-domaine="Réseau">Réseau</button>
-            <button class="btn-filtre-doc" data-domaine="Cybersécurité">Cybersécurité</button>
-            <button class="btn-filtre-doc" data-domaine="Base de données">Base de données</button>
-        </div>
+        <div id="doc-resultats" class="doc-liste" aria-live="polite"></div>
 
-        <!-- TRI + COMPTEUR -->
-        <div class="barre-tri">
-            <p id="compteur-doc" class="compteur">0 document(s)</p>
-            <select id="tri-doc" class="select-tri">
-                <option value="nom">Trier par nom</option>
-                <option value="popularite">Trier par popularité</option>
-                <option value="date">Trier par date</option>
-            </select>
-        </div>
-
-        <!-- LISTE DES DOCUMENTS -->
-        <div id="liste-documents">
-    <div class="etat-vide">
-        <span class="etat-vide-icone">📄</span>
-        <p><strong>Les documents ne sont pas encore disponibles.</strong></p>
-        <p>Les fiches de révision arrivent très bientôt. Reviens plus tard !</p>
-    </div>
-</div>
-
-        <!-- MES TÉLÉCHARGEMENTS -->
-        <section id="mes-telechargements" class="cache">
-            <h2>📥 Mes téléchargements récents</h2>
-            <div id="liste-telechargements" class="liste-telechargements"></div>
+        <section id="mes-telechargements" class="doc-recents cache" aria-labelledby="titre-recents">
+            <h2 id="titre-recents" class="titre-section">Ouverts récemment</h2>
+            <ul id="liste-telechargements" class="liste-lignes"></ul>
         </section>
 
     </main>
 
 <script src="js/avatar-utils.js"></script>
-     <script src="js/config.js"></script>       <!-- ← NOUVEAU -->
+    <script src="js/config.js"></script>
     <script src="js/chargement.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/navigation.js"></script>

@@ -1,0 +1,91 @@
+/* ============================================================
+   DOCUMENTS (d'après la maquette 07)
+   Pas de cadres : des entrées séparées par de fins filets.
+   Une seule couleur d'accent (bleu). Couleurs via design.css.
+   ============================================================ */
+
+.doc-page { max-width: 760px; }
+
+/* Barre « 7 documents » + tri, sous un filet */
+.doc-barre {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 17px 0 0; padding: 0 0 3px; border-bottom: 1px solid var(--filet);
+}
+.doc-compteur { margin: 0; font-size: 13.5px; line-height: 20px; font-style: normal; color: var(--texte-clair); }
+
+.doc-tri { position: relative; display: inline-flex; align-items: center; gap: 4px; margin: 0; }
+body .doc-tri select {
+    appearance: none; -webkit-appearance: none; width: auto; min-height: 20px; margin: -6px 0; padding: 6px 22px 6px 0;
+    background: transparent; border: none; border-radius: 0; box-shadow: none; outline: none;
+    color: var(--texte-clair); font-family: inherit; font-size: 13.5px; line-height: 20px; font-weight: 400; text-align: right; cursor: pointer;
+}
+body .doc-tri select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.doc-tri select option { color: #18212E; background: #fff; }
+.doc-tri .ico { position: absolute; right: -2px; top: 50%; transform: translateY(-50%); font-size: 19px; color: var(--texte-clair); pointer-events: none; }
+
+/* Liste : chaque entrée est séparée de la suivante par un filet */
+.doc-liste { margin: 0; }
+
+.doc-entree {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 32px; column-gap: 12px;
+    padding: 17px 0 17px; border-bottom: 1px solid var(--filet);
+}
+.doc-entree:last-child { border-bottom: none; }
+
+.doc-etiquettes { display: flex; align-items: center; gap: 14px; margin: 0 0 5px; }
+.doc-etiquettes .tag { height: 22px; padding: 0 10px; font-size: 13px; }
+
+.doc-titre {
+    margin: 0 0 5px; font-family: var(--police-serif); font-size: 20px; line-height: 25px; font-weight: 400;
+    color: var(--texte); border: none; padding: 0; overflow-wrap: anywhere;
+}
+/* Tout le bloc est cliquable : le lien du titre couvre l'entrée */
+.doc-lien { color: inherit; text-decoration: none; }
+.doc-lien::after { content: ""; position: absolute; inset: 0; }
+.doc-lien:hover { color: var(--accent-texte); }
+.doc-lien:focus-visible { outline: none; }
+.doc-lien:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+
+.doc-source { margin: 0 0 8px; font-size: 13.5px; line-height: 20px; color: var(--texte-clair); }
+.doc-description {
+    margin: 0 0 11px; font-size: 14.5px; line-height: 21px; color: var(--texte-clair);
+    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.doc-pied { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin: 0; }
+.doc-format { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; line-height: 20px; color: var(--texte-discret); }
+.doc-format .ico { font-size: 19px; }
+.doc-pied .domaine-ital { font-size: 15px; line-height: 20px; }
+
+.doc-action { grid-column: 2; grid-row: 1; align-self: start; display: grid; place-items: center; width: 32px; height: 32px; margin-top: 0; color: var(--accent-texte); font-size: 26px; }
+
+/* Ouverts récemment */
+.doc-recents { margin: 28px 0 0; }
+.doc-recents .titre-section { margin: 0 0 6px; }
+.doc-recent { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 15px; line-height: 22px; }
+.doc-recent-nom { min-width: 0; color: var(--texte); overflow-wrap: anywhere; }
+.doc-recent-date { flex: none; font-size: 14px; color: var(--texte-discret); }
+
+/* Petite feuille « Comment ça marche » */
+.doc-feuille-fond {
+    position: fixed; inset: 0; z-index: 1200; display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(8, 12, 20, 0.6);
+}
+.doc-feuille {
+    width: 100%; max-width: 560px; box-sizing: border-box; padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+    background: var(--carte); border: 1px solid var(--filet); border-bottom: none; border-radius: 20px 20px 0 0;
+}
+.doc-feuille-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.doc-feuille-entete h2 { margin: 0; padding: 0; border: none; font-size: 24px; line-height: 30px; }
+.doc-feuille-entete .btn-icone { margin-right: -8px; font-size: 24px; }
+.doc-feuille-texte { margin: 0 0 12px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.doc-feuille .btn-primaire { margin-top: 8px; }
+
+/* Note visible seulement sur ordinateur (sur téléphone : feuille « Comment ça marche ») */
+.doc-note-pc { display: none; }
+
+@media (min-width: 769px) {
+    .doc-note-pc { display: block; margin: 0 0 20px; }
+    .doc-feuille-fond { align-items: center; }
+    .doc-feuille { border-bottom: 1px solid var(--filet); border-radius: 20px; padding-bottom: 20px; }
+}

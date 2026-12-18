@@ -11,10 +11,12 @@
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/ecrans.css">
     <link rel="stylesheet" href="css/partage.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/chat.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 
-<body>
+<body class="page-chat">
     <script>try{var t=localStorage.getItem("theme");if(t!=="clair"&&!(t==="auto"&&window.matchMedia("(prefers-color-scheme: light)").matches))document.body.classList.add("dark")}catch(e){document.body.classList.add("dark")}</script>
 
     <header id="header">
@@ -28,44 +30,42 @@
         </div>
     </header>
 
-    <main class="conteneur">
+    <main class="conteneur chat-page">
 
-        <h1 class="titre-page">🤖 Assistant IA</h1>
-        <p class="sous-titre-page">
-            Pose une question technique, je suis là pour t'aider.
-        </p>
-
-        <div class="chat-layout">
-            
-            <!-- SIDEBAR -->
-            <aside class="chat-sidebar">
-                <button id="btn-nouvelle-conv" class="btn-nouvelle-conv">
-                    ➕ Nouvelle conversation
-                </button>
-                
-                <div class="sidebar-titre">📜 Historique</div>
-                <div id="liste-conversations" class="liste-conversations">
-                    <!-- Rempli par JavaScript -->
-                </div>
-            </aside>
-
-            <!-- ZONE DE CHAT -->
-            <div class="chat-principal">
-                <div id="historique-chat"></div>
-                
-                <div id="zone-saisie">
-                    <label for="question" class="sr-only">Poser une question à l'assistant IA</label>
-                    <input type="text" id="question" placeholder="Ex: C'est quoi un algorithme ?">
-                    <button id="btn-envoyer">Envoyer</button>
-                </div>
+        <!-- Titre + boutons (ordinateur seulement ; sur téléphone ils sont dans l'en-tête) -->
+        <div class="chat-barre-pc">
+            <h1 class="titre-page-pc">Assistant IA</h1>
+            <div class="chat-barre-pc-actions">
+                <button type="button" id="btn-historique-pc" class="btn-icone" aria-label="Historique des conversations"><i class="ico ico-historique" aria-hidden="true"></i></button>
+                <button type="button" id="btn-nouvelle-conv-pc" class="btn-icone accent" aria-label="Nouvelle conversation"><i class="ico ico-crayon-carre" aria-hidden="true"></i></button>
             </div>
-
         </div>
+
+        <!-- Fil de la conversation -->
+        <div id="chat-fil" class="chat-fil" aria-live="polite"></div>
+
+        <!-- Saisie -->
+        <form id="chat-saisie" class="chat-saisie" autocomplete="off">
+            <label for="chat-question" class="sr-seulement">Poser une question à l’assistant</label>
+            <input type="text" id="chat-question" class="chat-champ" placeholder="Pose ta question…" maxlength="1000" enterkeyhint="send">
+            <button type="submit" id="chat-envoyer" class="chat-bouton-envoyer" aria-label="Envoyer"><i class="ico ico-envoyer" aria-hidden="true"></i></button>
+        </form>
 
     </main>
 
+    <!-- Historique des conversations -->
+    <div id="chat-historique" class="feuille-fond cache">
+        <div class="feuille" role="dialog" aria-modal="true" aria-labelledby="chat-historique-titre">
+            <div class="feuille-entete">
+                <h2 id="chat-historique-titre">Historique</h2>
+                <button type="button" id="chat-historique-fermer" class="btn-icone" aria-label="Fermer"><i class="ico ico-fermer" aria-hidden="true"></i></button>
+            </div>
+            <div id="liste-conversations" class="liste-lignes"></div>
+        </div>
+    </div>
+
 <script src="js/avatar-utils.js"></script>
-     <script src="js/config.js"></script>       <!-- ← NOUVEAU -->
+    <script src="js/config.js"></script>
     <script src="js/chargement.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/navigation.js"></script>
@@ -74,7 +74,6 @@
     <script src="js/header-auth.js"></script>
     <script src="js/chat.js"></script>
     <script src="js/chatbot.js"></script>
-    <script src="js/hors-ligne.js"></script>
     <script src="js/push.js"></script>
 <script src="js/notif-banniere.js"></script>
 </body>

@@ -1,0 +1,44 @@
+/* ============================================================
+   FORUM (d'après la maquette 11)
+   Sujets en lignes fines, sans cadre. Un seul accent (bleu).
+   ============================================================ */
+
+.forum-page { max-width: 760px; }
+
+/* Chiffres : « 0 sujets   0 réponses   2 membres » */
+.forum-entete { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
+.forum-stats { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.forum-nouveau-pc { display: none; }
+@media (min-width: 769px) {
+    .forum-nouveau-pc { display: inline-flex; }
+    .forum-nouveau-pc.cache { display: none !important; }
+    .forum-nouveau-pc .ico { font-size: 20px; }
+}
+
+.forum-page .champ-recherche { margin: 0 0 14px; }
+.forum-page .puces-ligne { margin-bottom: 8px; }
+
+/* Une ligne par sujet */
+.forum-liste { margin: 8px 0 0; }
+.forum-sujet { display: block; padding: 18px 0; color: inherit; text-decoration: none; }
+.forum-sujet:hover { text-decoration: none; }
+.forum-sujet:hover .forum-sujet-titre { color: var(--accent-texte); }
+.forum-sujet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.forum-sujet .tag { height: 24px; margin: 0 0 8px; }
+.forum-sujet-titre { margin: 0 0 4px; padding: 0; border: none; font-family: var(--police-principale); font-size: 17px; line-height: 24px; font-weight: 600; color: var(--texte); overflow-wrap: anywhere; }
+.forum-sujet-apercu {
+    margin: 0 0 10px; font-size: 15px; line-height: 22px; color: var(--texte-clair);
+    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.forum-sujet-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; margin: 0; font-size: 13.5px; line-height: 20px; color: var(--texte-discret); }
+.forum-sujet-reponses { display: inline-flex; align-items: center; gap: 6px; }
+.forum-sujet-reponses .ico { font-size: 18px; }
+
+/* Feuille « Nouveau sujet » */
+.forum-feuille-actions { display: flex; gap: 12px; margin: 4px 0 0; }
+.forum-feuille-actions .btn-primaire { flex: 1; }
+.forum-feuille-actions .btn-secondaire { flex: none; }
+#sujet-domaines { gap: 8px; }
+
+body .forum-feuille-actions .btn-secondaire { width: auto; flex: none; padding: 0 22px; }
+body .forum-feuille-actions .btn-primaire { width: auto; flex: 1; }

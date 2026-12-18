@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="css/ecrans.css">
     <link rel="stylesheet" href="css/partage.css">
     <link rel="stylesheet" href="css/signalement.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/sujet.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 
@@ -29,82 +31,68 @@
         </div>
     </header>
 
-    <main class="conteneur">
+    <main class="conteneur sujet-page">
 
         <!-- CHARGEMENT -->
-        <section id="ecran-chargement" class="ecran-quiz">
-            <div class="carte-accueil">
-                <div class="icone-accueil">⏳</div>
-                <h2>Chargement du sujet...</h2>
-            </div>
+        <section id="ecran-chargement">
+            <p class="sujet-chargement">Chargement du sujet…</p>
         </section>
 
         <!-- ERREUR -->
-        <section id="ecran-erreur" class="ecran-quiz cache">
-            <div class="carte-accueil">
-                <div class="icone-accueil">❌</div>
-                <h2>Sujet introuvable</h2>
-                <p id="erreur-message">Ce sujet n'existe pas ou a été supprimé.</p>
-                <a href="forum.html" class="btn-primaire btn-large">← Retour au forum</a>
+        <section id="ecran-erreur" class="cache">
+            <div class="etat-vide">
+                <span class="etat-vide-icone"><i class="ico ico-alerte" aria-hidden="true"></i></span>
+                <p class="etat-vide-titre">Sujet introuvable</p>
+                <p class="etat-vide-texte" id="erreur-message">Ce sujet n’existe pas ou a été supprimé.</p>
+                <a href="forum.html" class="btn-primaire">Retour au forum</a>
             </div>
         </section>
 
         <!-- SUJET -->
         <section id="ecran-sujet" class="cache">
 
-            <!-- Retour -->
-            <a href="forum.html" class="lien-retour">← Retour au forum</a>
+            <a href="forum.html" class="sujet-retour-pc"><i class="ico ico-fleche-gauche" aria-hidden="true"></i>Forum</a>
 
-            <!-- SUJET PRINCIPAL -->
-            <article class="sujet-principal">
-                <div class="sujet-principal-entete">
-                    <span class="sujet-domaine-grand" id="sujet-domaine">...</span>
-                    <h1 id="sujet-titre">...</h1>
-                </div>
-                
-                <div class="sujet-auteur">
-                    <a href="#" id="sujet-auteur-lien" class="sujet-auteur-lien">
-                        <div class="avatar-utilisateur" id="sujet-avatar">?</div>
-                        <div>
-                            <div class="sujet-auteur-nom" id="sujet-auteur">...</div>
-                            <div class="sujet-auteur-date" id="sujet-date">...</div>
-                        </div>
+            <article class="fil-sujet">
+                <span class="tag" id="sujet-domaine"></span>
+                <h1 id="sujet-titre" class="sujet-titre-page"></h1>
+
+                <div class="fil-auteur">
+                    <a href="#" id="sujet-auteur-lien" class="fil-auteur-lien">
+                        <span id="sujet-avatar" class="sujet-avatar-zone"></span>
+                        <span class="fil-auteur-texte">
+                            <span class="fil-auteur-nom" id="sujet-auteur"></span>
+                            <span class="fil-auteur-date" id="sujet-date"></span>
+                        </span>
                     </a>
-                    <button id="btn-supprimer-sujet" class="btn-supprimer cache">🗑️ Supprimer</button>
+                    <div class="menu-zone" id="sujet-menu-zone" hidden>
+                        <button type="button" id="sujet-menu-declencheur" class="btn-icone" aria-label="Plus d’actions" aria-haspopup="menu" aria-expanded="false">
+                            <i class="ico ico-points-verticaux" aria-hidden="true"></i>
+                        </button>
+                        <div class="menu-pop" id="sujet-menu" role="menu" hidden></div>
+                    </div>
                 </div>
 
-                <div class="sujet-contenu" id="sujet-contenu">...</div>
+                <div class="fil-contenu" id="sujet-contenu"></div>
             </article>
 
-            <!-- COMMENTAIRES -->
-            <section class="section-commentaires">
-                <h2 class="titre-commentaires">
-                    💬 Réponses (<span id="nb-commentaires">0</span>)
-                </h2>
+            <!-- RÉPONSES -->
+            <section class="fil-reponses" aria-labelledby="titre-reponses">
+                <h2 class="titre-section" id="titre-reponses"><span id="nb-commentaires">0</span> <span id="libelle-reponses">réponse</span></h2>
 
-                <div id="liste-commentaires" class="liste-commentaires">
-                    <!-- Rempli par JS -->
-                </div>
+                <div id="liste-commentaires" class="liste-lignes"></div>
 
-                <!-- FORMULAIRE DE COMMENTAIRE -->
-                <form id="form-commentaire" class="form-commentaire cache">
-                    <label for="commentaire-contenu">Ajouter une réponse :</label>
-                    <textarea 
-                        id="commentaire-contenu" 
-                        placeholder="Écris ta réponse..." 
-                        required
-                        minlength="2"
-                        maxlength="2000"
-                        rows="4"
-                    ></textarea>
-                    <div class="form-commentaire-actions">
-                        <button type="submit" class="btn-primaire">💬 Publier</button>
+                <form id="form-commentaire" class="cache" novalidate>
+                    <div class="champ-bloc">
+                        <label class="champ-etiquette" for="commentaire-contenu">Ta réponse</label>
+                        <textarea id="commentaire-contenu" placeholder="Écris ta réponse…" minlength="2" maxlength="2000" rows="4"></textarea>
                     </div>
+                    <p id="commentaire-statut" class="etat-message" role="status" aria-live="polite"></p>
+                    <button type="submit" class="btn-primaire">Répondre</button>
                 </form>
 
-                <!-- MESSAGE SI NON CONNECTÉ -->
-                <div id="message-non-connecte" class="message-non-connecte cache">
-                    <p>🔒 Connecte-toi pour répondre à ce sujet.</p>
+                <div id="message-non-connecte" class="sujet-connexion cache">
+                    <p>Connecte-toi pour répondre à ce sujet.</p>
                     <a href="auth.html" class="btn-primaire">Se connecter</a>
                 </div>
             </section>
@@ -113,9 +101,8 @@
 
     </main>
 
-
     <script src="js/avatar-utils.js"></script>
-     <script src="js/config.js"></script>       <!-- ← NOUVEAU -->
+    <script src="js/config.js"></script>
     <script src="js/signalement.js"></script>
     <script src="js/chargement.js"></script>
     <script src="js/theme.js"></script>

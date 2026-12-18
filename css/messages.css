@@ -1,0 +1,241 @@
+/* ============================================================
+   MESSAGES (maquette 04) + conversation
+   Liste sans cadres : avatar, nom, aperçu, heure. Une seule couleur
+   (l'accent) pour mes bulles et la pastille de non-lus.
+   Téléphone : liste puis conversation en plein écran.
+   Ordinateur : liste à gauche, conversation à droite.
+   ============================================================ */
+body.page-messagerie .conteneur.msg-page { max-width: 1040px; }
+
+/* ---------- Avatar (liste, en-tête, feuille) ---------- */
+.msg-avatar {
+    display: grid; place-items: center; flex: none; width: 48px; height: 48px; overflow: hidden;
+    background: var(--relief); color: var(--accent-texte); border-radius: 50%;
+    font-family: var(--police-principale); font-size: 20px; font-weight: 500; line-height: 1; text-transform: uppercase;
+}
+
+/* ---------- Titre + recherche ---------- */
+.msg-titre-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+.msg-titre { margin: 0; font-size: 32px; line-height: 38px; }
+.msg-titre-ligne .btn-icone { margin-right: -6px; font-size: 26px; }
+.msg-liste-zone .champ-recherche { margin-bottom: 6px; }
+
+/* ---------- Liste des conversations ---------- */
+.msg-liste { display: flex; flex-direction: column; }
+body.page-messagerie .msg-liste .conv-item {
+    display: flex; align-items: center; gap: 16px; margin: 0; padding: 14px 0;
+    background: transparent; border: none; border-bottom: 1px solid var(--filet); border-radius: 0; box-shadow: none;
+    color: var(--texte); font-size: 15px; font-weight: 400; cursor: pointer;
+}
+body.page-messagerie .msg-liste .conv-item:hover { background: transparent; }
+body.page-messagerie .msg-liste .conv-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+body.page-messagerie .msg-liste .conv-item.cache { display: none; }
+.conv-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.conv-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+body.page-messagerie .conv-username { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; line-height: 24px; font-weight: 600; color: var(--texte); }
+body.page-messagerie .conv-date { flex: none; font-size: 14px; line-height: 20px; color: var(--texte-discret); }
+body.page-messagerie .conv-apercu { flex: 1; min-width: 0; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+body.page-messagerie .conv-item:has(.conv-badge) .conv-apercu { color: var(--texte); }
+body.page-messagerie .conv-badge {
+    display: inline-grid; place-items: center; flex: none; min-width: 22px; height: 22px; padding: 0 7px;
+    background: var(--accent); color: var(--sur-accent); border-radius: 11px; font-size: 13px; line-height: 1; font-weight: 600;
+}
+.msg-liste-vide { padding: 36px 0; text-align: center; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.msg-liste-vide p { margin: 0 0 6px; }
+.msg-liste-vide a { color: var(--accent-texte); font-weight: 600; text-decoration: none; }
+
+/* ---------- En-tête de conversation ---------- */
+.msg-entete { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 4px; border-bottom: 1px solid var(--filet); background: var(--fond); }
+.msg-entete .msg-avatar { width: 40px; height: 40px; font-size: 17px; }
+.msg-entete-texte { flex: 1; min-width: 0; }
+.msg-entete-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16.5px; line-height: 22px; font-weight: 600; color: var(--texte); }
+.msg-entete-etat { font-size: 13px; line-height: 18px; color: var(--texte-discret); }
+.msg-menu-zone { position: relative; flex: none; }
+.msg-menu {
+    position: absolute; right: 0; top: 46px; z-index: 8; min-width: 240px; padding: 6px;
+    background: var(--carte); border: 1px solid var(--filet-fort); border-radius: 14px;
+}
+.msg-menu-ligne {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin: 0; padding: 0 12px;
+    background: transparent; border: none; border-radius: 10px; color: var(--texte);
+    font-family: var(--police-principale); font-size: 15px; font-weight: 400; text-align: left; text-decoration: none; cursor: pointer;
+}
+.msg-menu-ligne:hover { background: var(--relief); text-decoration: none; }
+.msg-menu-ligne .ico { font-size: 20px; color: var(--texte-clair); }
+
+/* ---------- Historique ---------- */
+.msg-historique { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 16px 16px 8px; overflow-y: auto; background: transparent; }
+.msg-charger-plus { display: flex; justify-content: center; padding: 0 0 14px; }
+.msg-charger-plus.cache { display: none; }
+.msg-historique-vide { margin: auto; text-align: center; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.msg-historique-vide p { margin: 0; }
+
+.msg-date { display: flex; align-items: center; gap: 12px; margin: 18px 0 10px; font-size: 13px; line-height: 18px; color: var(--texte-discret); }
+.msg-date::before, .msg-date::after { content: ""; flex: 1; height: 1px; background: var(--filet); }
+.msg-date span { padding: 0; background: none; }
+
+.msg-ligne { display: flex; flex-direction: column; width: 100%; margin: 2px 0 0; }
+.msg-ligne.moi { align-items: flex-end; }
+.msg-ligne.lui { align-items: flex-start; }
+.msg-ligne.moi + .msg-ligne.lui, .msg-ligne.lui + .msg-ligne.moi { margin-top: 12px; }
+.msg-date + .msg-ligne { margin-top: 0; }
+.msg-contenu { display: flex; flex-direction: column; max-width: 80%; min-width: 0; }
+.msg-ligne.moi .msg-contenu { align-items: flex-end; }
+.msg-ligne.lui .msg-contenu { align-items: flex-start; }
+
+.msg-bulle {
+    max-width: 100%; padding: 10px 14px; border-radius: 18px; box-shadow: none;
+    font-size: 15px; line-height: 21px; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.msg-bulle.moi { background: var(--accent); color: var(--sur-accent); border-bottom-right-radius: 6px; }
+.msg-bulle.lui { background: var(--relief); color: var(--texte); border-bottom-left-radius: 6px; }
+
+/* Heure, accusé de lecture et actions sous la bulle */
+.msg-statut { display: flex; align-items: center; gap: 8px; margin: 4px 4px 0; font-size: 12px; line-height: 18px; color: var(--texte-discret); }
+.msg-ligne:not(.ouvert).moi:has(+ .msg-ligne.moi) .msg-statut,
+.msg-ligne:not(.ouvert).lui:has(+ .msg-ligne.lui) .msg-statut { display: none; }
+body.page-messagerie .msg-historique .coche { display: inline-flex; align-items: center; margin: 0; font-size: 12px; line-height: 18px; color: var(--texte-discret); }
+body.page-messagerie .msg-historique .coche .ico { font-size: 14px; }
+body.page-messagerie .msg-historique .coche.lu { color: var(--accent-texte); font-weight: 600; }
+body.page-messagerie .msg-historique .msg-action {
+    display: none; place-items: center; width: 28px; height: 28px; margin: 0; padding: 0; opacity: 1;
+    background: transparent; border: none; border-radius: 50%; color: var(--texte-clair); font-size: 17px; cursor: pointer;
+}
+body.page-messagerie .msg-historique .msg-action:hover { background: var(--relief); color: var(--texte); }
+body.page-messagerie .msg-historique .msg-ligne.ouvert .msg-action,
+body.page-messagerie .msg-historique .msg-ligne:hover .msg-action { display: inline-grid; }
+body.page-messagerie .msg-historique .btn-signaler-message:hover { color: var(--danger); }
+body.page-messagerie .msg-historique .btn-supprimer-message:hover { color: var(--danger); }
+
+/* Réactions : discrètes, visibles quand quelqu'un a réagi ou quand on touche le message */
+.msg-reactions { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+.msg-ligne:not(.ouvert):not(:hover) .msg-reactions:not(:has(.a-compte)) { display: none; }
+body.page-messagerie .msg-historique .btn-reaction {
+    display: none; align-items: center; gap: 6px; height: 28px; margin: 0; padding: 0 9px; transform: none;
+    background: transparent; border: 1px solid var(--filet); border-radius: 14px; color: var(--texte-clair);
+    font-family: var(--police-principale); font-size: 13px; line-height: 1; font-weight: 600; cursor: pointer;
+}
+body.page-messagerie .msg-historique .btn-reaction .ico { font-size: 16px; }
+body.page-messagerie .msg-historique .btn-reaction:hover { background: var(--relief); color: var(--texte); transform: none; }
+body.page-messagerie .msg-historique .btn-reaction.a-compte,
+body.page-messagerie .msg-historique .msg-ligne.ouvert .btn-reaction,
+body.page-messagerie .msg-historique .msg-ligne:hover .btn-reaction { display: inline-flex; }
+body.page-messagerie .msg-historique .btn-reaction.active { background: var(--relief); border-color: var(--accent); color: var(--accent-texte); font-weight: 600; }
+body.page-messagerie .msg-historique .btn-reaction:disabled { opacity: 0.5; cursor: wait; }
+
+/* Message vocal */
+.msg-audio { display: flex; align-items: center; gap: 10px; width: 224px; max-width: 100%; }
+.msg-audio-play {
+    display: grid; place-items: center; flex: none; width: 36px; height: 36px; margin: 0; padding: 0;
+    border: none; border-radius: 50%; font-size: 18px; cursor: pointer;
+}
+.msg-bulle.moi .msg-audio-play { background: var(--sur-accent); color: var(--accent); }
+.msg-bulle.lui .msg-audio-play { background: var(--accent); color: var(--sur-accent); }
+.msg-audio-piste { flex: 1; min-width: 60px; height: 4px; overflow: hidden; border-radius: 4px; cursor: pointer; }
+.msg-bulle.moi .msg-audio-piste { background: rgba(15, 26, 42, 0.25); }
+.msg-bulle.lui .msg-audio-piste { background: var(--filet-fort); }
+.msg-audio-barre { width: 0; height: 100%; transition: width 0.1s linear; }
+.msg-bulle.moi .msg-audio-barre { background: var(--sur-accent); }
+.msg-bulle.lui .msg-audio-barre { background: var(--accent); }
+.msg-audio-temps { min-width: 34px; font-size: 13px; line-height: 18px; font-weight: 500; text-align: right; }
+
+/* ---------- Saisie ---------- */
+.msg-saisie, .msg-audio-zone {
+    display: flex; align-items: flex-end; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--filet); background: var(--fond);
+}
+.msg-audio-zone { align-items: center; }
+.msg-audio-zone.cache { display: none; }
+.msg-conv:has(#zone-audio:not(.cache)) .msg-saisie { display: none; }
+.msg-micro { width: 44px; height: 44px; font-size: 24px; }
+.msg-micro.cache { display: none; }
+body.page-messagerie #input-message {
+    flex: 1; min-width: 0; min-height: 48px; max-height: 120px; margin: 0; padding: 14px 18px; resize: none; overflow-y: auto;
+    background: var(--carte); color: var(--texte); border: 1px solid var(--filet); border-radius: 24px; box-shadow: none;
+    font-family: var(--police-principale); font-size: 15px; line-height: 20px; outline: none;
+}
+body.page-messagerie #input-message:focus { border-color: var(--accent); box-shadow: none; }
+body.page-messagerie #input-message::placeholder { color: var(--texte-discret); }
+body.page-messagerie .msg-envoyer {
+    display: grid; place-items: center; flex: none; width: 48px; height: 48px; margin: 0; padding: 0;
+    background: var(--accent); color: var(--sur-accent); border: none; border-radius: 50%; box-shadow: none; transform: none;
+    font-size: 22px; cursor: pointer; transition: opacity 0.15s ease;
+}
+body.page-messagerie .msg-envoyer:hover { background: var(--accent); transform: none; }
+body.page-messagerie .msg-envoyer:disabled { background: var(--accent); opacity: 0.4; cursor: not-allowed; transform: none; }
+body.page-messagerie .msg-saisie:has(#input-message:placeholder-shown) .msg-envoyer { opacity: 0.45; box-shadow: none; }
+.msg-rec { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; color: var(--texte-clair); font-variant-numeric: tabular-nums; }
+.msg-rec-point { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); animation: msg-rec-pulse 1.2s ease-in-out infinite; }
+@keyframes msg-rec-pulse { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .msg-rec-point { animation: none; } }
+.msg-rec-apercu { flex: 1; min-width: 0; height: 40px; }
+
+/* ---------- Feuille « nouvelle conversation » ---------- */
+#modale-nouveau-message.modale-overlay { background: rgba(8, 12, 20, 0.6); animation: none; }
+body #modale-nouveau-message .msg-feuille {
+    display: flex; flex-direction: column; width: 100%; max-width: 480px; max-height: 80dvh; padding: 12px 20px 8px;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: 20px 20px 0 0; box-shadow: none; animation: none;
+}
+.msg-feuille-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.msg-feuille-entete h2 { margin: 0; font-size: 24px; line-height: 30px; border: none; padding: 0; }
+.msg-feuille-entete .btn-icone { margin-right: -8px; font-size: 24px; }
+.msg-feuille-aide { margin: 4px 0 8px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.msg-feuille-liste { overflow-y: auto; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.msg-feuille-etat { margin: 0; padding: 24px 0; text-align: center; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.msg-feuille-etat a { color: var(--accent-texte); font-weight: 600; text-decoration: none; }
+body .msg-feuille .msg-feuille-ligne {
+    display: flex; align-items: center; gap: 14px; width: 100%; margin: 0; padding: 12px 0;
+    background: transparent; border: none; border-bottom: 1px solid var(--filet); border-radius: 0; box-shadow: none;
+    color: var(--texte); font-family: var(--police-principale); text-align: left; cursor: pointer; transform: none;
+}
+body .msg-feuille .msg-feuille-ligne:last-child { border-bottom: none; }
+body .msg-feuille .msg-feuille-ligne:hover { background: transparent; }
+.msg-feuille-ligne .msg-avatar { width: 44px; height: 44px; font-size: 18px; }
+.msg-feuille-texte { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.ami-modale-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--texte); }
+.ami-modale-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; color: var(--texte-clair); }
+#modale-nouveau-message.modale-overlay { align-items: flex-end; }
+@media (min-width: 769px) {
+    #modale-nouveau-message.modale-overlay { align-items: center; }
+    body #modale-nouveau-message .msg-feuille { border-radius: 20px; padding-bottom: 12px; }
+}
+
+/* ============================================================
+   TÉLÉPHONE : la liste, puis la conversation en plein écran
+   ============================================================ */
+@media (max-width: 768px) {
+    .msg-zone { display: none; }
+    body.conv-ouverte { overflow: hidden; }
+    body.conv-ouverte .msg-zone { display: block; }
+    body.conv-ouverte .msg-liste-zone { display: none; }
+    body.conv-ouverte #btn-chatbot, body.conv-ouverte #header, body.conv-ouverte .app-nav-bas { display: none; }
+    .msg-vide { display: none; }
+    .msg-conv {
+        position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; height: 100dvh;
+        background: var(--fond);
+    }
+    .msg-conv.cache { display: none; }
+    .msg-entete { padding-top: calc(8px + env(safe-area-inset-top)); }
+    .msg-historique { padding: 16px 16px 8px; }
+    .msg-retour { display: inline-grid; }
+}
+
+/* ============================================================
+   ORDINATEUR : liste à gauche, conversation à droite
+   ============================================================ */
+@media (min-width: 769px) {
+    .msg-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); height: calc(100dvh - 96px); min-height: 520px; }
+    .msg-liste-zone { min-height: 0; overflow-y: auto; padding-right: 24px; border-right: 1px solid var(--filet); }
+    .msg-zone { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding-left: 24px; }
+    .msg-retour { display: none; }
+    .msg-vide { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 0 0 56px; }
+    .msg-vide.cache { display: none; }
+    .msg-conv { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+    .msg-conv.cache { display: none; }
+    .msg-entete { padding: 0 0 12px; }
+    .msg-historique { padding: 16px 0 8px; }
+    .msg-saisie, .msg-audio-zone { padding: 12px 0 0; background: transparent; }
+    body.page-messagerie .msg-liste .conv-item.actif {
+        margin: 0 -12px; padding-left: 12px; padding-right: 12px; background: var(--carte); border-radius: 14px; border-bottom-color: transparent;
+    }
+}

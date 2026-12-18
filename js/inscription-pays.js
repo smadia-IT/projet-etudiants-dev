@@ -23,7 +23,8 @@ document.addEventListener("DOMContentLoaded", function () {
 // Renvoie "+243-823456789" (format attendu par le serveur), ou null si incomplet
 function formaterTelephone() {
     const indicatif = document.getElementById("pays").value;
-    const numero = document.getElementById("telephone").value.replace(/\D/g, "");
+    // Le 0 du début ne se met pas avec l'indicatif (0823456789 devient 823456789)
+    const numero = document.getElementById("telephone").value.replace(/\D/g, "").replace(/^0+/, "");
     if (!indicatif || numero.length < 6) return null;
     return `${indicatif}-${numero}`;
 }

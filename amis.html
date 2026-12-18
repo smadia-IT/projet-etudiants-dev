@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/ecrans.css">
     <link rel="stylesheet" href="css/partage.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/amis.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
        <link rel="manifest" href="/manifest.json">
     <link rel="apple-touch-icon" href="/icon-192.png">
@@ -34,67 +36,68 @@
         </div>
     </header>
 
-    <main class="conteneur">
+    <main class="conteneur amis-page">
 
-        <h1 class="titre-page">👥 Mes amis</h1>
-        <p class="sous-titre-page">
-            Trouve d'autres étudiants, ajoute-les en ami et échangez ensemble.
-        </p>
+        <h1 class="titre-page-pc">Amis</h1>
 
         <!-- ÉCRAN NON CONNECTÉ -->
         <section id="ecran-non-connecte" class="cache">
-            <div class="carte-accueil">
-                <div class="icone-accueil">🔒</div>
-                <h2>Connexion requise</h2>
-                <p>Tu dois être connecté pour accéder à cette page.</p>
-                <a href="auth.html" class="btn-primaire btn-large">🔓 Se connecter</a>
+            <div class="etat-vide">
+                <span class="etat-vide-icone"><i class="ico ico-cadenas" aria-hidden="true"></i></span>
+                <p class="etat-vide-titre">Connexion requise</p>
+                <p class="etat-vide-texte">Connecte-toi pour retrouver tes amis et en ajouter.</p>
+                <a href="auth.html" class="btn-primaire">Se connecter</a>
             </div>
         </section>
 
         <!-- ÉCRAN PRINCIPAL -->
         <section id="ecran-principal" class="cache">
 
-            <!-- ONGLETS -->
-            <div class="amis-onglets">
-                <button class="amis-onglet actif" data-onglet="mes-amis">
-                    👥 Mes amis <span id="compteur-amis" class="badge-compteur">0</span>
+            <div class="onglets" role="tablist" aria-label="Amis">
+                <button type="button" class="onglet actif" data-onglet="mes-amis" role="tab" aria-selected="true">
+                    Mes amis <span id="compteur-amis" class="onglet-compte">0</span>
                 </button>
-                <button class="amis-onglet" data-onglet="demandes">
-                    📨 Demandes <span id="compteur-demandes" class="badge-compteur">0</span>
+                <button type="button" class="onglet" data-onglet="demandes" role="tab" aria-selected="false">
+                    Demandes <span id="compteur-demandes" class="onglet-compte">0</span>
                 </button>
-                <button class="amis-onglet" data-onglet="decouvrir">
-                    🔍 Découvrir
+                <button type="button" class="onglet" data-onglet="decouvrir" role="tab" aria-selected="false">
+                    Découvrir
                 </button>
             </div>
 
+            <p id="amis-statut" class="etat-message" role="status" aria-live="polite"></p>
+
             <!-- ONGLET : MES AMIS -->
-            <div id="onglet-mes-amis" class="amis-onglet-contenu">
-                <div id="liste-amis" class="liste-amis">
-                    <!-- Rempli par JS -->
+            <div id="onglet-mes-amis" class="amis-volet">
+                <div id="liste-amis" class="liste-lignes"></div>
+
+                <div class="carte-invitation">
+                    <span class="carte-invitation-icone"><i class="ico ico-inviter" aria-hidden="true"></i></span>
+                    <div class="carte-invitation-corps">
+                        <p class="carte-invitation-titre">Invite tes camarades</p>
+                        <p class="carte-invitation-texte">Envoie le lien de l’appli pour discuter et progresser ensemble.</p>
+                        <button type="button" class="btn-contour" data-partage>
+                            <i class="ico ico-partager" aria-hidden="true"></i>Partager le lien
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- ONGLET : DEMANDES -->
-            <div id="onglet-demandes" class="amis-onglet-contenu cache">
-                <div class="sous-section">
-                    <h3>📨 Demandes reçues</h3>
-                    <div id="liste-demandes-recues" class="liste-amis"></div>
-                </div>
-                <div class="sous-section">
-                    <h3>📤 Demandes envoyées</h3>
-                    <div id="liste-demandes-envoyees" class="liste-amis"></div>
-                </div>
+            <div id="onglet-demandes" class="amis-volet cache">
+                <h2 class="titre-section">Reçues</h2>
+                <div id="liste-demandes-recues" class="liste-lignes"></div>
+                <h2 class="titre-section amis-titre-suite">Envoyées</h2>
+                <div id="liste-demandes-envoyees" class="liste-lignes"></div>
             </div>
 
             <!-- ONGLET : DÉCOUVRIR -->
-            <div id="onglet-decouvrir" class="amis-onglet-contenu cache">
-                <input 
-                    type="text" 
-                    id="recherche-utilisateur" 
-                    placeholder="🔍 Rechercher un utilisateur par nom ou email..."
-                    class="input-recherche"
-                >
-                <div id="liste-utilisateurs" class="liste-amis"></div>
+            <div id="onglet-decouvrir" class="amis-volet cache">
+                <div class="champ-recherche">
+                    <i class="ico ico-chercher" aria-hidden="true"></i>
+                    <input type="search" id="recherche-utilisateur" placeholder="Rechercher un étudiant…" aria-label="Rechercher un étudiant par nom ou email" autocomplete="off" enterkeyhint="search">
+                </div>
+                <div id="liste-utilisateurs" class="liste-lignes"></div>
             </div>
 
         </section>
@@ -103,7 +106,7 @@
 
 <script src="js/push.js"></script> 
 <script src="js/avatar-utils.js"></script>
-     <script src="js/config.js"></script>       <!-- ← NOUVEAU -->
+    <script src="js/config.js"></script>
     <script src="js/chargement.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/navigation.js"></script>
@@ -112,7 +115,6 @@
     <script src="js/header-auth.js"></script>
     <script src="js/amis.js"></script>
     <script src="js/chatbot.js"></script>
-    <script src="js/hors-ligne.js"></script>
     
 <script src="js/notif-banniere.js"></script>
 <script src="js/installation.js"></script>

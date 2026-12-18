@@ -1,0 +1,93 @@
+/* ============================================================
+   RÉVISION (maquette 10)
+   Une session = un mot à la fois : barre de progression fine,
+   domaine en italique, grand mot en serif, trois blocs séparés par
+   des filets. Pas de barre du bas pendant la session.
+   ============================================================ */
+.rev { max-width: 640px; }
+.rev-ecran.cache { display: none; }
+
+/* Session : plus de barre d'onglets, les boutons sont au bas de l'écran */
+body.rev-en-session .app-nav-bas { display: none; }
+@media (max-width: 768px) {
+    body.rev-en-session { padding-bottom: 0; }
+}
+
+/* Accueil de la révision */
+.rev .page-intro { margin-bottom: 8px; font-size: 16px; line-height: 24px; color: var(--texte); }
+.rev-maitrise { margin: 0 0 28px; }
+.rev-maitrise-texte { margin: 0 0 10px; font-size: 14px; line-height: 20px; color: var(--texte-clair); }
+.rev-modes { margin: 0 0 16px; }
+.rev-mode { width: 100%; align-items: flex-start; padding-top: 14px; padding-bottom: 14px; text-align: left; font: inherit; color: var(--texte); background: none; border-left: none; border-right: none; border-top: none; cursor: pointer; }
+.rev-mode > .ico:first-child { margin-top: 1px; color: var(--accent-texte); }
+.rev-mode .ligne-fleche { align-self: center; }
+.rev-mode-titre { display: block; font-size: 16px; line-height: 22px; font-weight: 600; }
+.rev-mode-desc { display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--texte-clair); }
+.rev-vider { margin-top: 24px; }
+.rev-vider .ligne-liste { width: 100%; font: inherit; background: none; border: none; cursor: pointer; text-align: left; }
+
+/* Barre de progression collée sous l'en-tête */
+.rev-progression { height: 4px; margin: 4px 0 0; background: var(--piste); }
+.rev-progression > span { background: var(--accent); }
+.rev-compteur-pc { display: none; }
+@media (min-width: 769px) {
+    .rev-compteur-pc { display: block; margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--texte-discret); }
+}
+
+/* Le mot */
+.rev-mot { padding: 22px 0 18px; border-bottom: 1px solid var(--filet); }
+.rev-mot .domaine-ital { margin: 0 0 2px; color: var(--texte-discret); text-transform: lowercase; }
+.rev-mot .niveau { padding: 0; background: none; border-radius: 0; font-weight: 400; font-size: 14px; }
+.rev-mot-titre { margin: 0 0 14px; font-family: var(--police-serif); font-size: 45px; line-height: 52px; font-weight: 400; color: var(--texte); overflow-wrap: anywhere; }
+
+/* Les trois blocs */
+.rev-bloc { padding: 16px 0 20px; border-bottom: 1px solid var(--filet); }
+.rev-bloc:last-of-type { border-bottom: none; }
+.rev-bloc-titre {
+    display: flex; align-items: center; gap: 8px; margin: 0 0 6px;
+    font-family: var(--police-principale); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent-texte);
+}
+.rev-bloc-titre .ico { font-size: 22px; }
+.rev-bloc-texte { margin: 0; font-family: var(--police-serif); font-size: 20px; line-height: 29px; color: var(--texte); }
+
+/* Boutons toujours au bas de l'écran (téléphone), même quand le mot est court */
+@media (max-width: 768px) {
+    .rev-session { display: flex; flex-direction: column; min-height: calc(100dvh - var(--entete-hauteur) - 8px); }
+    .rev-session .barre-bas { margin-top: auto; }
+}
+
+/* Boutons du bas de l'écran */
+.rev-session .barre-bas { margin-top: 12px; }
+.rev-session .barre-bas .btn-secondaire:disabled { opacity: 1; color: var(--texte-discret); border-color: var(--filet); background: transparent; }
+@media (min-width: 769px) {
+    .rev-session .barre-bas { position: static; margin: 24px 0 0; padding: 0; background: none; }
+}
+
+/* Quiz */
+.rev-etat { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--texte-discret); }
+.rev-question { margin: 18px 0 18px; font-family: var(--police-serif); font-size: 28px; line-height: 34px; font-weight: 400; color: var(--texte); overflow-wrap: anywhere; }
+.rev-options { display: flex; flex-direction: column; gap: 10px; margin: 0 0 8px; }
+body .rev-options button.option {
+    display: block; width: 100%; margin: 0; padding: 14px 16px; text-align: left;
+    background: var(--carte); color: var(--texte); border: 1px solid var(--filet); border-radius: 14px;
+    font-family: var(--police-principale); font-size: 15px; line-height: 22px; font-weight: 400; cursor: pointer;
+    box-shadow: none; transform: none; transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+body .rev-options button.option:hover:not(:disabled) { background: var(--relief); border-color: var(--filet-fort); transform: none; }
+body .rev-options button.option:disabled { opacity: 1; cursor: default; }
+body .rev-options button.option.bonne { border-color: var(--accent); background: var(--relief); color: var(--texte); font-weight: 400; animation: none; }
+body .rev-options button.option.mauvaise { border-color: var(--danger); background: transparent; color: var(--texte); font-weight: 400; animation: none; }
+.rev .rev-etat #progression-revision { margin: 0; padding: 0; background: none; color: var(--texte-discret); font-size: 14px; font-weight: 400; }
+.rev-feedback { margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--filet); font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.rev-feedback-titre { margin: 0 0 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent-texte); }
+.rev-feedback.erreur .rev-feedback-titre { color: var(--danger); }
+.rev-feedback p { margin: 0 0 8px; }
+.rev-feedback strong { color: var(--texte); font-weight: 600; }
+.rev-feedback-etiquette { display: block; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--texte-discret); }
+
+/* Fin */
+.rev-fin { padding-top: 40px; }
+.rev-fin-score { margin: 0 0 10px; font-family: var(--police-serif); font-size: 56px; line-height: 60px; color: var(--texte); }
+.rev-fin .etat-vide-texte { max-width: 320px; }
+.actions-revision { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 320px; }
+.actions-revision .btn-primaire, .actions-revision .btn-secondaire { width: 100%; }

@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="css/ecrans.css">
     <link rel="stylesheet" href="css/partage.css">
     <link rel="stylesheet" href="css/signalement.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/profil-public.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
 
@@ -29,76 +31,59 @@
         </div>
     </header>
 
-    <main class="conteneur">
+    <main class="conteneur pp-page">
 
         <!-- CHARGEMENT -->
-        <section id="ecran-chargement" class="ecran-quiz">
-            <div class="carte-accueil">
-                <div class="icone-accueil">⏳</div>
-                <h2>Chargement du profil...</h2>
-            </div>
+        <section id="ecran-chargement">
+            <p class="pp-chargement">Chargement du profil…</p>
         </section>
 
         <!-- ERREUR -->
-        <section id="ecran-erreur" class="ecran-quiz cache">
-            <div class="carte-accueil">
-                <div class="icone-accueil">❌</div>
-                <h2>Profil introuvable</h2>
-                <p id="erreur-message">Cet utilisateur n'existe pas ou a été supprimé.</p>
-                <a href="index.html" class="btn-primaire btn-large">🏠 Retour à l'accueil</a>
+        <section id="ecran-erreur" class="cache">
+            <div class="etat-vide">
+                <span class="etat-vide-icone"><i class="ico ico-alerte" aria-hidden="true"></i></span>
+                <p class="etat-vide-titre">Profil introuvable</p>
+                <p class="etat-vide-texte" id="erreur-message">Cet utilisateur n’existe pas ou a été supprimé.</p>
+                <a href="amis.html" class="btn-primaire">Retour aux amis</a>
             </div>
         </section>
 
         <!-- PROFIL -->
         <section id="ecran-profil" class="cache">
 
-            <!-- EN-TÊTE DU PROFIL -->
-            <div class="profil-public-entete">
-                <div class="profil-public-avatar" id="profil-avatar">?</div>
-                <div class="profil-public-info">
-                    <h1 id="profil-username">...</h1>
-                    <p class="profil-public-date">
-                        📅 Membre depuis <span id="profil-date-inscription">...</span>
-                    </p>
+            <div class="pp-entete">
+                <div id="profil-avatar" class="pp-avatar-zone"></div>
+                <h1 id="profil-username" class="pp-nom"></h1>
+                <p class="pp-membre">Membre depuis <span id="profil-date-inscription"></span></p>
+
+                <div class="pp-actions" id="profil-actions"></div>
+                <p id="pp-statut" class="etat-message" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="pp-stats">
+                <div class="pp-stat">
+                    <p class="chiffre-grand" id="stat-amis">0</p>
+                    <p class="chiffre-legende">Amis</p>
                 </div>
-                <div class="profil-public-actions" id="profil-actions">
-                    <!-- Rempli par JS -->
+                <div class="pp-stat">
+                    <p class="chiffre-grand" id="stat-messages">0</p>
+                    <p class="chiffre-legende">Messages</p>
+                </div>
+                <div class="pp-stat">
+                    <p class="chiffre-grand" id="stat-posts">0</p>
+                    <p class="chiffre-legende">Sujets</p>
                 </div>
             </div>
 
-            <!-- STATS -->
-            <div class="grille-profil-public">
-                <div class="carte-stat-profil">
-                    <div class="stat-icone">👥</div>
-                    <div class="stat-valeur" id="stat-amis">0</div>
-                    <div class="stat-label">Amis</div>
-                </div>
-                <div class="carte-stat-profil">
-                    <div class="stat-icone">💬</div>
-                    <div class="stat-valeur" id="stat-messages">0</div>
-                    <div class="stat-label">Messages envoyés</div>
-                </div>
-                <div class="carte-stat-profil">
-                    <div class="stat-icone">📝</div>
-                    <div class="stat-valeur" id="stat-posts">0</div>
-                    <div class="stat-label">Sujets créés</div>
-                </div>
-            </div>
-
-            <!-- LISTE D'AMIS -->
-            <section class="section-profil-public">
-                <h2 class="titre-section-profil">👥 Ses amis</h2>
-                <div id="liste-amis-profil" class="liste-amis-public">
-                    <!-- Rempli par JS -->
-                </div>
-            </section>
+            <h2 class="titre-section pp-titre-amis">Ses amis</h2>
+            <div id="liste-amis-profil" class="liste-lignes"></div>
 
         </section>
 
     </main>
 
 <script src="js/avatar-utils.js"></script>
-     <script src="js/config.js"></script>       <!-- ← NOUVEAU -->
+    <script src="js/config.js"></script>
     <script src="js/signalement.js"></script>
     <script src="js/chargement.js"></script>
     <script src="js/theme.js"></script>

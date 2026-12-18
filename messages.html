@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/icones.css">
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/ecrans.css">
+    <link rel="stylesheet" href="css/messages.css">
     <link rel="stylesheet" href="css/partage.css">
     <link rel="stylesheet" href="css/signalement.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -21,9 +22,8 @@
     <meta name="theme-color" content="#161D29">
 </head>
 
-<body>
+<body class="page-messagerie">
     <script>try{var t=localStorage.getItem("theme");if(t!=="clair"&&!(t==="auto"&&window.matchMedia("(prefers-color-scheme: light)").matches))document.body.classList.add("dark")}catch(e){document.body.classList.add("dark")}</script>
-<body class="page-messages">
     <header id="header">
         <div class="header-contenu">
             <a href="index.html" class="logo" aria-label="Étudiants IT, accueil">
@@ -35,105 +35,105 @@
         </div>
     </header>
 
-    <main class="conteneur">
+    <main class="conteneur msg-page">
 
-        <h1 class="titre-page">💬 Messages</h1>
-        <p class="sous-titre-page">
-            Discute avec tes amis.
-        </p>
-
-        <!-- ÉCRAN NON CONNECTÉ -->
-        <section id="ecran-non-connecte" class="cache">
-            <div class="carte-accueil">
-                <div class="icone-accueil">🔒</div>
-                <h2>Connexion requise</h2>
-                <p>Tu dois être connecté pour accéder à ta messagerie.</p>
-                <a href="auth.html" class="btn-primaire btn-large">🔓 Se connecter</a>
-            </div>
+        <!-- Visiteur non connecté -->
+        <section id="ecran-non-connecte" class="etat-vide cache">
+            <div class="etat-vide-icone"><i class="ico ico-message" aria-hidden="true"></i></div>
+            <h1 class="etat-vide-titre">Connecte-toi pour discuter</h1>
+            <p class="etat-vide-texte">La messagerie te permet d'écrire à tes amis, en direct.</p>
+            <a href="auth.html" class="btn-primaire">Se connecter</a>
         </section>
 
-        <!-- ÉCRAN PRINCIPAL -->
+        <!-- Écran principal -->
         <section id="ecran-principal" class="cache">
-            <div class="messages-layout">
+            <div class="msg-layout">
 
-                <!-- SIDEBAR CONVERSATIONS -->
-                <aside class="messages-sidebar">
-                    <div class="sidebar-entete">
-                        <h3>💬 Conversations</h3>
-                        <button id="btn-nouveau-message" class="btn-nouveau-message" title="Nouveau message">
-                            ➕
+                <!-- Liste des conversations -->
+                <aside class="msg-liste-zone">
+                    <div class="msg-titre-ligne">
+                        <h1 class="msg-titre">Messages</h1>
+                        <button id="btn-nouveau-message" class="btn-icone accent" type="button" title="Nouvelle conversation" aria-label="Nouvelle conversation">
+                            <i class="ico ico-crayon-carre" aria-hidden="true"></i>
                         </button>
                     </div>
-                    <div id="liste-conversations" class="liste-conversations">
-                        <!-- Rempli par JS -->
+
+                    <div class="champ-recherche">
+                        <i class="ico ico-chercher" aria-hidden="true"></i>
+                        <input id="recherche-conversation" type="search" placeholder="Rechercher une conversation" aria-label="Rechercher une conversation" autocomplete="off">
+                    </div>
+
+                    <div id="liste-conversations" class="msg-liste"></div>
+
+                    <div class="carte-invitation">
+                        <span class="carte-invitation-icone"><i class="ico ico-inviter" aria-hidden="true"></i></span>
+                        <div class="carte-invitation-corps">
+                            <h2 class="carte-invitation-titre">Invite tes camarades</h2>
+                            <p class="carte-invitation-texte">Plus on est nombreux, plus le forum, les quiz et la messagerie sont utiles.</p>
+                            <button type="button" class="btn-contour" data-partage><i class="ico ico-partager" aria-hidden="true"></i>Partager le lien</button>
+                        </div>
                     </div>
                 </aside>
 
-                <!-- ZONE PRINCIPALE -->
-                <div class="messages-principal">
-                    
-                    <!-- ÉCRAN VIDE -->
-                    <div id="messages-vide" class="messages-vide">
-                        <div class="icone-accueil">💬</div>
-                        <h2>Choisis une conversation</h2>
-                        <p>Sélectionne un ami dans la liste pour commencer à discuter.</p>
+                <!-- Conversation -->
+                <div class="msg-zone">
+
+                    <!-- Rien de choisi (ordinateur seulement) -->
+                    <div id="messages-vide" class="msg-vide">
+                        <div class="etat-vide-icone"><i class="ico ico-message" aria-hidden="true"></i></div>
+                        <h2 class="etat-vide-titre">Choisis une conversation</h2>
+                        <p class="etat-vide-texte">Sélectionne un ami dans la liste pour commencer à discuter.</p>
                     </div>
 
-                    <!-- CONVERSATION ACTIVE -->
-                    <div id="conversation-active" class="conversation-active cache">
-                        
-                        <!-- En-tête de la conversation -->
-                        <div class="conversation-entete">
-                            <div class="conversation-user">
-                                <button id="btn-retour-liste" class="btn-retour-liste" title="Retour aux conversations">←</button>
-                                <div class="avatar-utilisateur" id="avatar-conversation">?</div>
-                                <div>
-                                    <div class="conversation-username" id="username-conversation">...</div>
-                                    <div class="conversation-status" id="status-conversation">Ami</div>
+                    <div id="conversation-active" class="msg-conv cache">
+
+                        <div class="msg-entete">
+                            <button id="btn-retour-liste" class="btn-icone msg-retour" type="button" title="Retour aux conversations" aria-label="Retour aux conversations">
+                                <i class="ico ico-fleche-gauche" aria-hidden="true"></i>
+                            </button>
+                            <span class="msg-avatar" id="avatar-conversation" aria-hidden="true">?</span>
+                            <div class="msg-entete-texte">
+                                <div class="msg-entete-nom" id="username-conversation">…</div>
+                                <div class="msg-entete-etat" id="status-conversation">Ami</div>
+                            </div>
+                            <div class="msg-menu-zone">
+                                <button id="btn-menu-conversation" class="btn-icone" type="button" aria-label="Plus d'actions" aria-haspopup="true" aria-expanded="false">
+                                    <i class="ico ico-points-verticaux" aria-hidden="true"></i>
+                                </button>
+                                <div id="menu-conversation" class="msg-menu cache" role="menu">
+                                    <a href="amis.html" class="msg-menu-ligne" role="menuitem"><i class="ico ico-amis" aria-hidden="true"></i>Voir mes amis</a>
+                                    <button id="btn-masquer-conversation" class="msg-menu-ligne" type="button" role="menuitem"><i class="ico ico-oeil-barre" aria-hidden="true"></i>Masquer la conversation</button>
                                 </div>
                             </div>
-                            <a href="amis.html" class="btn-action-small">👥 Voir mes amis</a>
-                        </div>
-                            <!-- Historique des messages -->
-                        <div id="historique-messages" class="historique-messages">
-                            <!-- Bouton "Charger plus" en haut (scroll infini) -->
-                            <div id="charger-plus-container" class="charger-plus-container cache">
-                                <button id="btn-charger-plus" class="btn-charger-plus">
-                                    ⬆️ Charger les messages plus anciens
-                                </button>
-                            </div>
-                            <!-- Rempli par JS -->
                         </div>
 
-                                               <!-- Formulaire d'envoi -->
-                        <form id="form-envoi" class="form-envoi">
-                            <button type="button" id="btn-audio" class="btn-audio" title="Enregistrer un message vocal">
-                                🎤
+                        <div id="historique-messages" class="msg-historique">
+                            <div id="charger-plus-container" class="msg-charger-plus cache">
+                                <button id="btn-charger-plus" class="btn-contour" type="button">Charger les messages plus anciens</button>
+                            </div>
+                        </div>
+
+                        <form id="form-envoi" class="msg-saisie">
+                            <button type="button" id="btn-audio" class="btn-icone msg-micro" title="Enregistrer un message vocal" aria-label="Enregistrer un message vocal">
+                                <i class="ico ico-micro" aria-hidden="true"></i>
                             </button>
-                            <textarea 
-                                id="input-message" 
-                                placeholder="Écris ton message... (Maj+Entrée pour un saut de ligne)" 
-                                autocomplete="off"
-                                rows="1"
-                                required
-                            ></textarea>
-                            <button type="submit" id="btn-envoyer-message" class="btn-envoyer-message">
-                                ➤
+                            <textarea id="input-message" placeholder="Écris ton message" aria-label="Ton message" autocomplete="off" rows="1" required></textarea>
+                            <button type="submit" id="btn-envoyer-message" class="msg-envoyer" title="Envoyer" aria-label="Envoyer">
+                                <i class="ico ico-envoyer" aria-hidden="true"></i>
                             </button>
                         </form>
 
-                        <!-- Zone d'enregistrement audio -->
-                        <div id="zone-audio" class="zone-audio cache">
-                            <button type="button" id="btn-annuler-audio" class="btn-annuler-audio" title="Annuler">
-                                🗑️
+                        <div id="zone-audio" class="msg-audio-zone cache">
+                            <button type="button" id="btn-annuler-audio" class="btn-icone" title="Annuler" aria-label="Annuler l'enregistrement">
+                                <i class="ico ico-corbeille" aria-hidden="true"></i>
                             </button>
-                            <div class="audio-enregistrement">
-                                <div class="audio-point-rouge"></div>
+                            <div class="msg-rec">
+                                <span class="msg-rec-point" aria-hidden="true"></span>
                                 <span id="audio-duree">0:00</span>
                             </div>
-                            <audio id="audio-preview" class="audio-preview" controls></audio>
-                            <button type="button" id="btn-envoyer-audio" class="btn-envoyer-audio" title="Envoyer">
-                                ✅
+                            <audio id="audio-preview" class="msg-rec-apercu" controls></audio>
+                            <button type="button" id="btn-envoyer-audio" class="msg-envoyer" title="Envoyer le vocal" aria-label="Envoyer le vocal">
+                                <i class="ico ico-envoyer" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
@@ -142,17 +142,15 @@
             </div>
         </section>
 
-        <!-- MODALE : Nouveau message -->
+        <!-- Feuille : nouvelle conversation -->
         <div id="modale-nouveau-message" class="modale-overlay cache">
-            <div class="modale">
-                <div class="modale-entete">
-                    <h3>➕ Nouveau message</h3>
-                    <button id="btn-fermer-modale" class="btn-fermer-modale">✕</button>
+            <div class="modale msg-feuille" role="dialog" aria-modal="true" aria-labelledby="titre-nouveau-message">
+                <div class="msg-feuille-entete">
+                    <h2 id="titre-nouveau-message">Nouvelle conversation</h2>
+                    <button id="btn-fermer-modale" class="btn-icone" type="button" aria-label="Fermer"><i class="ico ico-fermer" aria-hidden="true"></i></button>
                 </div>
-                <p class="modale-hint">Choisis un ami pour démarrer une conversation :</p>
-                <div id="liste-amis-modale" class="liste-amis-modale">
-                    <!-- Rempli par JS -->
-                </div>
+                <p class="msg-feuille-aide">Choisis un ami pour commencer à discuter.</p>
+                <div id="liste-amis-modale" class="msg-feuille-liste"></div>
             </div>
         </div>
 
@@ -160,7 +158,7 @@
 
 <script src="js/push.js"></script> 
 <script src="js/avatar-utils.js"></script>
-     <script src="js/config.js"></script>       <!-- ← NOUVEAU -->
+    <script src="js/config.js"></script>
     <script src="js/signalement.js"></script>
     <script src="js/chargement.js"></script>
     <script src="js/theme.js"></script>
@@ -171,9 +169,7 @@
     <script src="js/sons.js"></script>
 <script src="js/messages.js"></script>
 <script src="js/notif-sonore.js"></script>
-    <script src="js/messages-mobile.js"></script>
     <script src="js/chatbot.js"></script>
-    <script src="js/hors-ligne.js"></script>
     
 <script src="js/notif-banniere.js"></script>
 <script src="js/installation.js"></script>

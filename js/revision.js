@@ -40,11 +40,19 @@ document.addEventListener("DOMContentLoaded", function() {
     const btnSuivant = document.getElementById("btn-suivant-revision");
     
     // Fin
-    const finEmoji = document.getElementById("fin-emoji");
     const finTitre = document.getElementById("fin-titre");
     const resumeRevision = document.getElementById("resume-revision");
     const btnRecommencer = document.getElementById("btn-recommencer-revision");
+    const finScore = document.getElementById("fin-score");
+    const barreApprentissage = document.getElementById("barre-apprentissage");
+    const barreRevision = document.getElementById("barre-revision");
+    const statsMaitrise = document.getElementById("stats-maitrise");
+    const barreMaitrise = document.getElementById("barre-maitrise");
+    const N = window.NAVIGATION;
     
+    // Apostrophes typographiques dans les textes affichés (comme sur les maquettes)
+    const typo = t => String(t == null ? "" : t).replace(/'/g, "\u2019");
+
     // ===== ÉTAT =====
     let tousLesMots = [];
     let motsAReviser = [];          // Les mots de la liste de révision
@@ -69,6 +77,7 @@ document.addEventListener("DOMContentLoaded", function() {
     function initialiser() {
         const liste = getListeRevision();
         
+        modeAccueil();
         if (liste.length === 0) {
             ecranVide.classList.remove("cache");
             return;
@@ -81,12 +90,36 @@ document.addEventListener("DOMContentLoaded", function() {
     function majStatsAccueil() {
         const liste = getListeRevision();
         const maitrises = compterMaitrises();
-        statsRevision.innerHTML = `
-            Tu as <strong>${liste.length} mot${liste.length > 1 ? "s" : ""}</strong> dans ta liste de révision.<br>
-            <span style="font-size: 14px;">Mots maîtrisés : ${maitrises} / ${liste.length}</span>
-        `;
+        statsRevision.textContent = `Tu as ${liste.length} mot${liste.length > 1 ? "s" : ""} dans ta liste de révision.`;
+        statsMaitrise.textContent = `Mots maîtrisés : ${maitrises} sur ${liste.length}`;
+        barreMaitrise.style.width = (liste.length ? Math.round(maitrises / liste.length * 100) : 0) + "%";
     }
-    
+
+    // ===== EN-TÊTE : flèche retour (accueil) ou croix + « Mot 1 sur N » (session) =====
+    function retourAuMenu() {
+        let memeSite = false;
+        try { memeSite = !!document.referrer && new URL(document.referrer).origin === window.location.origin; } catch (e) { /* ignore */ }
+        if (window.history.length > 1 && memeSite) window.history.back();
+        else window.location.href = "plus.html";
+    }
+    function modeAccueil() {
+        document.body.classList.remove("rev-en-session");
+        if (N) { N.definirRetour("fleche-gauche", retourAuMenu, "Retour"); N.definirInfo(""); N.definirTitre("Révision"); }
+    }
+    function modeSession() {
+        document.body.classList.add("rev-en-session");
+        if (N) {
+            N.definirRetour("fermer", function () {
+                if (confirm("Quitter la révision ? Ta progression est enregistrée.")) { afficherEcran(ecranAccueil); majStatsAccueil(); }
+            }, "Quitter la révision");
+        }
+    }
+    function majInfo(i, total) {
+        const texte = `Mot ${i} sur ${total}`;
+        if (N) N.definirInfo(texte);
+        return texte;
+    }
+
     // ============================================
     // NAVIGATION ENTRE ÉCRANS
     // ============================================
@@ -95,7 +128,8 @@ document.addEventListener("DOMContentLoaded", function() {
             e.classList.add("cache");
         });
         ecran.classList.remove("cache");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (ecran === ecranApprentissage || ecran === ecranRevision) modeSession(); else modeAccueil();
+        window.scrollTo({ top: 0 });
     }
     
     // ============================================
@@ -139,24 +173,25 @@ document.addEventListener("DOMContentLoaded", function() {
         const mot = motsAReviser[indexApprentissage];
         if (!mot) return;
         
-        compteurApprentissage.textContent = `Mot ${indexApprentissage + 1} / ${motsAReviser.length}`;
+        compteurApprentissage.textContent = majInfo(indexApprentissage + 1, motsAReviser.length);
+        barreApprentissage.style.width = Math.round((indexApprentissage + 1) / motsAReviser.length * 100) + "%";
         apprentissageMotTitre.textContent = mot.mot;
-        apprentissageDomaine.textContent = mot.domaine || "—";
-        apprentissageNiveau.textContent = mot.niveau || "Débutant";
-        apprentissageNiveau.className = `niveau niveau-${(mot.niveau || "débutant").toLowerCase()}`;
-        apprentissageDefinition.textContent = mot.definition || "—";
-        apprentissageExplication.textContent = mot.explication || "Pas encore d'explication pour ce mot.";
-        apprentissageExemple.textContent = mot.exemple || "Pas encore d'exemple pour ce mot.";
+        apprentissageDomaine.textContent = mot.domaine || "";
+        const niveauMot = mot.niveau || "Débutant";
+        apprentissageNiveau.textContent = niveauMot;
+        apprentissageNiveau.className = "niveau niveau-" + niveauMot.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        apprentissageDefinition.textContent = typo(mot.definition || "—");
+        apprentissageExplication.textContent = typo(mot.explication || "Pas encore d'explication pour ce mot.");
+        apprentissageExemple.textContent = typo(mot.exemple || "Pas encore d'exemple pour ce mot.");
         
         // Désactiver Précédent si on est au début
         btnPrecedentApprentissage.disabled = (indexApprentissage === 0);
         
         // Adapter le bouton Suivant
         if (indexApprentissage === motsAReviser.length - 1) {
-            btnSuivantApprentissage.textContent = "🎯 Passer au Quiz";
-            btnSuivantApprentissage.classList.add("btn-primaire");
+            btnSuivantApprentissage.textContent = "Passer au quiz";
         } else {
-            btnSuivantApprentissage.textContent = "Suivant →";
+            btnSuivantApprentissage.textContent = "Suivant";
         }
     }
     
@@ -172,15 +207,14 @@ document.addEventListener("DOMContentLoaded", function() {
             indexApprentissage++;
             afficherMotApprentissage();
         } else {
-            // Fin de l'apprentissage → on lance le Quiz
+            // Fin de l’apprentissage : on lance le quiz
             demarrerQuiz();
         }
     });
     
     btnQuitterApprentissage.addEventListener("click", function() {
-        if (confirm("Quitter l'apprentissage ? Ta progression est sauvegardée.")) {
-            afficherEcran(ecranAccueil);
-        }
+        afficherEcran(ecranAccueil);
+        majStatsAccueil();
     });
     
     // ============================================
@@ -215,8 +249,9 @@ document.addEventListener("DOMContentLoaded", function() {
         const mot = motsAleatoires[questionActuelle];
         repondu = false;
         
-        compteurRevision.textContent = `Mot ${questionActuelle + 1} / ${motsAleatoires.length}`;
-        progressionRevision.textContent = `${compterMaitrises()} / ${motsAleatoires.length} maîtrisés`;
+        compteurRevision.textContent = majInfo(questionActuelle + 1, motsAleatoires.length);
+        barreRevision.style.width = Math.round((questionActuelle + 1) / motsAleatoires.length * 100) + "%";
+        progressionRevision.textContent = `${compterMaitrises()} sur ${motsAleatoires.length} maîtrisés`;
         
         // Générer 3 mauvaises définitions (dans le dictionnaire complet)
         const autresMots = tousLesMots.filter(m => m.mot !== mot.mot);
@@ -229,18 +264,18 @@ document.addEventListener("DOMContentLoaded", function() {
         const options = [mot.definition, ...mauvaises]
             .sort(() => Math.random() - 0.5);
         
-        texteRevision.innerText = `Que signifie "${mot.mot}" ?`;
+        texteRevision.textContent = typo(`Que signifie « ${mot.mot} » ?`);
         
         optionsRevision.innerHTML = "";
         options.forEach(option => {
             const btn = document.createElement("button");
             btn.className = "option";
-            btn.textContent = option;
+            btn.textContent = typo(option);
             btn.addEventListener("click", () => verifierReponseRevision(btn, option, mot));
             optionsRevision.appendChild(btn);
         });
         
-        optionsRevision.className = "options-reponse type-definition";
+        optionsRevision.className = "options-reponse rev-options type-definition";
         feedbackRevision.classList.add("cache");
         btnSuivant.classList.add("cache");
     }
@@ -249,13 +284,13 @@ document.addEventListener("DOMContentLoaded", function() {
         if (repondu) return;
         repondu = true;
         
-        const estBonne = optionChoisie === mot.definition;
+        const estBonne = optionChoisie === mot.definition || optionChoisie === typo(mot.definition);
         
         // Désactiver toutes les options + colorer la bonne
         const toutesLesOptions = optionsRevision.querySelectorAll(".option");
         toutesLesOptions.forEach(opt => {
             opt.disabled = true;
-            if (opt.textContent === mot.definition) {
+            if (opt.textContent === typo(mot.definition)) {
                 opt.classList.add("bonne");
             }
         });
@@ -269,37 +304,38 @@ document.addEventListener("DOMContentLoaded", function() {
         
         if (estBonne) bonsReponses++;
         
-        // Feedback enrichi
+        // Retour sur la réponse : texte seulement, construit sans HTML inséré
         feedbackRevision.classList.remove("cache", "succes", "erreur");
+        feedbackRevision.textContent = "";
+        const ligneFeedback = (classe, texte) => {
+            const el = document.createElement("p");
+            if (classe) el.className = classe;
+            el.textContent = texte;
+            feedbackRevision.appendChild(el);
+            return el;
+        };
+        const detail = (etiquette, texte) => {
+            if (!texte) return;
+            const p = ligneFeedback("", "");
+            const e = document.createElement("span");
+            e.className = "rev-feedback-etiquette";
+            e.textContent = etiquette;
+            p.appendChild(e);
+            p.appendChild(document.createTextNode(texte));
+        };
+        feedbackRevision.classList.add(estBonne ? "succes" : "erreur");
+        ligneFeedback("rev-feedback-titre", estBonne ? "Bonne réponse" : "Pas tout à fait");
+        if (!estBonne) detail("La bonne réponse", typo(mot.definition));
+        detail("En termes simples", typo(mot.explication));
+        detail("Exemple concret", typo(mot.exemple));
         
-        if (estBonne) {
-            feedbackRevision.classList.add("succes");
-            feedbackRevision.innerHTML = `
-                <div class="feedback-titre">✅ Bonne réponse !</div>
-                <div class="feedback-detail">
-                    <strong>💡 ${mot.explication || ""}</strong>
-                    ${mot.exemple ? `<div class="feedback-exemple">🎯 ${mot.exemple}</div>` : ""}
-                </div>
-            `;
-        } else {
-            feedbackRevision.classList.add("erreur");
-            feedbackRevision.innerHTML = `
-                <div class="feedback-titre">❌ Mauvaise réponse</div>
-                <div class="feedback-detail">
-                    <div>La bonne réponse était : <strong>${mot.definition}</strong></div>
-                    ${mot.explication ? `<div class="feedback-explication">💡 ${mot.explication}</div>` : ""}
-                    ${mot.exemple ? `<div class="feedback-exemple">🎯 ${mot.exemple}</div>` : ""}
-                </div>
-            `;
-        }
-        
-        progressionRevision.textContent = `${compterMaitrises()} / ${motsAleatoires.length} maîtrisés`;
+        progressionRevision.textContent = `${compterMaitrises()} sur ${motsAleatoires.length} maîtrisés`;
         
         btnSuivant.classList.remove("cache");
         if (questionActuelle === motsAleatoires.length - 1) {
-            btnSuivant.textContent = "Voir le résultat →";
+            btnSuivant.textContent = "Voir le résultat";
         } else {
-            btnSuivant.textContent = "Mot suivant →";
+            btnSuivant.textContent = "Mot suivant";
         }
     }
     
@@ -322,23 +358,16 @@ document.addEventListener("DOMContentLoaded", function() {
         const total = motsAleatoires.length;
         const pourcentage = Math.round((bonsReponses / total) * 100);
         
-        // Emoji + titre selon le score
+        finScore.textContent = `${bonsReponses} sur ${total}`;
         if (pourcentage >= 80) {
-            finEmoji.textContent = "🏆";
-            finTitre.textContent = "Excellent !";
+            finTitre.textContent = "Excellent";
         } else if (pourcentage >= 50) {
-            finEmoji.textContent = "👍";
-            finTitre.textContent = "Bien joué !";
+            finTitre.textContent = "Bien joué";
         } else {
-            finEmoji.textContent = "💪";
-            finTitre.textContent = "Continue tes efforts !";
+            finTitre.textContent = "Continue tes efforts";
         }
         
-        resumeRevision.innerHTML = `
-            Tu as révisé <strong>${total} mot${total > 1 ? "s" : ""}</strong>.<br>
-            Bonnes réponses : <strong>${bonsReponses} / ${total}</strong> (${pourcentage}%)<br>
-            <span style="font-size: 14px;">Mots maîtrisés : ${compterMaitrises()} / ${total}</span>
-        `;
+        resumeRevision.textContent = `Tu as révisé ${total} mot${total > 1 ? "s" : ""} : ${pourcentage} % de bonnes réponses. Mots maîtrisés : ${compterMaitrises()} sur ${total}.`;
     }
     
     btnRecommencer.addEventListener("click", function() {

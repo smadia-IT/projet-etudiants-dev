@@ -1,0 +1,51 @@
+/* ============================================================
+   BADGES (maquette 09) + notification « Badge débloqué »
+   ============================================================ */
+.badges-resume { margin: 0 0 20px; }
+body #compteur-badges, body.dark #compteur-badges { display: flex; align-items: baseline; gap: 10px; margin: 0; padding: 0; font-size: inherit; font-weight: 400; background: none; border: none; border-radius: 0; color: var(--texte); box-shadow: none; }
+.badges-compteur { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.badges-compteur .chiffre-grand { font-size: 44px; line-height: 50px; }
+.badges-sur { font-family: var(--police-serif); font-size: 30px; line-height: 36px; color: var(--texte-clair); }
+.badges-sous { margin: 2px 0 14px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.badges-page .puces { margin: 0 0 16px; }
+
+.liste-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 769px) { .liste-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+.badge-carte {
+    position: relative; min-height: 148px; padding: 16px 15px 14px;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte);
+    box-shadow: none; text-align: left; opacity: 1; filter: none;
+}
+body .badge-carte, body .badge-carte.debloque, body .badge-carte.verrouille,
+body.dark .badge-carte, body.dark .badge-carte.debloque, body.dark .badge-carte.verrouille {
+    background: var(--carte); opacity: 1; filter: none; box-shadow: none; transform: none; animation: none;
+}
+body .badge-carte.debloque { border-color: var(--filet-fort); }
+body .badge-carte.debloque .badge-icone { animation: none; }
+.badge-statut-icone { position: absolute; top: 14px; right: 14px; font-size: 20px; color: var(--texte-discret); }
+.badge-carte.debloque .badge-statut-icone { color: var(--accent-texte); }
+.badge-icone {
+    display: grid; place-items: center; width: 48px; height: 48px; margin: 0 0 12px;
+    border-radius: 50%; background: var(--relief); color: var(--texte-clair); font-size: 26px;
+}
+.badge-carte.debloque .badge-icone { color: var(--accent-texte); }
+.badge-nom { margin: 0 0 4px; font-size: 16.5px; line-height: 22px; font-weight: 600; color: var(--texte); }
+.badge-description { font-size: 14px; line-height: 18px; color: var(--texte-clair); }
+.badges-vide { grid-column: 1 / -1; margin: 24px 0; font-size: 15px; line-height: 22px; color: var(--texte-clair); text-align: center; }
+
+/* Notification quand un badge vient d'être débloqué */
+.notification-badge {
+    position: fixed; top: 16px; left: 50%; z-index: 3000; display: flex; align-items: center; gap: 14px;
+    width: calc(100% - 32px); max-width: 360px; padding: 12px 16px;
+    background: var(--carte); color: var(--texte); border: 1px solid var(--filet-fort); border-radius: 16px;
+    box-shadow: var(--ombre-forte); transform: translateX(-50%); animation: badge-entree 0.3s ease;
+}
+.notification-badge .notif-icone {
+    display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--relief); color: var(--or); font-size: 24px;
+}
+.notification-badge .notif-texte { display: flex; flex-direction: column; min-width: 0; }
+.notification-badge .notif-titre { font-size: 13px; line-height: 18px; color: var(--texte-clair); }
+.notification-badge .notif-nom { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--texte); }
+@keyframes badge-entree { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes slide-out { to { opacity: 0; transform: translate(-50%, -12px); } }

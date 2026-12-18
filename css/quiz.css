@@ -1,0 +1,140 @@
+/* ============================================================
+   QUIZ (maquette 03)
+   Accueil : chiffres entre filets, deux choix de difficulté, des
+   puces pour le domaine, un bouton en bas. Jeu : tout ce qui n'est
+   pas la question est discret ; une seule couleur (accent).
+   ============================================================ */
+.quiz-page .ecran-quiz.cache { display: none; }
+.quiz-page .ecran-quiz { margin-top: 0; animation: none; }
+
+/* Pendant la partie : plus de barre d'onglets, on reste concentré */
+body.quiz-en-jeu .app-nav-bas { display: none; }
+@media (max-width: 768px) {
+    body.quiz-en-jeu { padding-bottom: 0; }
+}
+
+/* ---------- Accueil ---------- */
+.quiz-accueil .page-intro { margin-bottom: 20px; }
+.quiz-stats { display: flex; margin: 0 0 24px; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+.quiz-stat { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 10px 0 10px 14px; }
+.quiz-stat:first-child { padding-left: 0; }
+.quiz-stat + .quiz-stat::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--filet); }
+.quiz-stat .chiffre-grand { display: block; }
+.quiz-accueil .titre-section { margin: 0 0 10px; }
+
+.quiz-choix { display: flex; flex-direction: column; gap: 10px; margin: 0 0 28px; }
+.choix-radio {
+    display: flex; align-items: center; gap: 16px; width: 100%; margin: 0; padding: 14px 16px; text-align: left;
+    background: var(--carte); color: var(--texte); border: 1px solid var(--filet); border-radius: 16px;
+    font-family: var(--police-principale); cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.choix-radio:hover { border-color: var(--filet-fort); }
+.choix-radio.actif { background: var(--relief); border-color: var(--accent); }
+.radio-rond { position: relative; flex: none; width: 24px; height: 24px; border: 1.5px solid var(--texte-discret); border-radius: 50%; }
+.choix-radio.actif .radio-rond { border-color: var(--accent); }
+.choix-radio.actif .radio-rond::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--accent); }
+.choix-texte { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.choix-nom { font-size: 17px; line-height: 24px; font-weight: 600; }
+.choix-desc { font-size: 14.5px; line-height: 20px; color: var(--texte-clair); }
+
+.quiz-domaines { margin: 0; }
+.quiz-demarrer { margin: 24px 0 0; }
+@media (max-width: 768px) {
+    .quiz-page { display: flex; flex-direction: column; padding-bottom: 4px; min-height: calc(100dvh - var(--entete-hauteur) - 72px - env(safe-area-inset-bottom)); }
+    .quiz-accueil { display: flex; flex: 1; flex-direction: column; }
+    .quiz-demarrer { margin-top: auto; padding-top: 24px; position: sticky; bottom: calc(62px + env(safe-area-inset-bottom) + 14px); }
+}
+@media (min-width: 769px) {
+    .quiz-demarrer { max-width: 360px; }
+}
+
+/* ---------- Jeu ---------- */
+.quiz-jeu { max-width: 640px; margin: 0 auto; }
+body .quiz-jeu .carte-question { max-width: none; margin: 0; padding: 0; background: none; border: none; border-radius: 0; box-shadow: none; animation: none; }
+body .quiz-jeu .entete-question { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; font-size: 14px; font-weight: 400; color: var(--texte-clair); }
+.quiz-compteur { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; color: var(--texte-clair); }
+body .quiz-jeu #vies { display: inline-flex; gap: 4px; font-size: 20px; letter-spacing: 0; flex: none; }
+.vie-pleine { color: var(--texte-clair); }
+.vie-perdue { color: var(--filet-fort); }
+body .quiz-jeu .btn-quitter-partie {
+    flex: none; width: auto; min-height: 34px; margin: 0 -8px 0 0; padding: 0 12px; background: none;
+    border: none; border-radius: 10px; color: var(--accent-texte); font-size: 15px; font-weight: 600; cursor: pointer;
+}
+body .quiz-jeu .btn-quitter-partie:hover { background: var(--relief); color: var(--accent-texte); }
+
+.quiz-etat { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.quiz-score { font-family: var(--police-serif); font-size: 24px; line-height: 30px; color: var(--texte); }
+body .quiz-jeu #streak { display: inline-flex; align-items: center; gap: 6px; padding: 0; background: none; border-radius: 0; transform: none; animation: none; font-size: 15px; font-weight: 600; color: var(--texte-clair); }
+body .quiz-jeu #streak .ico { font-size: 19px; }
+body .quiz-jeu #streak.actif, body .quiz-jeu #streak.complet { background: none; color: var(--or); transform: none; animation: none; }
+body .quiz-jeu .timer-texte { margin: 0; font-size: 15px; font-weight: 600; text-align: right; color: var(--texte-clair); }
+body .quiz-jeu .timer-texte.danger { color: var(--danger); animation: none; }
+body .quiz-jeu .barre-timer { height: 4px; margin: 0 0 22px; border-radius: 4px; background: var(--piste); overflow: hidden; }
+body .quiz-jeu #timer-barre { height: 100%; border-radius: 4px; background: var(--accent); transition: width 1s linear; animation: none; }
+body .quiz-jeu #timer-barre.warning { background: var(--or); }
+body .quiz-jeu #timer-barre.danger { background: var(--danger); animation: none; }
+
+body .quiz-jeu .quiz-question { margin: 0 0 20px; padding: 0; border: none; font-family: var(--police-serif); font-size: 24px; line-height: 32px; font-weight: 400; color: var(--texte); white-space: pre-line; overflow-wrap: anywhere; }
+
+body .quiz-jeu .options-reponse { display: flex; flex-direction: column; gap: 10px; margin: 0 0 8px; }
+body .quiz-jeu .options-reponse.type-vraifaux { flex-direction: row; }
+body .quiz-jeu .options-reponse.type-vraifaux .option { flex: 1; padding: 14px 16px; text-align: center; font-size: 16px; font-weight: 600; }
+body .quiz-jeu button.option {
+    display: block; width: 100%; margin: 0; padding: 14px 16px; text-align: left;
+    background: var(--carte); color: var(--texte); border: 1px solid var(--filet); border-radius: 14px;
+    font-family: var(--police-principale); font-size: 15px; line-height: 22px; font-weight: 400; cursor: pointer;
+    box-shadow: none; transform: none; animation: none; transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+body .quiz-jeu button.option:hover:not(:disabled) { background: var(--relief); border-color: var(--filet-fort); transform: none; }
+body .quiz-jeu button.option:disabled { opacity: 1; cursor: default; }
+body .quiz-jeu button.option.bonne { background: var(--relief); border-color: var(--accent); color: var(--texte); font-weight: 400; animation: none; }
+body .quiz-jeu button.option.mauvaise { background: transparent; border-color: var(--danger); color: var(--texte); font-weight: 400; animation: none; }
+body .quiz-jeu .options-reponse.type-vraifaux button.option.bonne, body .quiz-jeu .options-reponse.type-vraifaux button.option.mauvaise { font-weight: 600; }
+
+/* Réponse écrite */
+body .quiz-jeu .saisie-bloc { display: flex; flex-direction: column; gap: 10px; }
+body .quiz-jeu .champ-saisie { height: 50px; padding: 0 14px; font-size: 17px; text-align: left; background: var(--carte); color: var(--texte); border: 1px solid var(--filet); border-radius: 14px; }
+body .quiz-jeu .champ-saisie:focus { border-color: var(--accent); outline: none; box-shadow: none; }
+body .quiz-jeu .champ-saisie.bonne { background: var(--relief); border-color: var(--accent); color: var(--texte); }
+body .quiz-jeu .champ-saisie.mauvaise { background: transparent; border-color: var(--danger); color: var(--texte); }
+body .quiz-jeu .btn-valider { width: 100%; }
+
+/* Retour sur la réponse */
+body .quiz-jeu .feedback { margin: 18px 0 0; padding: 16px 0 0; background: none; border: none; border-top: 1px solid var(--filet); border-radius: 0; color: var(--texte); font-size: 15px; line-height: 22px; animation: none; }
+body .quiz-jeu .feedback.succes, body .quiz-jeu .feedback.erreur { background: none; color: var(--texte); }
+body .quiz-jeu .feedback span { margin-top: 0; opacity: 1; }
+.fb-titre { display: block; margin: 0 0 4px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent-texte); }
+.erreur .fb-titre { color: var(--danger); }
+.fb-detail { display: block; margin: 0 0 6px; }
+.fb-detail strong { font-size: inherit; font-weight: 600; }
+.fb-clair { color: var(--texte-clair); }
+.fb-gain { color: var(--or); font-weight: 600; }
+.achat-vie-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.achat-vie-actions .btn-primaire, .achat-vie-actions .btn-secondaire { width: 100%; }
+
+.quiz-suite { margin: 16px 0 0; }
+@media (max-width: 768px) {
+    .quiz-jeu .quiz-suite { position: sticky; bottom: 0; margin: 12px -20px 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--fond); }
+    .quiz-jeu .quiz-suite:has(.cache:only-child) { display: none; }
+}
+
+/* ---------- Pause ---------- */
+#ecran-pause.modale-overlay { background: rgba(8, 12, 20, 0.6); animation: none; }
+#ecran-pause .modale {
+    width: calc(100% - 40px); max-width: 360px; padding: 28px 24px 24px; text-align: center;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte); box-shadow: var(--ombre-forte); animation: none;
+}
+#ecran-pause .modale-pause h2 { margin: 0 0 8px; font-family: var(--police-serif); font-size: 28px; line-height: 34px; font-weight: 400; color: var(--texte); text-align: center; border: none; }
+#ecran-pause .modale-pause p { margin: 0 0 6px; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+#ecran-pause .pause-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+
+/* ---------- Fin de partie ---------- */
+.quiz-fin { padding-top: 48px; }
+.quiz-fin .etat-vide-titre { margin-bottom: 6px; }
+.quiz-fin-score { margin: 0 0 6px; text-align: center; }
+.quiz-fin-score .fin-chiffre { display: block; font-family: var(--police-serif); font-size: 64px; line-height: 68px; color: var(--texte); }
+.quiz-fin-score .fin-legende { display: block; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.quiz-fin-record { margin: 12px 0 0; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+.quiz-fin-tag { margin: 12px 0 0; background: var(--relief); color: var(--or); }
+.quiz-fin .boutons-fin { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 320px; margin-top: 28px; }
+.quiz-fin .boutons-fin button { width: 100%; }

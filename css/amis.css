@@ -1,0 +1,37 @@
+/* ============================================================
+   AMIS (d'après la maquette 12)
+   Lignes fines sans cadre, un seul bouton principal par ligne.
+   ============================================================ */
+
+.amis-page { max-width: 760px; }
+.amis-page .onglets { margin-top: 4px; }
+
+.amis-titre-suite { margin-top: 26px; }
+#onglet-demandes .titre-section { margin-top: 4px; }
+
+/* Ligne d'une personne */
+.amis-ligne { display: flex; align-items: center; gap: 16px; padding: 14px 0; }
+.amis-avatar-lien { flex: none; display: block; text-decoration: none; }
+.amis-corps { flex: 1; min-width: 0; }
+.amis-nom {
+    display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 16px; line-height: 22px; font-weight: 600; color: var(--texte); text-decoration: none;
+}
+.amis-nom:hover { color: var(--accent-texte); text-decoration: none; }
+.amis-sous { margin: 0; font-size: 14px; line-height: 20px; color: var(--texte-discret); }
+.amis-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 0; }
+.amis-actions-droite { display: flex; align-items: center; gap: 4px; flex: none; }
+.amis-ligne .btn-primaire, .amis-ligne .btn-contour { min-height: 36px; padding: 0 14px; border-radius: 12px; font-size: 14.5px; }
+.amis-ligne .btn-primaire .ico { font-size: 20px; }
+.amis-etat { flex: none; font-size: 14px; line-height: 20px; color: var(--texte-discret); }
+
+/* Découvrir : champ de recherche puis résultats */
+#onglet-decouvrir .champ-recherche { margin: 4px 0 8px; }
+
+/* Texte quand une liste est vide */
+.amis-vide { margin: 0; padding: 28px 0 8px; font-size: 15px; line-height: 22px; color: var(--texte-clair); text-align: center; }
+
+.amis-page .carte-invitation { margin-top: 28px; }
+
+/* Boutons de ligne : largeur du contenu (le style général des boutons est pleine largeur) */
+body .amis-ligne .btn-primaire, body .amis-ligne .btn-contour { width: auto; flex: none; }

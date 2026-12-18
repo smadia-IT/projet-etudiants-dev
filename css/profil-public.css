@@ -1,0 +1,37 @@
+/* ============================================================
+   PROFIL D'UN AUTRE ÉTUDIANT
+   Même langage que « Mon profil » : avatar centré, nom en serif, chiffres.
+   ============================================================ */
+.pp-page { max-width: 640px; }
+.pp-chargement { margin: 40px 0; text-align: center; font-size: 15px; color: var(--texte-clair); }
+
+.pp-entete { margin: 0 0 24px; padding: 4px 0 0; text-align: center; }
+.pp-avatar-zone { display: inline-block; margin: 0 0 14px; }
+.pp-avatar-zone .avatar-utilisateur-initiale, .pp-avatar-zone .avatar-utilisateur-photo {
+    display: grid; place-items: center; width: 84px; height: 84px; overflow: hidden; border-radius: 50%;
+    background: var(--relief); color: var(--accent-texte); font-family: var(--police-serif); font-size: 40px; font-weight: 400; line-height: 1;
+}
+.pp-avatar-zone img { width: 100%; height: 100%; object-fit: cover; }
+body .pp-nom { margin: 0; padding: 0; border: none; font-family: var(--police-serif); font-size: 26px; line-height: 32px; font-weight: 400; text-align: center; color: var(--texte); overflow-wrap: anywhere; }
+.pp-membre { margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--texte-clair); }
+
+.pp-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 0; }
+.pp-actions .btn-primaire, .pp-actions .btn-contour { width: auto; min-height: 44px; padding: 0 20px; border-radius: 14px; font-size: 15px; }
+.pp-actions .btn-primaire .ico { font-size: 20px; }
+.pp-etat { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px; font-size: 15px; color: var(--texte-clair); }
+.pp-etat .ico { font-size: 20px; }
+#pp-statut { margin: 12px 0 0; }
+
+.pp-stats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; padding: 18px 20px 16px;
+    background: var(--carte); border: 1px solid var(--filet); border-radius: var(--rayon-carte);
+}
+.pp-stat .chiffre-legende { margin-top: 2px; font-size: 13px; line-height: 18px; }
+
+.pp-titre-amis { margin: 26px 0 4px; }
+.pp-ami { display: flex; align-items: center; gap: 14px; padding: 12px 0; color: inherit; text-decoration: none; }
+.pp-ami:hover { text-decoration: none; }
+.pp-ami:hover .pp-ami-nom { color: var(--accent-texte); }
+.pp-ami .avatar-utilisateur-initiale, .pp-ami .avatar-utilisateur-photo { width: 40px; height: 40px; font-size: 17px; flex: none; }
+.pp-ami-nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--texte); }
+.pp-vide { margin: 0; padding: 14px 0; font-size: 15px; line-height: 22px; color: var(--texte-clair); }

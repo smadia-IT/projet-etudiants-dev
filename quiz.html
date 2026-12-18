@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="css/icones.css">
     <link rel="stylesheet" href="css/design.css">
     <link rel="stylesheet" href="css/ecrans.css">
+    <link rel="stylesheet" href="css/quiz.css">
+    <link rel="stylesheet" href="css/badges.css">
     <link rel="stylesheet" href="css/partage.css">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 </head>
@@ -28,132 +30,99 @@
         </div>
     </header>
 
-    <main class="conteneur">
-
-        <h1 class="titre-page">🎮 Quiz technique</h1>
-        <p class="sous-titre-page">
-            Teste tes connaissances et apprends en t'amusant.
-        </p>
+    <main class="conteneur quiz-page">
 
         <!-- ÉCRAN D'ACCUEIL -->
-        <section id="ecran-accueil" class="ecran-quiz">
-            <div class="carte-accueil">
-                <div class="icone-accueil">🎯</div>
-                <h2>Prêt à relever le défi ?</h2>
-                <p>
-                    Réponds à des questions sur les mots techniques que tu as appris.
-                    Chaque bonne réponse te rapporte des points !
-                </p>
-                
-                <div id="stats-accueil" class="stats-accueil cache">
-                    <div class="stat-item">
-                        <span class="stat-label">🏆 Meilleur score</span>
-                        <span id="record-accueil" class="stat-valeur">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">🎮 Parties jouées</span>
-                        <span id="parties-accueil" class="stat-valeur">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">🔥 Meilleure série</span>
-                        <span id="streak-record-accueil" class="stat-valeur">0</span>
-                    </div>
-                </div>
+        <section id="ecran-accueil" class="ecran-quiz quiz-accueil">
+            <h1 class="titre-page">Quiz</h1>
+            <p class="page-intro">Teste tes connaissances et gagne des badges.</p>
 
-                <!-- Choix de la difficulté -->
-                <div class="choix-difficulte">
-                    <h3>🎯 Difficulté</h3>
-                    <div class="grille-difficulte">
-                        <button class="btn-difficulte actif" data-difficulte="facile">
-                            <span class="difficulte-icone">😊</span>
-                            <span class="difficulte-nom">Facile</span>
-                            <span class="difficulte-desc">30s · 3 vies</span>
-                        </button>
-                        <button class="btn-difficulte" data-difficulte="difficile">
-                            <span class="difficulte-icone">🔥</span>
-                            <span class="difficulte-nom">Difficile</span>
-                            <span class="difficulte-desc">20s · 3 vies · x2 points</span>
-                        </button>
-                    </div>
+            <div id="stats-accueil" class="quiz-stats">
+                <div class="quiz-stat">
+                    <span id="parties-accueil" class="chiffre-grand">0</span>
+                    <span class="chiffre-legende">Parties</span>
                 </div>
+                <div class="quiz-stat">
+                    <span id="record-accueil" class="chiffre-grand">0</span>
+                    <span class="chiffre-legende">Meilleur score</span>
+                </div>
+                <div class="quiz-stat">
+                    <span id="streak-record-accueil" class="chiffre-grand">0</span>
+                    <span class="chiffre-legende">Meilleure série</span>
+                </div>
+            </div>
 
-                <!-- Choix du domaine -->
-                <div class="choix-domaine">
-                    <h3>📚 Choisis ton mode de jeu</h3>
-                    <div class="grille-domaines">
-                        <button class="btn-domaine actif" data-domaine="tous">
-                            <span class="domaine-icone">🎲</span>
-                            <span class="domaine-nom">Tous les domaines</span>
-                        </button>
-                        <button class="btn-domaine" data-domaine="Programmation">
-                            <span class="domaine-icone">💻</span>
-                            <span class="domaine-nom">Programmation</span>
-                        </button>
-                        <button class="btn-domaine" data-domaine="Réseau">
-                            <span class="domaine-icone">🌐</span>
-                            <span class="domaine-nom">Réseau</span>
-                        </button>
-                        <button class="btn-domaine" data-domaine="Cybersécurité">
-                            <span class="domaine-icone">🔒</span>
-                            <span class="domaine-nom">Cybersécurité</span>
-                        </button>
-                        <button class="btn-domaine" data-domaine="Base de données">
-                            <span class="domaine-icone">🗄️</span>
-                            <span class="domaine-nom">Base de données</span>
-                        </button>
-                    </div>
-                </div>
-                
-                <button id="btn-commencer" class="btn-primaire btn-large">
-                    🚀 Commencer
+            <h2 class="titre-section">Difficulté</h2>
+            <div class="quiz-choix" role="radiogroup" aria-label="Difficulté">
+                <button type="button" class="choix-radio actif" data-difficulte="facile" role="radio" aria-checked="true">
+                    <span class="radio-rond" aria-hidden="true"></span>
+                    <span class="choix-texte">
+                        <span class="choix-nom">Facile</span>
+                        <span class="choix-desc">30 secondes, 3 vies</span>
+                    </span>
                 </button>
+                <button type="button" class="choix-radio" data-difficulte="difficile" role="radio" aria-checked="false">
+                    <span class="radio-rond" aria-hidden="true"></span>
+                    <span class="choix-texte">
+                        <span class="choix-nom">Difficile</span>
+                        <span class="choix-desc">20 secondes, 3 vies, points ×2</span>
+                    </span>
+                </button>
+            </div>
+
+            <h2 class="titre-section">Domaine</h2>
+            <div class="puces quiz-domaines" role="group" aria-label="Domaine">
+                <button type="button" class="puce actif" data-domaine="tous" aria-pressed="true">Tous les domaines</button>
+                <button type="button" class="puce" data-domaine="Programmation" aria-pressed="false">Programmation</button>
+                <button type="button" class="puce" data-domaine="Réseau" aria-pressed="false">Réseau</button>
+                <button type="button" class="puce" data-domaine="Cybersécurité" aria-pressed="false">Cybersécurité</button>
+                <button type="button" class="puce" data-domaine="Base de données" aria-pressed="false">Base de données</button>
+            </div>
+
+            <div class="quiz-demarrer">
+                <button type="button" id="btn-commencer" class="btn-primaire btn-large btn-plein">Commencer le quiz</button>
             </div>
         </section>
 
         <!-- ÉCRAN DE JEU -->
-        <section id="ecran-jeu" class="ecran-quiz cache">
+        <section id="ecran-jeu" class="ecran-quiz quiz-jeu cache">
             <div class="carte-question">
                 <div class="entete-question">
-                    <span id="compteur-question">Question 1</span>
-                    <span id="vies">❤️❤️❤️</span>
-                    <span id="streak">🔥 0/3</span>
-                    <span id="score-actuel">Score : 0</span>
+                    <span id="compteur-question" class="quiz-compteur">Question 1</span>
+                    <span id="vies" class="quiz-vies" aria-label="Vies restantes"></span>
+                    <button type="button" id="btn-quitter-partie" class="btn-quitter-partie">Pause</button>
                 </div>
-                
-                <div class="barre-timer">
-                    <div id="timer-barre"></div>
+
+                <div class="quiz-etat">
+                    <span id="score-actuel" class="quiz-score">Score : 0</span>
+                    <span id="streak" class="quiz-serie"></span>
+                    <span id="timer-texte" class="timer-texte">30 s</span>
                 </div>
-                <p id="timer-texte" class="timer-texte">⏱️ 30s</p>
-                
-                <h2 id="texte-question">Chargement...</h2>
-                
+                <div class="barre-timer"><div id="timer-barre"></div></div>
+
+                <h2 id="texte-question" class="quiz-question">Chargement…</h2>
+
                 <div id="options-reponse" class="options-reponse"></div>
-                
-                <div id="feedback" class="feedback cache"></div>
-                
-                <button id="btn-suivant" class="btn-primaire cache">
-                    Question suivante →
-                </button>
-                <button id="btn-quitter-partie" class="btn-quitter-partie" title="Quitter la partie">✖ Quitter</button>
+
+                <div id="feedback" class="feedback cache" role="status"></div>
+
+                <div class="quiz-suite">
+                    <button type="button" id="btn-suivant" class="btn-primaire btn-large btn-plein cache">Question suivante</button>
+                </div>
             </div>
         </section>
 
-        <!-- ÉCRAN GAME OVER -->
+        <!-- ÉCRAN FIN DE PARTIE -->
         <section id="ecran-gameover" class="ecran-quiz cache">
-            <div class="carte-accueil carte-gameover">
-                <div class="icone-accueil">💀</div>
-                <h2>Game Over</h2>
-                <p id="gameover-message">Tu as perdu toutes tes vies !</p>
-               <p id="gameover-score"></p>
-                <p id="gameover-record" class="record-affiche"></p>
-                <p id="gameover-nouveau-record" class="nouveau-record cache">🎉 NOUVEAU RECORD ! 🎉</p>
+            <div class="etat-vide quiz-fin">
+                <h2 class="etat-vide-titre">Partie terminée</h2>
+                <p id="gameover-message" class="etat-vide-texte">Tu n’as plus de vies.</p>
+                <p id="gameover-score" class="quiz-fin-score"></p>
+                <p id="gameover-record" class="quiz-fin-record"></p>
+                <p id="gameover-nouveau-record" class="tag quiz-fin-tag cache">Nouveau record</p>
                 <div class="boutons-fin">
-                    <button id="btn-rejouer-go" class="btn-primaire btn-large">
-                        🔄 Rejouer
-                    </button>
-                    <button id="btn-accueil-go" class="btn-secondaire btn-large">
-                        🏠 Menu du jeu
-                    </button>
+                    <button type="button" id="btn-rejouer-go" class="btn-primaire btn-large">Rejouer</button>
+                    <button type="button" id="btn-accueil-go" class="btn-secondaire btn-large">Menu du quiz</button>
                 </div>
             </div>
         </section>
@@ -161,7 +130,7 @@
     </main>
 
 <script src="js/avatar-utils.js"></script>
-     <script src="js/config.js"></script>       <!-- ← NOUVEAU -->
+     <script src="js/config.js"></script>       
     <script src="js/chargement.js"></script>
     <script src="js/theme.js"></script>
     <script src="js/navigation.js"></script>

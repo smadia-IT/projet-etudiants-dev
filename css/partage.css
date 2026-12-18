@@ -104,32 +104,6 @@
     color: var(--couleur-principale);
 }
 
-/* Carte d'invitation sur la page d'accueil */
-.carte-invitation {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--espace-moyen);
-    flex-wrap: wrap;
-    padding: var(--espace-grand);
-    background-color: var(--couleur-carte);
-    border: 1px solid var(--couleur-bordure);
-    border-left: 4px solid var(--couleur-principale);
-    border-radius: var(--rayon-moyen);
-}
-.carte-invitation h2 {
-    margin: 0 0 4px;
-    font-size: 18px;
-}
-.carte-invitation p {
-    margin: 0;
-    font-size: 14px;
-    color: var(--couleur-texte-clair);
-}
-.carte-invitation-texte {
-    flex: 1 1 240px;
-}
-
 @media (max-width: 380px) {
     .partage-qr {
         flex-direction: column;

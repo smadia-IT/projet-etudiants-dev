@@ -89,3 +89,11 @@ ordinateur
 organigramme
 code
 reseau
+micro
+lecture
+pause
+trombone
+drapeau
+interdit
+pouce
+rire

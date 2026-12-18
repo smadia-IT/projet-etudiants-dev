@@ -37,7 +37,7 @@
             liens: [
                 { href: "amis.html", icone: "amis", label: "Amis" },
                 { href: "forum.html", icone: "forum", label: "Forum" },
-                { partage: true, icone: "inviter", label: "Inviter des amis" } // provisoire dans « Plus » : les cartes d'invitation de Messages et Amis suivront
+                { partage: true, icone: "inviter", label: "Inviter des amis", pcSeulement: true } // téléphone : la carte « Invite tes camarades » est dans Messages et Amis
             ]
         },
         {
@@ -179,7 +179,8 @@
         if (t) t.textContent = texte;
     }
 
-    // Une page peut ajouter une icône d'action à droite de l'en-tête (téléphone)
+    // Une page peut ajouter une icône d'action à droite de l'en-tête (téléphone).
+    // Appelées dans l'ordre : la 1re icône est à gauche, la suivante à sa droite.
     function ajouterAction(icone, libelle, auClic) {
         const outils = document.querySelector("#header .header-outils");
         if (!outils) return null;
@@ -190,7 +191,38 @@
         b.title = libelle;
         b.appendChild(creerIcone(icone));
         b.addEventListener("click", auClic);
-        outils.insertBefore(b, outils.firstChild);
+        const actions = outils.querySelectorAll(".entete-action, .entete-info");
+        if (actions.length) actions[actions.length - 1].after(b);
+        else outils.insertBefore(b, outils.firstChild);
+        return b;
+    }
+
+    // Petit texte à droite de l'en-tête (ex. « Mot 1 sur 5 » en révision). Renvoie l'élément pour le mettre à jour.
+    function definirInfo(texte) {
+        const outils = document.querySelector("#header .header-outils");
+        if (!outils) return null;
+        let info = outils.querySelector(".entete-info");
+        if (!info) {
+            info = document.createElement("span");
+            info.className = "entete-info";
+            outils.insertBefore(info, outils.firstChild);
+        }
+        info.textContent = texte;
+        return info;
+    }
+
+    // Change la flèche retour (ex. « ✕ » pour fermer une session) et/ou ce qu'elle fait
+    function definirRetour(icone, auClic, libelle) {
+        const b = document.querySelector("#header .entete-retour-btn");
+        if (!b) return null;
+        if (icone) { b.textContent = ""; b.appendChild(creerIcone(icone)); }
+        if (libelle) b.setAttribute("aria-label", libelle);
+        if (auClic) {
+            const copie = b.cloneNode(true);   // retire l'ancien clic
+            copie.addEventListener("click", auClic);
+            b.replaceWith(copie);
+            return copie;
+        }
         return b;
     }
 
@@ -204,7 +236,9 @@
         creerIcone: creerIcone,
         creerLien: creerLien,
         definirTitre: definirTitre,
-        ajouterAction: ajouterAction
+        ajouterAction: ajouterAction,
+        definirInfo: definirInfo,
+        definirRetour: definirRetour
     };
 
     construireMenuCote();
