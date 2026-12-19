@@ -1,46 +1,26 @@
 /* ============================================
    SIGNALEMENT DE CONTENU
-   (la fenêtre réutilise .modale-overlay et .modale)
+   (la fenêtre réutilise .modale-overlay et .modale : voir design.css)
+   Couleurs : uniquement les variables de design.css.
    ============================================ */
 
-/* Petit bouton 🚩 à côté de l'heure d'un message */
+/* Petit bouton drapeau à côté de l'heure d'un message
+   (la page Messages le met en forme dans messages.css) */
 .btn-signaler-message {
+    display: inline-grid;
+    place-items: center;
+    padding: 0 4px;
     background: none;
     border: none;
-    cursor: pointer;
-    font-size: 12px;
-    opacity: 0.4;
-    padding: 0 4px;
+    color: var(--texte-discret);
     font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0.7;
 }
 .btn-signaler-message:hover,
 .btn-signaler-message:focus-visible {
-    opacity: 1;
-}
-
-/* Bouton 🚩 des sujets, commentaires et profils */
-.btn-signaler {
-    background: transparent;
-    border: 1px solid var(--couleur-bordure);
-    color: var(--couleur-texte-clair);
-    padding: 6px 12px;
-    border-radius: var(--rayon-petit);
-    cursor: pointer;
-    font-size: 13px;
-    font-family: inherit;
-    transition: all var(--transition-rapide);
-}
-.btn-signaler:hover,
-.btn-signaler:focus-visible {
-    border-color: #dc3545;
-    color: #dc3545;
-}
-.btn-signaler-petit {
-    padding: 2px 8px;
-    border-color: transparent;
-    opacity: 0.6;
-}
-.btn-signaler-petit:hover {
+    color: var(--danger);
     opacity: 1;
 }
 
@@ -48,52 +28,60 @@
 .signalement-motifs {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-bottom: var(--espace-moyen);
+    gap: 8px;
+    margin-bottom: 16px;
 }
 .signalement-motif {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border: 1px solid var(--couleur-bordure);
-    border-radius: var(--rayon-petit);
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon-champ);
     cursor: pointer;
-    color: var(--couleur-texte);
+    color: var(--texte);
     font-size: 15px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
+.signalement-motif input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
 .signalement-motif:hover {
-    background-color: var(--couleur-fond);
+    background-color: var(--relief);
 }
 .signalement-motif:has(input:checked) {
-    border-color: var(--couleur-principale);
-    background-color: var(--couleur-principale-claire);
+    border-color: var(--accent);
+    background-color: var(--accent-doux);
 }
 .signalement-precision {
     width: 100%;
+    box-sizing: border-box;
     resize: vertical;
-    padding: 10px 12px;
-    border: 1px solid var(--couleur-bordure);
-    border-radius: var(--rayon-petit);
-    background-color: var(--couleur-carte);
-    color: var(--couleur-texte);
-    font-family: inherit;
-    font-size: 14px;
+    background-color: var(--fond);
+    font-size: 15px;
 }
 .signalement-erreur {
-    color: #dc3545;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 0 0;
+    color: var(--danger);
     font-size: 14px;
-    margin: 8px 0 0;
+    line-height: 20px;
 }
+.signalement-erreur .ico { flex: none; margin-top: 1px; font-size: 18px; }
 .signalement-actions {
     display: flex;
     justify-content: flex-end;
-    gap: var(--espace-petit);
-    margin-top: var(--espace-moyen);
+    gap: 8px;
+    margin-top: 16px;
 }
 .signalement-merci {
-    color: var(--couleur-texte);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 16px;
+    color: var(--texte);
     font-size: 15px;
-    line-height: 1.5;
-    margin: 0 0 var(--espace-moyen);
+    line-height: 22px;
 }
+.signalement-merci .ico { flex: none; margin-top: 2px; font-size: 20px; color: var(--accent-texte); }

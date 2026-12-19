@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (!token) {
                 chargement.remove();
-                afficherMessage("bot", "🔒 Connecte-toi pour utiliser l'aide. Tu peux le faire depuis la page Connexion.");
+                afficherMessage("bot", "Connecte-toi pour utiliser l'aide. Tu peux le faire depuis la page Connexion.");
                 return;
             }
 
@@ -177,13 +177,13 @@ document.addEventListener("DOMContentLoaded", function () {
             if (data.success) {
                 afficherMessage("bot", data.reponse);
             } else if (reponse.status === 401) {
-                afficherMessage("bot", "🔒 Ta session a expiré. Reconnecte-toi, s'il te plaît.");
+                afficherMessage("bot", "Ta session a expiré. Reconnecte-toi, s'il te plaît.");
             } else {
-                afficherMessage("bot", "❌ Désolé, je n'arrive pas à répondre. Réessaie !");
+                afficherMessage("bot", "Désolé, je n'arrive pas à répondre. Réessaie !");
             }
         } catch (erreur) {
             chargement.remove();
-            afficherMessage("bot", "❌ Erreur de connexion. Vérifie ton internet.");
+            afficherMessage("bot", "Erreur de connexion. Vérifie ton internet.");
         } finally {
             enCours = false;
             input.focus();

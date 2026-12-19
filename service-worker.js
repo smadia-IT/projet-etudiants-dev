@@ -1,4 +1,4 @@
-const CACHE_PAGES = "etudiants-it-v16";
+const CACHE_PAGES = "etudiants-it-v17";
 const CACHE_API = "etudiants-it-api-v1";
 
 const API_ORIGINE = "https://projet-etudiants-it-backend.onrender.com";
@@ -7,22 +7,45 @@ const ORIGINES_CACHEES = [API_ORIGINE, SUPABASE_ORIGINE];
 
 // Tout ce dont le site a besoin pour fonctionner hors ligne
 const FICHIERS_ESSENTIELS = [
+    // Pages
     "/", "/index.html", "/dictionnaire.html", "/revision.html", "/quiz.html",
     "/documents.html", "/messages.html", "/amis.html", "/chat.html",
-    "/forum.html", "/profil.html", "/offline.html","/maintenance.html",
-    "/css/style.css", "/css/icones.css", "/css/design.css", "/css/ecrans.css", "/fonts/InstrumentSans.woff", "/fonts/Newsreader-Regular.woff", "/fonts/Newsreader-Italic.woff", "/img/favicon.svg", "/plus.html", "/js/plus.js", "/js/navigation.js", "/css/signalement.css", "/js/signalement.js",
-    "/css/partage.css", "/js/partage.js", "/img/qr-etudiants-it.svg",
-    "/cours.html", "/css/cours.css", "/js/cours.js", "/data/cours/index.json", "/data/cours/bases.json", "/data/cours/systemes.json", "/data/cours/algorithmique.json",
-    "/data/cours/programmation.json", "/data/cours/reseau.json", "/data/cours/bases-de-donnees.json", "/data/cours/web.json", "/data/cours/cybersecurite.json", "/data/cours/ia.json",
-    "/js/config.js","/js/installation.js","/js/app-nav.js", "/js/chargement.js", "/js/theme.js",
-    "/js/header-auth.js", "/js/avatar-utils.js", "/js/push.js", "/js/chatbot.js",
-    "/js/accueil.js", "/js/badges.js", "/js/badges-data.js",
-    "/js/revision-data.js", "/js/revision.js", "/js/dictionnaire.js", "/js/quiz.js",
-    "/js/sons.js", "/js/documents.js","/parametres.html", "/js/parametres.js", "/js/chat.js", "/js/hors-ligne.js",
-    "/js/messages.js", "/js/messages-mobile.js", "/js/notif-sonore.js",
-    "/js/amis.js", "/js/forum.js", "/js/sujet.js", "/js/profil.js", "/js/profil-public.js",
+    "/forum.html", "/sujet.html", "/profil.html", "/profil-public.html", "/badges.html",
+    "/cours.html", "/plus.html", "/parametres.html", "/auth.html", "/mentions.html",
+    "/offline.html", "/maintenance.html",
+
+    // Styles
+    "/css/style.css", "/css/icones.css", "/css/design.css", "/css/ecrans.css", "/css/composants.css",
+    "/css/annexes.css", "/css/partage.css", "/css/signalement.css",
+    "/css/auth.css", "/css/dictionnaire.css", "/css/revision.css", "/css/quiz.css",
+    "/css/documents.css", "/css/messages.css", "/css/chat.css", "/css/amis.css",
+    "/css/forum.css", "/css/sujet.css", "/css/profil.css", "/css/profil-public.css",
+    "/css/badges.css", "/css/cours.css", "/css/parametres.css",
+
+    // Polices et images
+    "/fonts/InstrumentSans.woff", "/fonts/Newsreader-Regular.woff", "/fonts/Newsreader-Italic.woff",
+    "/img/favicon.svg", "/img/qr-etudiants-it.svg",
+    "/icon-192.png", "/icon-512.png",
+
+    // Scripts communs
+    "/js/config.js", "/js/theme.js", "/js/chargement.js", "/js/navigation.js", "/js/app-nav.js",
+    "/js/header-auth.js", "/js/avatar-utils.js", "/js/push.js", "/js/notif-banniere.js",
+    "/js/installation.js", "/js/chatbot.js", "/js/partage.js", "/js/signalement.js",
+    "/js/sons.js", "/js/confettis.js", "/js/notif-sonore.js",
+
+    // Scripts des pages
+    "/js/accueil.js", "/js/plus.js", "/js/auth.js", "/js/inscription-pays.js",
+    "/js/dictionnaire.js", "/js/revision-data.js", "/js/revision.js", "/js/quiz.js",
+    "/js/documents.js", "/js/messages.js", "/js/chat.js", "/js/amis.js",
+    "/js/forum.js", "/js/sujet.js", "/js/profil.js", "/js/profil-public.js",
+    "/js/badges-data.js", "/js/badges.js", "/js/cours.js", "/js/parametres.js",
+
+    // Données
     "/data/dictionnaire.json", "/data/documents.json",
-    "/icon-192.png", "/icon-512.png"
+    "/data/cours/index.json", "/data/cours/bases.json", "/data/cours/systemes.json",
+    "/data/cours/algorithmique.json", "/data/cours/programmation.json", "/data/cours/reseau.json",
+    "/data/cours/bases-de-donnees.json", "/data/cours/web.json", "/data/cours/cybersecurite.json",
+    "/data/cours/ia.json"
 ];
 
 // Met en cache chaque fichier séparément : un fichier absent ne bloque pas les autres

@@ -44,6 +44,22 @@
         return el;
     }
 
+    // Icône du site (voir css/icones.css) : <i class="ico ico-nom">
+    function icone(nom) {
+        const i = document.createElement("i");
+        i.className = "ico ico-" + nom;
+        i.setAttribute("aria-hidden", "true");
+        return i;
+    }
+
+    // Élément contenant une icône suivie d'un texte
+    function creerAvecIcone(balise, classe, nomIcone, texte) {
+        const el = creer(balise, classe);
+        el.appendChild(icone(nomIcone));
+        el.appendChild(document.createTextNode(texte));
+        return el;
+    }
+
     window.ouvrirSignalement = function (type, cibleId) {
         const token = localStorage.getItem("token");
         if (!token) {
@@ -69,9 +85,10 @@
         fond.appendChild(boite);
 
         const entete = creer("div", "modale-entete");
-        const titre = creer("h3", "", "🚩 Signaler " + nom);
+        const titre = creerAvecIcone("h3", "modale-titre", "drapeau", "Signaler " + nom);
         titre.id = "signalement-titre";
-        const btnX = creer("button", "btn-fermer-modale", "✕");
+        const btnX = creer("button", "btn-fermer-modale");
+        btnX.appendChild(icone("fermer"));
         btnX.type = "button";
         btnX.setAttribute("aria-label", "Fermer");
         btnX.addEventListener("click", fermer);
@@ -129,7 +146,7 @@
         // ----- Envoi -----
         function afficherResultat(message, reussi) {
             contenu.innerHTML = "";
-            contenu.appendChild(creer("p", "signalement-merci", (reussi ? "✅ " : "ℹ️ ") + message));
+            contenu.appendChild(creerAvecIcone("p", "signalement-merci", reussi ? "valide-rond" : "info", message));
             const btnOk = creer("button", "btn-primaire", "Fermer");
             btnOk.type = "button";
             btnOk.addEventListener("click", fermer);
@@ -162,9 +179,11 @@
                 if (!data.success) throw new Error(data.error || "Erreur");
                 afficherResultat(data.deja ? data.message : "Merci. Le signalement a été envoyé, l'équipe va l'examiner.", !data.deja);
             } catch (e) {
-                erreur.textContent = "❌ " + (e.message === "Failed to fetch"
+                erreur.textContent = "";
+                erreur.appendChild(icone("alerte"));
+                erreur.appendChild(document.createTextNode(e.message === "Failed to fetch"
                     ? "Pas de connexion au serveur. Réessaie dans un instant."
-                    : e.message);
+                    : e.message));
                 erreur.classList.remove("cache");
                 btnEnvoyer.disabled = false;
                 btnEnvoyer.textContent = "Signaler";

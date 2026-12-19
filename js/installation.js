@@ -40,18 +40,19 @@
             <div class="banniere-texte"></div>
             <div class="banniere-actions">
                 <button id="btn-install" class="btn-primaire">Installer</button>
-                <button id="btn-fermer-install" class="btn-secondaire" title="Fermer" aria-label="Fermer">✕</button>
+                <button id="btn-fermer-install" class="btn-secondaire" title="Fermer" aria-label="Fermer"><i class="ico ico-fermer" aria-hidden="true"></i></button>
             </div>
         `;
         document.body.appendChild(bandeau);
 
+        const icone = `<i class="ico ico-appareil banniere-icone" aria-hidden="true"></i>`;
         const texte = bandeau.querySelector(".banniere-texte");
         if (estIphone && !estSafariIOS) {
-            texte.innerHTML = `📲 Pour installer l'appli sur iPhone, ouvre ce site dans <strong>Safari</strong>.`;
+            texte.innerHTML = `${icone}<span>Pour installer l'appli sur iPhone, ouvre ce site dans <strong>Safari</strong>.</span>`;
         } else if (estIphone) {
-            texte.innerHTML = `📲 <strong>Installe Étudiants IT</strong> sur ton écran d'accueil.`;
+            texte.innerHTML = `${icone}<span><strong>Installe Étudiants IT</strong> sur ton écran d'accueil.</span>`;
         } else {
-            texte.innerHTML = `📲 <strong>Installe Étudiants IT</strong> pour un accès rapide, comme une vraie appli.`;
+            texte.innerHTML = `${icone}<span><strong>Installe Étudiants IT</strong> pour un accès rapide, comme une vraie appli.</span>`;
         }
 
         bandeau.querySelector("#btn-install").addEventListener("click", onInstaller);
@@ -72,9 +73,9 @@
         }
 
         if (estSafariIOS) {
-            alert("Touche le bouton Partager ⬆️ en bas de Safari, puis « Sur l'écran d'accueil », puis « Ajouter ».");
+            alert("Touche le bouton Partager (le carré avec une flèche vers le haut) en bas de Safari, puis « Sur l'écran d'accueil », puis « Ajouter ».");
         } else if (estIphone) {
-            alert("Ouvre ce site dans Safari, puis touche Partager ⬆️ et « Sur l'écran d'accueil ».");
+            alert("Ouvre ce site dans Safari, puis touche Partager (le carré avec une flèche vers le haut) et « Sur l'écran d'accueil ».");
         }
     }
 

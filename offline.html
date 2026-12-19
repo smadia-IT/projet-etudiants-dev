@@ -1,19 +1,44 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content=" width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#161D29">
+    <meta name="robots" content="noindex">
     <title>Hors ligne — Étudiants IT</title>
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Cette page est servie par le service worker pour n'importe quelle adresse : chemins depuis la racine -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/icones.css">
+    <link rel="stylesheet" href="/css/design.css">
+    <link rel="stylesheet" href="/css/annexes.css">
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 </head>
-<body>
-    <main class="conteneur">
-        <section class="carte-accueil" style="margin-top: 60px;">
-            <div class="icone-accueil">📡</div>
-            <h2>Tu es hors ligne</h2>
-            <p>Pas de connexion pour le moment. Les pages déjà consultées restent disponibles.</p>
-            <a href="index.html" class="btn-primaire btn-large">🏠 Retour à l'accueil</a>
-        </section>
+
+<body class="page-isolee page-hors-ligne">
+    <script>try{var t=localStorage.getItem("theme");if(t!=="clair"&&!(t==="auto"&&window.matchMedia("(prefers-color-scheme: light)").matches))document.body.classList.add("dark")}catch(e){document.body.classList.add("dark")}</script>
+
+    <main class="isolee">
+        <a href="/index.html" class="logo" aria-label="Étudiants IT, accueil">
+            <span class="logo-marque" aria-hidden="true"><i class="ico ico-terminal"></i></span>
+            <span class="logo-texte">Étudiants <b>IT</b></span>
+        </a>
+
+        <span class="isolee-icone" aria-hidden="true"><i class="ico ico-reseau"></i></span>
+        <h1>Tu es hors ligne</h1>
+        <p class="annexe-intro">Pas de connexion pour le moment. Les pages déjà consultées restent disponibles.</p>
+
+        <div class="annexe-actions">
+            <button type="button" id="btn-reessayer" class="btn-primaire btn-large"><i class="ico ico-rotation" aria-hidden="true"></i>Réessayer</button>
+            <a href="/index.html" class="btn-secondaire btn-large"><i class="ico ico-accueil" aria-hidden="true"></i>Retour à l'accueil</a>
+        </div>
     </main>
+
+    <script>
+        document.getElementById("btn-reessayer").addEventListener("click", function () {
+            window.location.reload();
+        });
+    </script>
 </body>
+
 </html>

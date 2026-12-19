@@ -24,12 +24,13 @@
     }
     
     // Configuration
+    // Couleurs de la refonte (voir css/design.css) : accent bleu, or discret, vert et rose doux
     const COULEURS = [
-        "#1a73e8", "#0d5bbd", "#4a9eff",   // Bleus
-        "#ffc107", "#ff6b35", "#ff4757",   // Jaunes/Oranges
-        "#28a745", "#20c997",              // Verts
-        "#e91e63", "#9c27b0",              // Roses/Violets
-        "#ffffff"                          // Blanc
+        "#8CB4F0", "#3D68B8", "#A9C8F5",   // Bleus (accent)
+        "#D8B77A",                         // Or (récompenses)
+        "#7FC7A4",                         // Vert
+        "#DE949F",                         // Rose
+        "#E8ECF3"                          // Blanc cassé
     ];
     
     const FORMES = ["carré", "rond", "rectangle"];
@@ -166,5 +167,5 @@
     // Alias plus court
     window.confettis = lancerConfettis;
     
-    console.log("🎊 Module confettis prêt");
+    console.log("Module confettis prêt");
 })();

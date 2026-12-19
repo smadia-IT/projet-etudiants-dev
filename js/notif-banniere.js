@@ -22,7 +22,8 @@
         bandeau.id = "banniere-notifs";
         bandeau.innerHTML = `
             <div class="banniere-texte">
-                🔔 <strong>Reçois une alerte</strong> pour tes messages, demandes d'amis et rappels.
+                <i class="ico ico-cloche banniere-icone" aria-hidden="true"></i>
+                <span><strong>Reçois une alerte</strong> pour tes messages, demandes d'amis et rappels.</span>
             </div>
             <div class="banniere-actions">
                 <button id="btn-notifs-oui" class="btn-primaire">Activer</button>

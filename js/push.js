@@ -22,11 +22,11 @@ const PushManager = {
 
         try {
             const registration = await navigator.serviceWorker.register("/service-worker.js");
-            console.log("✅ Service Worker enregistré :", registration.scope);
+            console.log("Service Worker enregistré :", registration.scope);
             this.registration = registration;
             return true;
         } catch (erreur) {
-            console.error("❌ Erreur Service Worker :", erreur);
+            console.error("Erreur Service Worker :", erreur);
             return false;
         }
     },
@@ -86,11 +86,11 @@ const PushManager = {
             const subData = await subReponse.json();
             if (!subData.success) throw new Error(subData.error || "Échec côté serveur");
 
-            console.log("✅ Abonnement enregistré");
+            console.log("Abonnement enregistré");
             return true;
 
         } catch (erreur) {
-            console.error("❌ Erreur abonnement :", erreur);
+            console.error("Erreur abonnement :", erreur);
             alert("Erreur notifications : " + erreur.message);
             return false;
         }
@@ -118,10 +118,10 @@ const PushManager = {
 
             // Supprimer côté navigateur
             await subscription.unsubscribe();
-            console.log("✅ Désabonné");
+            console.log("Désabonné");
             return true;
         } catch (erreur) {
-            console.error("❌ Erreur désabonnement :", erreur);
+            console.error("Erreur désabonnement :", erreur);
             return false;
         }
     },

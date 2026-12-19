@@ -453,6 +453,48 @@ body[data-entete="retour"] .entete-retour { display: flex; }
     background: var(--carte); color: var(--texte); border: 1px solid var(--filet-fort);
     border-radius: var(--rayon-carte); box-shadow: var(--ombre-forte);
 }
+#banniere-notifs .banniere-texte, #banniere-installation .banniere-texte {
+    display: flex; align-items: flex-start; gap: 12px;
+    color: var(--texte); font-size: 14.5px; line-height: 21px;
+}
+.banniere-icone { flex: none; margin-top: 1px; font-size: 22px; color: var(--accent-texte); }
+#banniere-notifs button, #banniere-installation button {
+    min-height: 40px; padding: 0 16px; font-size: 14.5px; border-radius: 12px; white-space: nowrap;
+}
+#banniere-installation #btn-fermer-install { width: 40px; padding: 0; font-size: 20px; }
+/* Une seule bannière à la fois : celle des notifications d'abord, celle de l'installation ensuite */
+body:has(#banniere-notifs) #banniere-installation { display: none; }
+@media (max-width: 768px) {
+    /* Au-dessus de la barre du bas, jamais dessus */
+    #banniere-notifs, #banniere-installation { bottom: calc(72px + 12px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 769px) {
+    /* À droite du menu latéral, pas au milieu de l'écran */
+    #banniere-notifs, #banniere-installation {
+        left: calc(var(--menu-largeur) + 16px); right: 16px; bottom: 16px; margin: 0;
+    }
+}
+
+/* ---------- Fenêtres (partage, signalement) ---------- */
+.modale-overlay { background: rgba(8, 12, 20, 0.6); animation: none; }
+.modale {
+    background: var(--carte); color: var(--texte);
+    border: 1px solid var(--filet); border-radius: var(--rayon-carte);
+    padding: 20px; box-shadow: var(--ombre-forte); animation: none;
+}
+body.dark .modale { background: var(--carte); }
+.modale-entete { margin-bottom: 12px; }
+.modale-entete h3, .modale-titre {
+    display: flex; align-items: center; gap: 10px; margin: 0;
+    font-family: var(--police-serif); font-size: 22px; line-height: 28px; font-weight: 400; color: var(--texte);
+}
+.modale-titre .ico { font-size: 22px; color: var(--accent-texte); }
+.btn-fermer-modale {
+    display: grid; place-items: center; flex: none; width: 40px; height: 40px; margin-right: -8px; padding: 0;
+    border-radius: 50%; color: var(--texte-clair); font-size: 22px;
+}
+.btn-fermer-modale:hover, body.dark .btn-fermer-modale:hover { background: var(--relief); color: var(--texte); }
+.modale-hint { margin: 0 0 16px; color: var(--texte-clair); font-size: 14.5px; line-height: 21px; }
 
 /* ---------- Cloche : panneau de notifications ---------- */
 .cloche-overlay { background: rgba(8, 12, 20, 0.55); }
