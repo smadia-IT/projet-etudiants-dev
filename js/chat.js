@@ -215,7 +215,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function ajouterReponse(texte, erreur) {
         const r = el("div", "chat-reponse" + (erreur ? " chat-erreur" : ""));
-        if (erreur) r.textContent = texte; else rendreReponse(r, texte);
+        if (erreur) r.textContent = texte; else rendreReponse(r, sansEmoji(texte)); // sansEmoji : aussi pour les anciennes conversations gardées sur l'appareil
         fil.appendChild(r);
         return r;
     }
@@ -400,8 +400,9 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!data.success) throw new Error(data.error || "Erreur inconnue");
 
             attente.remove();
-            ajouterReponse(data.data.reponse, false);
-            conv.messages.push({ role: "ia", texte: data.data.reponse });
+            const texteReponse = sansEmoji(data.data.reponse);
+            ajouterReponse(texteReponse, false);
+            conv.messages.push({ role: "ia", texte: texteReponse });
             sauvegarderConversations();
         } catch (erreur) {
             console.error(erreur);

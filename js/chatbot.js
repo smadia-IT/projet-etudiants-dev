@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
             const reponse = await fetch(`${API_URL}/chatbot/astuce`);
             const data = await reponse.json();
-            if (data.success) texteAstuce = data.astuce;
+            if (data.success) texteAstuce = sansEmoji(data.astuce);
         } catch (erreur) {
             // Pas grave : on affiche le message d'accueil seul
         }
@@ -175,7 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
             chargement.remove();
 
             if (data.success) {
-                afficherMessage("bot", data.reponse);
+                afficherMessage("bot", sansEmoji(data.reponse));
             } else if (reponse.status === 401) {
                 afficherMessage("bot", "Ta session a expiré. Reconnecte-toi, s'il te plaît.");
             } else {

@@ -1,4 +1,4 @@
-const CACHE_PAGES = "etudiants-it-v17";
+const CACHE_PAGES = "etudiants-it-v18";
 const CACHE_API = "etudiants-it-api-v1";
 
 const API_ORIGINE = "https://projet-etudiants-it-backend.onrender.com";
@@ -168,6 +168,13 @@ self.addEventListener("push", (event) => {
             data.body = event.data.text();
         }
     }
+
+    // Pas d'emoji dans les notifications du système non plus
+    const sansEmoji = (t) => String(t == null ? "" : t)
+        .replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, "")
+        .replace(/[ \t]{2,}/g, " ").trim();
+    data.title = sansEmoji(data.title);
+    data.body = sansEmoji(data.body);
 
     const options = {
         body: data.body,

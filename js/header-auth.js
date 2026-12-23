@@ -347,8 +347,8 @@ function creerItemNotif(notif, token) {
     item.innerHTML = `
         <div class="cloche-item-icone"><i class="ico ico-${nomIcone}" aria-hidden="true"></i></div>
         <div class="cloche-item-contenu">
-            <div class="cloche-item-titre">${escapeHtmlNotif(notif.titre)}</div>
-            ${notif.message ? `<div class="cloche-item-message">${escapeHtmlNotif(notif.message)}</div>` : ""}
+            <div class="cloche-item-titre">${escapeHtmlNotif(sansEmoji(notif.titre))}</div>
+            ${notif.message ? `<div class="cloche-item-message">${escapeHtmlNotif(sansEmoji(notif.message))}</div>` : ""}
             <div class="cloche-item-date">${formaterDateNotif(notif.date)}</div>
         </div>
     `;

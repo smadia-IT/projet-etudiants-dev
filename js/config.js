@@ -12,6 +12,21 @@ const API_URL =
     
 
 // ============================================
+// TEXTES VENANT DU SERVEUR : PAS D'EMOJI
+// Le serveur ajoute encore des emoji dans ses notifications, ses astuces et
+// les réponses de l'IA. Le design de l'appli n'en veut pas : on les retire à
+// l'affichage (rien n'est modifié côté serveur). Les messages que les
+// utilisateurs s'écrivent entre eux ne passent pas par ici.
+// ============================================
+function sansEmoji(texte) {
+    return String(texte == null ? "" : texte)
+        .replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, "")
+        .replace(/[ \t]{2,}/g, " ")
+        .replace(/^[ \t]+|[ \t]+$/gm, "")
+        .trim();
+}
+
+// ============================================
 // SESSION EXPIRÉE : DÉCONNEXION AUTOMATIQUE
 // Si le serveur refuse le jeton de connexion (session de plus de 7 jours,
 // secret changé, base remise à zéro…), on efface la session locale et on

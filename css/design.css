@@ -520,6 +520,14 @@ body.dark .modale { background: var(--carte); }
 .cloche-item-titre { font-weight: 500; }
 .cloche-item-date { font-style: normal; color: var(--texte-discret); }
 .cloche-vide-icone { color: var(--texte-discret); font-size: 32px; }
+
+/* Les anciennes règles « body.dark » gardaient un bleu marine et des gris d'avant : on remet la palette du design */
+body .cloche-panneau, body.dark .cloche-panneau { background: var(--carte); }
+body .cloche-item-titre { color: var(--texte); }
+body .cloche-item-message { color: var(--texte-clair); }
+body .cloche-item-date { color: var(--texte-discret); }
+body .cloche-tout-lu, body.dark .cloche-tout-lu { background: transparent; color: var(--accent-texte); }
+body .cloche-tout-lu:hover, body.dark .cloche-tout-lu:hover { background: var(--relief); }
 .toast-notif { background: var(--carte); color: var(--texte); border: 1px solid var(--filet-fort); box-shadow: var(--ombre-forte); }
 
 /* ---------- Listes en carte (page « Plus », paramètres…) ---------- */
